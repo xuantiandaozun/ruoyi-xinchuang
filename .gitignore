@@ -51,5 +51,9 @@ license.dat
 dmdbms/
 *.dmg
 
+# Agent 任务临时文件（见根目录 AGENTS.md）
+.tmp/
+.playwright-mcp/
+
 # Cursor / local
 .cursor/*.log
