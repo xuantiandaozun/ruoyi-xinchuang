@@ -1,14 +1,22 @@
 package com.xc.framework.security;
 
+import java.io.Serializable;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 /**
  * 当前登录操作员。不包含口令。
  */
-public class LoginUser {
+public class LoginUser implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private Long userId;
     private String userName;
     private String nickName;
     private String token;
+    private Set<String> roles = new LinkedHashSet<>();
+    private Set<String> permissions = new LinkedHashSet<>();
 
     public Long getUserId() {
         return userId;
@@ -40,5 +48,21 @@ public class LoginUser {
 
     public void setToken(String token) {
         this.token = token;
+    }
+
+    public Set<String> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(Set<String> roles) {
+        this.roles = roles == null ? new LinkedHashSet<>() : roles;
+    }
+
+    public Set<String> getPermissions() {
+        return permissions;
+    }
+
+    public void setPermissions(Set<String> permissions) {
+        this.permissions = permissions == null ? new LinkedHashSet<>() : permissions;
     }
 }

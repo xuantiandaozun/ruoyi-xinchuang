@@ -2,7 +2,7 @@
 
 只写实际验证过的组合。「进行中」不得在 README 首页画成已支持。每次发版对照本表更新日期。
 
-最后更新：2026-08-13（本机 DM8 登录已验证；麒麟 / Compose 未验）
+最后更新：2026-08-13（本机 DM8 登录已验证；操作日志入参/出参改为 CLOB；麒麟 / Compose 未验）
 
 ## 开箱配置（P0 目标）
 
@@ -14,6 +14,7 @@
 | MyBatis-Plus | 3.5.x + `mybatis-plus-boot-starter` | 基线已锁定 |
 | 分页 | `PaginationInnerInterceptor(DbType.DM)` | 基线已锁定 |
 | 前端 | Vue 3 + Element Plus + Node 18 | 基线已锁定 |
+| 鉴权 | Sa-Token 1.39.0 | 基线已锁定（代码完成，待本机点验） |
 | 达梦 | DM8 开发版 `20260709`（Windows x86_64，本机 `D:\dmdbms`） | 本机登录已验证 |
 | JDBC | 与库同系列；本机为 `DmJdbcDriver8.jar`（该安装包无 Driver18） | 本机登录已验证 |
 | 操作系统（演示） | Docker 内 Linux x86_64 | 待验证 |
@@ -26,7 +27,7 @@
 | JDK | 毕昇 11 / Dragonwell 11 / 麒麟 JDK 11 | 待验证 |
 | 应用服务器 | 东方通 TongWeb 7（war / `javax`） | 工程预留 |
 | 反向代理 | Nginx；严项目换 TongHttpServer 等 | 文档预留 |
-| 缓存 | 默认可不用；严项目 Redis 协议国产缓存 | 未开始 |
+| 缓存 | 默认 Redis 协议；无缓存时显式 `xc.token.store=memory` | 代码已接 Sa-Token；本机 Redis 待点验 |
 | 国密 | SM2/SM3/SM4 SPI | 未开始 |
 
 ## 后续线
@@ -49,6 +50,7 @@
 | `CASE_SENSITIVE` | 0（不敏感） | 敏感实例走第二套加引号脚本，不混用 |
 | `COMPATIBLE_MODE` | 0（新库） | 从 MySQL 迁可临时 4，从 Oracle 迁 2；框架不依赖兼容模式 |
 | 应用账号 | 业务用户 = SCHEMA，不用 SYSDBA | 见 [dameng.md](dameng.md) |
+| 操作日志大字段 | `SYS_OPER_LOG.OPER_PARAM` / `JSON_RESULT` 为 CLOB | 已有库执行 `sql/dm8/alter_oper_log_clob.sql`；列表不查这两列 |
 
 ## 验证记录
 

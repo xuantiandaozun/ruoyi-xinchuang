@@ -3,7 +3,7 @@
     <template #header>
       <div class="head">
         <span>角色</span>
-        <el-button type="primary" @click="openCreate">新增</el-button>
+        <el-button v-hasPermi="'system:role:add'" type="primary" @click="openCreate">新增</el-button>
       </div>
     </template>
     <el-form :inline="true" class="page-toolbar" @submit.prevent>
@@ -35,11 +35,11 @@
       <el-table-column prop="createTime" label="创建时间" min-width="170" />
       <el-table-column label="操作" width="200" fixed="right">
         <template #default="{ row }">
-          <el-button link type="primary" @click="openEdit(row)">修改</el-button>
-          <el-button v-if="row.roleId !== 1" link type="primary" @click="toggleStatus(row)">
+          <el-button v-hasPermi="'system:role:edit'" link type="primary" @click="openEdit(row)">修改</el-button>
+          <el-button v-if="row.roleId !== 1" v-hasPermi="'system:role:edit'" link type="primary" @click="toggleStatus(row)">
             {{ row.status === "0" ? "停用" : "启用" }}
           </el-button>
-          <el-button v-if="row.roleId !== 1" link type="danger" @click="onRemove(row)">删除</el-button>
+          <el-button v-if="row.roleId !== 1" v-hasPermi="'system:role:remove'" link type="danger" @click="onRemove(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>

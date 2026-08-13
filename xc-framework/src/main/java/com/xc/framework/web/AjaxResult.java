@@ -36,6 +36,10 @@ public class AjaxResult {
         return fail(401, msg);
     }
 
+    public static AjaxResult forbidden(String msg) {
+        return fail(403, msg);
+    }
+
     public int getCode() {
         return code;
     }

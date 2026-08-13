@@ -9,6 +9,8 @@ import org.springframework.util.StringUtils;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 
+import cn.dev33.satoken.stp.StpUtil;
+
 import com.xc.admin.system.log.service.LogService;
 import com.xc.admin.system.user.domain.LoginBody;
 import com.xc.admin.system.user.domain.SysUser;
@@ -16,7 +18,6 @@ import com.xc.admin.system.user.mapper.SysUserMapper;
 import com.xc.framework.security.ClientInfo;
 import com.xc.framework.security.LoginUser;
 import com.xc.framework.security.SecurityUtils;
-import com.xc.framework.security.TokenService;
 import com.xc.framework.web.ServiceException;
 
 @Service
@@ -24,15 +25,13 @@ public class AuthService {
 
     private final SysUserMapper sysUserMapper;
     private final PasswordEncoder passwordEncoder;
-    private final TokenService tokenService;
     private final UserService userService;
     private final LogService logService;
 
-    public AuthService(SysUserMapper sysUserMapper, PasswordEncoder passwordEncoder, TokenService tokenService,
+    public AuthService(SysUserMapper sysUserMapper, PasswordEncoder passwordEncoder,
                        UserService userService, LogService logService) {
         this.sysUserMapper = sysUserMapper;
         this.passwordEncoder = passwordEncoder;
-        this.tokenService = tokenService;
         this.userService = userService;
         this.logService = logService;
     }
@@ -53,15 +52,17 @@ public class AuthService {
             logService.recordLogin(username, false, "账号已停用");
             throw new ServiceException("账号已停用");
         }
+        StpUtil.login(user.getUserId());
         LoginUser loginUser = new LoginUser();
         loginUser.setUserId(user.getUserId());
         loginUser.setUserName(user.getUserName());
         loginUser.setNickName(user.getNickName());
-        String token = tokenService.create(loginUser);
+        loginUser.setToken(StpUtil.getTokenValue());
+        StpUtil.getTokenSession().set(SecurityUtils.LOGIN_USER_KEY, loginUser);
         userService.recordLogin(user.getUserId(), ClientInfo.ip());
         logService.recordLogin(username, true, "登录成功");
         Map<String, String> data = new HashMap<>();
-        data.put("token", token);
+        data.put("token", StpUtil.getTokenValue());
         return data;
     }
 
@@ -70,17 +71,15 @@ public class AuthService {
         if (current == null) {
             throw new ServiceException("请先登录");
         }
-        LoginUser view = new LoginUser();
-        view.setUserId(current.getUserId());
-        view.setUserName(current.getUserName());
-        view.setNickName(current.getNickName());
-        return view;
+        return current;
     }
 
     public void logout() {
-        LoginUser current = SecurityUtils.getLoginUser();
-        if (current != null) {
-            tokenService.remove(current.getToken());
+        if (!StpUtil.isLogin()) {
+            return;
         }
+        String username = SecurityUtils.getUsername();
+        StpUtil.logout();
+        logService.recordLogin(username, true, "退出成功");
     }
 }

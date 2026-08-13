@@ -16,6 +16,7 @@ new PaginationInnerInterceptor(DbType.DM); // 必须带 DbType
 
 - 插入自增：`useGeneratedKeys`，实体不要塞 ID
 - 父 POM 统一版本；禁止子模块私自改 `spring-boot.version` / `java.release`
-- `jar` 默认；WAR 入口在 `xc-admin` 启动类；不上 Quartz
+- 不上 Quartz；需要定时用 Spring `@Scheduled`（如操作日志按保留天数清理）
+- 会改数据的接口加 `@OperLog`；查询不加；列表不要把操作日志 CLOB 查出来
 - 分包先按业务能力：`com.xc.admin.system.user`，包内再拆 `controller` / `domain` / `mapper` / `service`；禁止把全部业务类平铺进一个 `system` 包；不要再拆 `dto` / `vo` / `converter` / `impl`
 - 配置里的口令用占位符；本地覆盖走 `application-local.yml`

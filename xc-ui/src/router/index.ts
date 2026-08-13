@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
 import { getToken } from "@/utils/auth";
+import { useUserStore } from "@/stores/user";
 
 const Layout = () => import("@/layout/index.vue");
 
@@ -66,7 +67,7 @@ const router = createRouter({
   routes
 });
 
-router.beforeEach((to) => {
+router.beforeEach(async (to) => {
   const title = (to.meta.title as string) || "管理后台";
   document.title = title;
   if (to.meta.public) {
@@ -74,6 +75,15 @@ router.beforeEach((to) => {
   }
   if (!getToken()) {
     return { path: "/login", query: { redirect: to.fullPath } };
+  }
+  const userStore = useUserStore();
+    if (!userStore.sessionLoaded) {
+    try {
+      await userStore.loadSession();
+    } catch {
+      await userStore.logout();
+      return { path: "/login", query: { redirect: to.fullPath } };
+    }
   }
   return true;
 });

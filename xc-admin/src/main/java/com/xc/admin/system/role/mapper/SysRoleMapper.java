@@ -1,5 +1,7 @@
 package com.xc.admin.system.role.mapper;
 
+import java.util.List;
+
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -11,4 +13,6 @@ import com.xc.admin.system.role.domain.SysRole;
 public interface SysRoleMapper extends BaseMapper<SysRole> {
 
     int countByRoleKey(@Param("roleKey") String roleKey, @Param("excludeId") Long excludeId);
+
+    List<String> selectRoleKeysByUserId(@Param("userId") Long userId);
 }

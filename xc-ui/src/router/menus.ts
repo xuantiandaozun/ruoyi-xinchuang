@@ -1,3 +1,5 @@
+import type { SysMenu } from "@/api/system/menu";
+
 export interface MenuItem {
   path: string;
   title: string;
@@ -5,7 +7,7 @@ export interface MenuItem {
   children?: MenuItem[];
 }
 
-/** 操作员侧栏。后续改为后端菜单，标题保持业务语言。 */
+/** 无后台 mock 时的侧栏。接通后由当前用户菜单覆盖。 */
 export const sideMenus: MenuItem[] = [
   {
     path: "/workbench",
@@ -23,3 +25,46 @@ export const sideMenus: MenuItem[] = [
     ]
   }
 ];
+
+const knownPaths = new Set(sideMenus.flatMap((item) => {
+  if (item.children?.length) {
+    return item.children.map((child) => child.path);
+  }
+  return [item.path];
+}));
+
+export function toSideMenus(nodes: SysMenu[], parentPath = ""): MenuItem[] {
+  const items: MenuItem[] = [];
+  for (const node of nodes) {
+    if (node.menuType === "F" || node.visible === "1") {
+      continue;
+    }
+    const path = absPath(parentPath, node.routePath);
+    if (node.menuType === "M") {
+      const children = toSideMenus(node.children || [], path);
+      if (!children.length) {
+        continue;
+      }
+      items.push({ path, title: node.menuName || path, children });
+      continue;
+    }
+    if (!knownPaths.has(path)) {
+      continue;
+    }
+    items.push({ path, title: node.menuName || path });
+  }
+  return items;
+}
+
+function absPath(parent: string, routePath?: string): string {
+  if (!routePath) {
+    return parent || "/";
+  }
+  if (routePath.startsWith("/")) {
+    return routePath;
+  }
+  if (!parent) {
+    return "/" + routePath;
+  }
+  return parent.replace(/\/$/, "") + "/" + routePath;
+}

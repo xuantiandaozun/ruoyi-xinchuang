@@ -18,6 +18,7 @@ import com.xc.admin.system.menu.domain.SysMenu;
 import com.xc.admin.system.menu.mapper.SysMenuMapper;
 import com.xc.admin.system.role.mapper.SysRoleMenuMapper;
 import com.xc.admin.system.role.service.RoleService;
+import com.xc.framework.security.LoginUser;
 import com.xc.framework.security.SecurityUtils;
 import com.xc.framework.web.ServiceException;
 
@@ -32,6 +33,20 @@ public class MenuService {
         this.sysMenuMapper = sysMenuMapper;
         this.sysRoleMenuMapper = sysRoleMenuMapper;
         this.roleService = roleService;
+    }
+
+    public List<SysMenu> routers() {
+        LoginUser current = SecurityUtils.getLoginUser();
+        if (current == null || current.getUserId() == null) {
+            throw new ServiceException("请先登录");
+        }
+        List<SysMenu> menus;
+        if (SecurityUtils.isAdmin(current.getUserId()) || hasAdminRole(current)) {
+            menus = sysMenuMapper.selectAllRouterMenus();
+        } else {
+            menus = sysMenuMapper.selectRouterMenusByUserId(current.getUserId());
+        }
+        return buildTree(excludeUnavailable(menus));
     }
 
     public List<SysMenu> tree(String menuName, String status) {
@@ -181,5 +196,28 @@ public class MenuService {
         if (menu.getIcon() == null) {
             menu.setIcon("");
         }
+    }
+
+    private List<SysMenu> excludeUnavailable(List<SysMenu> menus) {
+        List<SysMenu> result = new ArrayList<>();
+        if (menus == null) {
+            return result;
+        }
+        for (SysMenu menu : menus) {
+            if (isJobMenu(menu)) {
+                continue;
+            }
+            result.add(menu);
+        }
+        return result;
+    }
+
+    private boolean isJobMenu(SysMenu menu) {
+        return "system/job/index".equals(menu.getComponent())
+                || "monitor:job:list".equals(menu.getPerms());
+    }
+
+    private boolean hasAdminRole(LoginUser current) {
+        return current.getRoles() != null && current.getRoles().contains("admin");
     }
 }

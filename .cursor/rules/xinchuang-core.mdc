@@ -9,7 +9,8 @@ alwaysApply: true
 
 - 框架：Spring Boot 2.7.18；ORM：MyBatis-Plus；JDK 编译：11
 - 分页：`PaginationInnerInterceptor` + 写死 `DbType`（达梦用 `DM`）
-- 数据库：达梦按达梦写；禁止把 MySQL 兼容模式当架构
+- 数据库：达梦按达梦写；禁止把 MySQL 兼容模式当架构。存储过程/作业/分区/全文检索/TDE 等专有能力不进 `main`，以后单独开分支
+- 对本机达梦执行 SQL：不危险的可以直接跑；`DROP`、整表清空、删列、缩类型、重导抹数必须先得到批准（见 `AGENTS.md`）
 - 包名：`com.xc.*`；行为学若依，不扩散 `com.ruoyi`
 
 # 禁止

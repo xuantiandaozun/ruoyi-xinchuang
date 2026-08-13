@@ -1,6 +1,8 @@
 import { defineStore } from "pinia";
 import { getProfile, login as loginApi, logout as logoutApi } from "@/api/auth";
+import { listRouters } from "@/api/system/menu";
 import { getToken, removeToken, setToken } from "@/utils/auth";
+import { sideMenus, toSideMenus, type MenuItem } from "@/router/menus";
 import type { AjaxResult, LoginBody } from "@/api/types";
 
 const mockEnabled = import.meta.env.VITE_APP_MOCK_LOGIN === "true";
@@ -9,7 +11,11 @@ export const useUserStore = defineStore("user", {
   state: () => ({
     token: getToken(),
     userName: "",
-    nickName: ""
+    nickName: "",
+    roles: [] as string[],
+    permissions: [] as string[],
+    menus: [] as MenuItem[],
+    sessionLoaded: false
   }),
   actions: {
     async login(form: LoginBody) {
@@ -18,6 +24,10 @@ export const useUserStore = defineStore("user", {
           this.token = "dev-mock-token";
           this.userName = "admin";
           this.nickName = "管理员";
+          this.roles = ["admin"];
+          this.permissions = ["*:*:*"];
+          this.menus = sideMenus;
+          this.sessionLoaded = true;
           setToken(this.token);
           return;
         }
@@ -30,17 +40,30 @@ export const useUserStore = defineStore("user", {
       }
       this.token = token;
       setToken(token);
-      try {
-        const profile = (await getProfile()) as unknown as AjaxResult<{
-          userName?: string;
-          nickName?: string;
-        }>;
-        this.userName = profile.data?.userName || form.username;
-        this.nickName = profile.data?.nickName || form.username;
-      } catch {
-        this.userName = form.username;
-        this.nickName = form.username;
+      await this.loadSession();
+    },
+    async loadSession() {
+      if (mockEnabled) {
+        this.userName = this.userName || "admin";
+        this.nickName = this.nickName || "管理员";
+        this.permissions = this.permissions.length ? this.permissions : ["*:*:*"];
+        this.menus = this.menus.length ? this.menus : sideMenus;
+        this.sessionLoaded = true;
+        return;
       }
+      const profile = (await getProfile()) as unknown as AjaxResult<{
+        userName?: string;
+        nickName?: string;
+        roles?: string[];
+        permissions?: string[];
+      }>;
+      this.userName = profile.data?.userName || "";
+      this.nickName = profile.data?.nickName || this.userName;
+      this.roles = profile.data?.roles || [];
+      this.permissions = profile.data?.permissions || [];
+      const routers = await listRouters();
+      this.menus = toSideMenus(routers.data || []);
+      this.sessionLoaded = true;
     },
     async logout() {
       try {
@@ -53,6 +76,10 @@ export const useUserStore = defineStore("user", {
       this.token = "";
       this.userName = "";
       this.nickName = "";
+      this.roles = [];
+      this.permissions = [];
+      this.menus = [];
+      this.sessionLoaded = false;
       removeToken();
     }
   }

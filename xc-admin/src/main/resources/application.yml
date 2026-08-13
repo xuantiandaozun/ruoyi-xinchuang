@@ -12,6 +12,30 @@ server:
 
 xc:
   db-type: dm
+  log:
+    # 0 表示不自动删。清理走 Spring @Scheduled，不上 Quartz
+    retain-days: 90
+    cleanup-cron: "0 0 2 * * ?"
+    max-body-chars: 1048576
+  token:
+    # 默认 redis。没有会话缓存时显式 store: memory
+    store: ${XC_TOKEN_STORE:redis}
+    redis:
+      host: ${XC_TOKEN_REDIS_HOST:127.0.0.1}
+      port: ${XC_TOKEN_REDIS_PORT:6379}
+      password: ${XC_TOKEN_REDIS_PASSWORD:}
+      database: ${XC_TOKEN_REDIS_DATABASE:0}
+
+sa-token:
+  token-name: Authorization
+  token-prefix: Bearer
+  timeout: 28800
+  is-concurrent: true
+  is-share: false
+  token-style: uuid
+  is-log: false
+  is-read-header: true
+  is-read-cookie: false
 
 mybatis-plus:
   mapper-locations: classpath*:mapper/**/*.xml

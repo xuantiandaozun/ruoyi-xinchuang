@@ -3,7 +3,7 @@
     <template #header>
       <div class="head">
         <span>字典</span>
-        <el-button type="primary" @click="openCreateType">新增</el-button>
+        <el-button v-hasPermi="'system:dict:add'" type="primary" @click="openCreateType">新增</el-button>
       </div>
     </template>
     <el-form :inline="true" class="page-toolbar" @submit.prevent>
@@ -34,9 +34,9 @@
       <el-table-column prop="createTime" label="创建时间" min-width="170" />
       <el-table-column label="操作" width="200" fixed="right">
         <template #default="{ row }">
-          <el-button link type="primary" @click="openData(row)">字典项</el-button>
-          <el-button link type="primary" @click="openEditType(row)">修改</el-button>
-          <el-button link type="danger" @click="onRemoveType(row)">删除</el-button>
+          <el-button v-hasPermi="'system:dict:query'" link type="primary" @click="openData(row)">字典项</el-button>
+          <el-button v-hasPermi="'system:dict:edit'" link type="primary" @click="openEditType(row)">修改</el-button>
+          <el-button v-hasPermi="'system:dict:remove'" link type="danger" @click="onRemoveType(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -78,7 +78,7 @@
 
     <el-drawer v-model="dataVisible" :title="`字典项 · ${currentType?.dictName || ''}`" size="640px" destroy-on-close>
       <div class="drawer-head">
-        <el-button type="primary" @click="openCreateData">新增字典项</el-button>
+        <el-button v-hasPermi="'system:dict:add'" type="primary" @click="openCreateData">新增字典项</el-button>
       </div>
       <el-table v-loading="dataLoading" :data="dataRows" border empty-text="还没有字典项。">
         <el-table-column prop="dictLabel" label="标签" min-width="120" />
@@ -93,8 +93,8 @@
         </el-table-column>
         <el-table-column label="操作" width="140" fixed="right">
           <template #default="{ row }">
-            <el-button link type="primary" @click="openEditData(row)">修改</el-button>
-            <el-button link type="danger" @click="onRemoveData(row)">删除</el-button>
+            <el-button v-hasPermi="'system:dict:edit'" link type="primary" @click="openEditData(row)">修改</el-button>
+            <el-button v-hasPermi="'system:dict:remove'" link type="danger" @click="onRemoveData(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>

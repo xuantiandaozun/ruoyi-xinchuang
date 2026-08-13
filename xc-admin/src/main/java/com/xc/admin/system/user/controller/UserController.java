@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
+
 import com.xc.admin.system.log.domain.OperLog;
 import com.xc.admin.system.user.domain.ChangeStatusBody;
 import com.xc.admin.system.user.domain.ResetPwdBody;
@@ -27,27 +29,32 @@ public class UserController {
         this.userService = userService;
     }
 
+    @SaCheckPermission("system:user:list")
     @GetMapping("/list")
     public AjaxResult list(UserQuery query) {
         return AjaxResult.ok("查询成功", userService.page(query));
     }
 
+    @SaCheckPermission("system:user:query")
     @GetMapping("/{userId}")
     public AjaxResult get(@PathVariable Long userId) {
         return AjaxResult.ok("查询成功", userService.get(userId));
     }
 
+    @SaCheckPermission("system:user:list")
     @GetMapping("/deptOptions")
     public AjaxResult deptOptions() {
         return AjaxResult.ok("查询成功", userService.deptOptions());
     }
 
+    @SaCheckPermission("system:user:list")
     @GetMapping("/roleOptions")
     public AjaxResult roleOptions() {
         return AjaxResult.ok("查询成功", userService.roleOptions());
     }
 
     @OperLog(title = "用户", businessType = 1)
+    @SaCheckPermission("system:user:add")
     @PostMapping
     public AjaxResult add(@RequestBody SysUser user) {
         userService.add(user);
@@ -55,6 +62,7 @@ public class UserController {
     }
 
     @OperLog(title = "用户", businessType = 2)
+    @SaCheckPermission("system:user:edit")
     @PutMapping
     public AjaxResult update(@RequestBody SysUser user) {
         userService.update(user);
@@ -62,6 +70,7 @@ public class UserController {
     }
 
     @OperLog(title = "用户", businessType = 3)
+    @SaCheckPermission("system:user:remove")
     @DeleteMapping("/{userIds}")
     public AjaxResult remove(@PathVariable Long[] userIds) {
         userService.remove(userIds);
@@ -69,6 +78,7 @@ public class UserController {
     }
 
     @OperLog(title = "用户", businessType = 2)
+    @SaCheckPermission("system:user:resetPwd")
     @PutMapping("/resetPwd")
     public AjaxResult resetPwd(@RequestBody ResetPwdBody body) {
         userService.resetPwd(body);
@@ -76,6 +86,7 @@ public class UserController {
     }
 
     @OperLog(title = "用户", businessType = 2)
+    @SaCheckPermission("system:user:edit")
     @PutMapping("/changeStatus")
     public AjaxResult changeStatus(@RequestBody ChangeStatusBody body) {
         userService.changeStatus(body);

@@ -21,11 +21,12 @@
 | 管理端前端骨架 | 完成 | 登录 / 工作台 / 系统管理页；开发环境已关 mock |
 | `sql/dm8/` 初始化脚本 | 完成 | 本机 DM8 已导入；用户、角色、菜单、字典及关联表 |
 | 达梦连通与登录 | 完成 | 本机 `DmJdbcDriver8`；`/login` `/logout` `/profile` 查库 |
-| 用户 / 角色 / 菜单 / 字典 / 日志 | 完成（代码） | 写在 `xc-admin`；管理端已接真接口；待本机点验 |
+| 用户 / 角色 / 菜单 / 字典 / 日志 | 完成（代码） | 写在 `xc-admin`；管理端已接真接口；操作日志记请求/返回（CLOB）；按 `xc.log.retain-days` 定时清理过期记录；待本机点验 |
+| 权限落地 / Sa-Token | 完成（代码） | 鉴权改 Sa-Token；登录装入角色权限；接口按权限标识拦截；侧栏按当前用户菜单；会话默认 Redis 协议，无缓存时显式 `memory` |
 | Docker Compose 一键起 | 未开始 | |
 | 麒麟冒烟 | 未开始 | |
 | 演示 GIF | 未开始 | |
-| 定时任务 / Quartz | 已砍 | 不上 Quartz；需要时用 Spring `@Scheduled`，不进 P0 |
+| 定时任务 / Quartz | 已砍 | 不上 Quartz；操作日志清理用 Spring `@Scheduled` |
 
 ## 下一件（只做这一件）
 

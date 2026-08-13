@@ -31,6 +31,8 @@
 |---|---|---|
 | 不是 group by 表达式 | 达梦 GROUP BY 更严 | 改 SQL，见方言文档 |
 | CLOB 列表接口异常 | 当成流取出 | `clobAsString=1` |
+| 操作日志入参被截断 | `OPER_PARAM` / `JSON_RESULT` 用了 `VARCHAR(2000)` | 改为 CLOB；已有库执行 `sql/dm8/alter_oper_log_clob.sql` |
+| 操作日志列表变慢或内存高 | 分页把 CLOB 全文查出来 | 列表排除 `OPER_PARAM`、`JSON_RESULT`，详情再取 |
 | 只读事务里修改数据 | `setReadOnly(true)` 与兼容模式 | 应用不要随意只读连接 |
 
 ## 本机配置加载

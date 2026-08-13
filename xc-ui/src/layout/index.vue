@@ -10,7 +10,7 @@
         active-text-color="#ffffff"
         router
       >
-        <template v-for="item in sideMenus" :key="item.path">
+        <template v-for="item in menus" :key="item.path">
           <el-sub-menu v-if="item.children?.length" :index="item.path">
             <template #title>{{ item.title }}</template>
             <el-menu-item v-for="child in item.children" :key="child.path" :index="child.path">
@@ -42,7 +42,6 @@
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { settings } from "@/settings";
-import { sideMenus } from "@/router/menus";
 import { useAppStore } from "@/stores/app";
 import { useUserStore } from "@/stores/user";
 
@@ -50,6 +49,7 @@ const route = useRoute();
 const router = useRouter();
 const appStore = useAppStore();
 const userStore = useUserStore();
+const menus = computed(() => userStore.menus);
 
 const active = computed(() => route.path);
 const currentTitle = computed(() => (route.meta.title as string) || settings.title);

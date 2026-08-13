@@ -37,6 +37,12 @@ public class SysOperLog {
     @TableField("OPER_IP")
     private String operIp;
 
+    @TableField("OPER_PARAM")
+    private String operParam;
+
+    @TableField("JSON_RESULT")
+    private String jsonResult;
+
     @TableField("STATUS")
     private Integer status;
 
@@ -119,6 +125,22 @@ public class SysOperLog {
 
     public void setOperIp(String operIp) {
         this.operIp = operIp;
+    }
+
+    public String getOperParam() {
+        return operParam;
+    }
+
+    public void setOperParam(String operParam) {
+        this.operParam = operParam;
+    }
+
+    public String getJsonResult() {
+        return jsonResult;
+    }
+
+    public void setJsonResult(String jsonResult) {
+        this.jsonResult = jsonResult;
     }
 
     public Integer getStatus() {

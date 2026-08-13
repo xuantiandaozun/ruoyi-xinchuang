@@ -6,7 +6,8 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * 记录一次管理操作。businessType：1新增 2修改 3删除。
+ * 记录一次会改数据的管理操作。businessType：1新增 2修改 3删除。
+ * 查询不要加。切面会写入请求参数和返回参数。
  */
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)

@@ -21,6 +21,8 @@
 | ORM | MyBatis-Plus 3.5.x + `mybatis-plus-boot-starter` |
 | 分页 | `PaginationInnerInterceptor`，**写死 `DbType`** |
 | 前端 | Vue 3 + Element Plus |
+| 鉴权 | Sa-Token（国内开源）；禁止与 Spring Security 并存 |
+| 缓存 | 默认 Redis 协议；无缓存时显式 `xc.token.store=memory` |
 | 数据库主线 | 达梦 DM8，按达梦方言写，不把 MySQL 兼容模式当架构 |
 | 部署 | 同一套代码：`jar`（内嵌 Tomcat）+ 预留 `war`（TongWeb） |
 | 定时 | 需要时用 Spring `@Scheduled`，**不上 Quartz** |
@@ -36,6 +38,7 @@
 - 一物一码、防伪溯源相关能力
 - 一次 PR 同时升 Boot + MP 大版本 + JDK release
 - 新增 **代码生成器** 模块或后台「在线生成代码」页面
+- 在 `main` 上用达梦专有能力做架构：存储过程/包/触发器写业务、达梦作业、全文检索、空间、对象类型、DBLINK、默认表分区、库级 TDE/审计当产品路径。这些以后单独开分支再试；`main` 只把达梦当达梦写（IDENTITY、CLOB、NVL、`DbType.DM`），不退回 MySQL 兼容模式
 - 恢复 `xc-system`、`xc-quartz`、`xc-boot-web`、`xc-common`、`xc-adapter-crypto` 作为独立 Maven 模块
 
 ## 模块怎么理解
@@ -45,7 +48,7 @@
 | 模块 | 改谁 | 放什么 |
 |---|---|---|
 | `xc-admin` | 现场项目主要改这里 | 启动、WAR 入口、用户/角色/菜单/字典/日志 |
-| `xc-framework` | 少改 | Token、Security、异常、`AjaxResult`、国密 SPI |
+| `xc-framework` | 少改 | Sa-Token、异常、`AjaxResult`、国密 SPI |
 | `xc-adapter-db` | 少改 | 分页 `DbType`、方言 |
 
 新业务小的仍放 `xc-admin`；大了再新建 `xc-xxx`，依赖 `xc-framework`。不要把项目业务塞进 `xc-framework` 或 `xc-adapter-db`。
@@ -58,6 +61,16 @@
 2. `xc-admin` 里按**业务能力**建包，包内再按 `controller` / `domain` / `mapper` / `service` 分层（见下方分包）
 3. 列表分页只走 `xc-adapter-db` 的拦截器；XML 禁止 `LIMIT`
 4. 一次只加一个业务对象，并补菜单 SQL
+5. 会改数据的接口必须加 `@OperLog`（请求/返回由切面写入）；查询列表和详情不加
+
+## 业务操作日志
+
+操作员「日志」页只看业务审计，不要和 SLF4J/Logback 运行日志混为一谈。
+
+- **必须记**：增、删、改、授权、重置口令等会改数据的接口加 `@OperLog`。查询不加。日志页自己的删除/清理不加，避免写进正被清理的表。
+- **记什么**：模块、动作、人、URL、IP、成败、耗时，以及**请求参数和返回参数**。口令、secret 等字段写入前脱敏为 `******`。登录/退出记 `SYS_LOGININFOR`，不要记入口令。
+- **表结构**：`SYS_OPER_LOG.OPER_PARAM`、`JSON_RESULT` 用达梦 **CLOB**，禁止 `VARCHAR(2000)` 扛入参。JDBC 已要求 `clobAsString=1`。列表查询不要 SELECT 这两列，详情接口再取全文。
+- **清理**：Spring `@Scheduled`，不上 Quartz、不做定时任务管理页。保留天数 `xc.log.retain-days`（默认 90，`0` 表示不自动删）。后台提供「清理过期」，不要把「一键清空全部审计」当主路径。
 
 ## 前端加页
 
@@ -123,7 +136,7 @@ com.xc.admin.system.role.service
 com.xc.admin.system.menu.{controller,domain,mapper,service}
 com.xc.admin.system.dict.{controller,domain,mapper,service}
 com.xc.admin.system.log.{controller,domain,mapper,service,aspect}
-com.xc.framework.security                   Token、过滤器、LoginUser
+com.xc.framework.security                   Sa-Token、LoginUser
 com.xc.framework.web                        AjaxResult、业务异常、全局异常
 com.xc.framework.crypto                     国密 SPI
 ```
@@ -151,7 +164,30 @@ com.xc.framework.crypto                     国密 SPI
 - `main` / `line-2.7`：接现在的信创单（JDK 8/11、TongWeb 7）
 - `line-3`：现场具备 JDK 17 + TongWeb 8 后再切主线
 - 达梦脚本与方言两线共用，禁止每条线复制一份互不相干的 SQL
+- 达梦专有能力（存储过程、作业、分区、全文检索、TDE 等）不进 `main`，后续单独开分支试验；不要把试验成果直接合回主线当默认架构
 - `javax` → `jakarta` 靠切分支，不靠再拆一个 Web 模块。升 Boot 改 `xc-admin` 启动类 import + 父 POM
+
+## 对本机达梦执行 SQL
+
+Agent 可以连本机达梦执行脚本（用业务用户，不用 SYSDBA）。按会不会丢数据分级，不要把所有 SQL 都停下来问一遍，也不要擅自跑会抹库的语句。
+
+**可以直接执行（不危险）**
+
+- 只读：`SELECT`、查表结构（如 `USER_TAB_COLUMNS`）
+- `COMMENT ON`
+- 新建空表（不覆盖已有对象）
+- `ALTER` 加可空列或带默认值的列、加索引
+- `ALTER` 加宽类型（`VARCHAR` 加长、`VARCHAR` → `CLOB`）
+
+**必须先得到用户批准（危险）**
+
+- `DROP` / `TRUNCATE`
+- 无 `WHERE` 或整表 `DELETE` / `UPDATE`
+- 删列、缩类型、改主键 / 唯一约束
+- `drop.sql`、重新导入会清空业务数据
+- `SYSDBA`、`CREATE`/`DROP USER`、`GRANT`、改库口令
+
+判断不清时当作危险：先写明要执行什么、会不会丢数据，等用户明确说可以再跑。不要把口令写进可提交文件，也不要在回复里回显口令。
 
 ## 临时文件
 

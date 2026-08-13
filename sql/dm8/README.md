@@ -7,6 +7,7 @@
 | 文件 | 用途 |
 |---|---|
 | `xc_admin.sql` | 建表 + 用户 / 角色 / 菜单 / 字典等初始数据 |
+| `alter_oper_log_clob.sql` | 已有库：操作日志入参/出参改为 CLOB |
 | `drop.sql` | 删除本套业务表，便于清空后重新导入 |
 
 不要把 MySQL 脚本改几个类型后放进来。不上 Quartz，不提供 QRTZ 脚本。`SYS_JOB` 表可留在脚本里，开源版不接任务管理。
@@ -22,7 +23,9 @@ GRANT RESOURCE TO XC_ADMIN;
 
 2. 用 `XC_ADMIN` 登录，执行 `xc_admin.sql`。脚本内已 `SET SCHEMA XC_ADMIN`。
 3. JDBC URL 必须带 `schema=XC_ADMIN`，与 `application-dm.yml` 一致。
-4. 需要重导时：先执行 `drop.sql`，再执行 `xc_admin.sql`。
+4. 需要重导时：先执行 `drop.sql`，再执行 `xc_admin.sql`。这会清空业务数据，Agent 不得自行执行，必须先得到批准。
+
+对本机已有库跑变更脚本时：加宽类型、加列、加索引、只读查询可以直接执行；`DROP` / 整表清空 / 重导必须先问。细则见根目录 `AGENTS.md`「对本机达梦执行 SQL」。
 
 应用禁止使用 SYSDBA。仓库不提供达梦安装包或 license。
 

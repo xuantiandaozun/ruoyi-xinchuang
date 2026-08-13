@@ -24,6 +24,7 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <spring-boot.version>2.7.18</spring-boot.version>
         <mybatis-plus.version>3.5.9</mybatis-plus.version>
+        <sa-token.version>1.39.0</sa-token.version>
         <!-- 本机达梦安装目录；现场改 -Ddm.home=... -->
         <dm.home>D:/dmdbms</dm.home>
         <dm.jdbc.path>${dm.home}/drivers/jdbc/DmJdbcDriver8.jar</dm.jdbc.path>
@@ -55,6 +56,16 @@
                 <groupId>com.xc</groupId>
                 <artifactId>xc-framework</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-spring-boot-starter</artifactId>
+                <version>${sa-token.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>cn.dev33</groupId>
+                <artifactId>sa-token-redis-jackson</artifactId>
+                <version>${sa-token.version}</version>
             </dependency>
             <!-- 与本机/现场安装目录 drivers/jdbc 对齐；不提交 jar -->
             <dependency>

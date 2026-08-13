@@ -20,9 +20,11 @@ import com.xc.framework.web.ServiceException;
 public class OperLogAspect {
 
     private final LogService logService;
+    private final OperLogPayload payload;
 
-    public OperLogAspect(LogService logService) {
+    public OperLogAspect(LogService logService, OperLogPayload payload) {
         this.logService = logService;
+        this.payload = payload;
     }
 
     @Around("@annotation(operLog)")
@@ -38,9 +40,11 @@ public class OperLogAspect {
         row.setRequestMethod(ClientInfo.method());
         MethodSignature signature = (MethodSignature) joinPoint.getSignature();
         row.setMethod(signature.getDeclaringType().getSimpleName() + "." + signature.getName());
+        row.setOperParam(payload.request(joinPoint));
         try {
             Object result = joinPoint.proceed();
             row.setStatus(0);
+            row.setJsonResult(payload.response(result));
             return result;
         } catch (Throwable e) {
             row.setStatus(1);

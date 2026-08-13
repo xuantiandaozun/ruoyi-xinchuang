@@ -9,6 +9,8 @@ export interface SysOperLog {
   operName?: string;
   operUrl?: string;
   operIp?: string;
+  operParam?: string;
+  jsonResult?: string;
   status?: number;
   errorMsg?: string;
   operTime?: string;
@@ -24,6 +26,10 @@ export interface SysLoginLog {
   loginTime?: string;
 }
 
+export interface LogPolicy {
+  retainDays?: number;
+}
+
 export interface OperLogQuery extends PageQuery {
   operName?: string;
   title?: string;
@@ -35,8 +41,16 @@ export interface LoginLogQuery extends PageQuery {
   status?: string;
 }
 
+export function getLogPolicy() {
+  return request.get("/system/log/policy") as Promise<AjaxResult<LogPolicy>>;
+}
+
 export function listOperLogs(params: OperLogQuery) {
   return request.get("/system/log/oper/list", { params }) as Promise<AjaxResult<PageData<SysOperLog>>>;
+}
+
+export function getOperLog(operId: number) {
+  return request.get(`/system/log/oper/${operId}`) as Promise<AjaxResult<SysOperLog>>;
 }
 
 export function removeOperLogs(operIds: number[]) {
@@ -44,7 +58,7 @@ export function removeOperLogs(operIds: number[]) {
 }
 
 export function cleanOperLogs() {
-  return request.delete("/system/log/oper/clean") as Promise<AjaxResult>;
+  return request.delete("/system/log/oper/clean") as Promise<AjaxResult<number>>;
 }
 
 export function listLoginLogs(params: LoginLogQuery) {
@@ -56,5 +70,5 @@ export function removeLoginLogs(infoIds: number[]) {
 }
 
 export function cleanLoginLogs() {
-  return request.delete("/system/log/login/clean") as Promise<AjaxResult>;
+  return request.delete("/system/log/login/clean") as Promise<AjaxResult<number>>;
 }

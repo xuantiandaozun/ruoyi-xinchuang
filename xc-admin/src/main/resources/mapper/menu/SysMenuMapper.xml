@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xc.admin.system.menu.mapper.SysMenuMapper">
+
+    <sql id="routerColumns">
+        m.MENU_ID, m.MENU_NAME, m.PARENT_ID, m.ORDER_NUM, m.ROUTE_PATH, m.COMPONENT,
+        m.MENU_TYPE, m.VISIBLE, m.STATUS, m.PERMS, m.ICON, m.CREATE_BY, m.CREATE_TIME,
+        m.UPDATE_BY, m.UPDATE_TIME, m.REMARK
+    </sql>
+
+    <select id="selectPermsByUserId" resultType="string">
+        SELECT DISTINCT m.PERMS
+        FROM SYS_MENU m
+        INNER JOIN SYS_ROLE_MENU rm ON m.MENU_ID = rm.MENU_ID
+        INNER JOIN SYS_USER_ROLE ur ON rm.ROLE_ID = ur.ROLE_ID
+        INNER JOIN SYS_ROLE r ON ur.ROLE_ID = r.ROLE_ID
+        WHERE ur.USER_ID = #{userId}
+          AND r.DEL_FLAG = '0'
+          AND r.STATUS = '0'
+          AND m.STATUS = '0'
+          AND m.PERMS IS NOT NULL
+          AND m.PERMS &lt;&gt; ''
+    </select>
+
+    <select id="selectRouterMenusByUserId" resultType="com.xc.admin.system.menu.domain.SysMenu">
+        SELECT DISTINCT <include refid="routerColumns"/>
+        FROM SYS_MENU m
+        INNER JOIN SYS_ROLE_MENU rm ON m.MENU_ID = rm.MENU_ID
+        INNER JOIN SYS_USER_ROLE ur ON rm.ROLE_ID = ur.ROLE_ID
+        INNER JOIN SYS_ROLE r ON ur.ROLE_ID = r.ROLE_ID
+        WHERE ur.USER_ID = #{userId}
+          AND r.DEL_FLAG = '0'
+          AND r.STATUS = '0'
+          AND m.STATUS = '0'
+          AND m.VISIBLE = '0'
+          AND m.MENU_TYPE IN ('M', 'C')
+        ORDER BY m.PARENT_ID, m.ORDER_NUM, m.MENU_ID
+    </select>
+
+    <select id="selectAllRouterMenus" resultType="com.xc.admin.system.menu.domain.SysMenu">
+        SELECT <include refid="routerColumns"/>
+        FROM SYS_MENU m
+        WHERE m.STATUS = '0'
+          AND m.VISIBLE = '0'
+          AND m.MENU_TYPE IN ('M', 'C')
+        ORDER BY m.PARENT_ID, m.ORDER_NUM, m.MENU_ID
+    </select>
+</mapper>

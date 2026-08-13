@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
+
 import com.xc.admin.system.log.domain.OperLog;
 import com.xc.admin.system.menu.domain.SysMenu;
 import com.xc.admin.system.menu.service.MenuService;
@@ -25,18 +27,26 @@ public class MenuController {
         this.menuService = menuService;
     }
 
+    @GetMapping("/routers")
+    public AjaxResult routers() {
+        return AjaxResult.ok("查询成功", menuService.routers());
+    }
+
+    @SaCheckPermission("system:menu:list")
     @GetMapping("/list")
     public AjaxResult list(@RequestParam(required = false) String menuName,
                            @RequestParam(required = false) String status) {
         return AjaxResult.ok("查询成功", menuService.tree(menuName, status));
     }
 
-    @GetMapping("/{menuId}")
+    @SaCheckPermission("system:menu:query")
+    @GetMapping("/{menuId:\\d+}")
     public AjaxResult get(@PathVariable Long menuId) {
         return AjaxResult.ok("查询成功", menuService.get(menuId));
     }
 
     @OperLog(title = "菜单", businessType = 1)
+    @SaCheckPermission("system:menu:add")
     @PostMapping
     public AjaxResult add(@RequestBody SysMenu menu) {
         menuService.add(menu);
@@ -44,6 +54,7 @@ public class MenuController {
     }
 
     @OperLog(title = "菜单", businessType = 2)
+    @SaCheckPermission("system:menu:edit")
     @PutMapping
     public AjaxResult update(@RequestBody SysMenu menu) {
         menuService.update(menu);
@@ -51,6 +62,7 @@ public class MenuController {
     }
 
     @OperLog(title = "菜单", businessType = 3)
+    @SaCheckPermission("system:menu:remove")
     @DeleteMapping("/{menuId}")
     public AjaxResult remove(@PathVariable Long menuId) {
         menuService.remove(menuId);

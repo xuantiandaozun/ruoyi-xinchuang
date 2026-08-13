@@ -7,7 +7,9 @@
 3. 适配层是仓库资产；系统功能在启动工程里，预期被二次开发改。
 4. 不采用 Solon：改造单客户存量是 Spring；招标常写 Spring Boot。Solon 只作为「为何不用」写在文档，不进依赖。
 5. **不内置代码生成器。** 新功能由 Agent 按 `AGENTS.md` 与方言约定直接写。
-6. **不上 Quartz。** 需要定时用 Spring `@Scheduled`。
+6. **不上 Quartz。** 需要定时用 Spring `@Scheduled`（操作日志按 `xc.log.retain-days` 清理过期记录）。
+7. **业务操作日志必须记。** 会改数据的接口加 `@OperLog`；切面写入请求参数和返回参数；长文本用达梦 CLOB。登录/退出记登录记录，不记入口令。
+8. **达梦专有能力不进 `main`。** 存储过程、达梦作业、分区、全文检索、TDE 等以后单独开分支。主线只按达梦方言建表和写 SQL，业务规则留在 Java，便于换金仓、便于现场改 `xc-admin`。
 
 ## 模块
 
@@ -17,7 +19,7 @@
 XCRuoYi/
 ├── pom.xml                 父工程，版本只在这里改
 ├── xc-admin                启动 + 用户/角色/菜单/字典/日志 + WAR 入口
-├── xc-framework            安全、Token、异常、AjaxResult、国密 SPI
+├── xc-framework            Sa-Token、异常、AjaxResult、国密 SPI
 ├── xc-adapter-db           DbType、databaseId、达梦/金仓分页
 ├── xc-ui                   Vue3 管理端（Vite + Element Plus）
 ├── sql/mysql               对照用
@@ -68,6 +70,18 @@ xc-ui  →  xc-admin  →  xc-framework  →  xc-adapter-db
 
 `javax` / `jakarta` 隔离靠 Git 分支，不靠独立 Web 模块。业务 Controller 不直接依赖 Servlet API；启动类和安全过滤器可以。升大版本 = 改 `xc-admin` 启动类 import + 父 POM + 换 MP starter 坐标。细节见 [upgrade.md](upgrade.md)。
 
+## 应用层选型
+
+招标和安可名录管的是运行时（麒麟、达梦、TongWeb），不点名 Java 权限库。应用层尽量用国内开源，框架本体仍锁 Spring Boot（不上 Solon）：
+
+| 层 | 选型 | 说明 |
+|---|---|---|
+| 应用框架 | Spring Boot 2.7.18 | 已锁定；招标常见 Spring Boot |
+| 鉴权 | Sa-Token | 国内开源；禁止与 Spring Security 并存 |
+| ORM | MyBatis-Plus | 国内 |
+| 前端 | Vue 3 + Element Plus | 国内组件库 |
+| 缓存 | 默认 Redis 协议；无缓存时显式 `xc.token.store=memory` | 不绑开源 Redis 发行版，现场可换成国产兼容缓存 |
+
 ## 安全组件
 
-P0 沿用一套权限实现（当前为 Spring Security，禁止再引入 Sa-Token 并存）。国密不进默认登录链路，走 `com.xc.framework.crypto.CryptoProvider`，默认 `NoOpCryptoProvider`。
+鉴权用 **Sa-Token**（国内开源），不要再引入 Spring Security 并存。口令哈希仍用 BCrypt（`spring-security-crypto`），与已入库口令兼容。会话默认走 Redis 协议；无缓存环境显式 `xc.token.store=memory`。现场可换成国产兼容缓存。国密不进默认登录链路，走 `com.xc.framework.crypto.CryptoProvider`，默认 `NoOpCryptoProvider`。

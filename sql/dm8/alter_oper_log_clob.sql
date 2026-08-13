@@ -1,0 +1,12 @@
+-- 已有库：操作日志入参/出参改为 CLOB，避免 VARCHAR(2000) 截断。
+-- 用业务用户 XC_ADMIN 执行，不要用 SYSDBA。
+-- 新库直接导入 xc_admin.sql，不必执行本脚本。
+-- 若 MODIFY 失败，可 drop.sql 后重新导入 xc_admin.sql（会清空业务数据）。
+
+SET SCHEMA XC_ADMIN;
+
+ALTER TABLE SYS_OPER_LOG MODIFY OPER_PARAM CLOB;
+ALTER TABLE SYS_OPER_LOG MODIFY JSON_RESULT CLOB;
+
+COMMENT ON COLUMN SYS_OPER_LOG.OPER_PARAM IS '请求参数';
+COMMENT ON COLUMN SYS_OPER_LOG.JSON_RESULT IS '返回参数';

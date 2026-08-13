@@ -6,7 +6,13 @@ export function login(data: LoginBody) {
 }
 
 export function getProfile() {
-  return request.get<AjaxResult<{ userName: string; nickName: string }>>("/system/user/profile");
+  return request.get<AjaxResult<{
+    userId?: number;
+    userName: string;
+    nickName: string;
+    roles?: string[];
+    permissions?: string[];
+  }>>("/system/user/profile");
 }
 
 export function logout() {

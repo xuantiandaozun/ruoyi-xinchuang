@@ -21,6 +21,10 @@ export function listMenus(params?: { menuName?: string; status?: string }) {
   return request.get("/system/menu/list", { params }) as Promise<AjaxResult<SysMenu[]>>;
 }
 
+export function listRouters() {
+  return request.get("/system/menu/routers") as Promise<AjaxResult<SysMenu[]>>;
+}
+
 export function getMenu(menuId: number) {
   return request.get(`/system/menu/${menuId}`) as Promise<AjaxResult<SysMenu>>;
 }

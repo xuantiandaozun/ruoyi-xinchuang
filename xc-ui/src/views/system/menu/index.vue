@@ -3,7 +3,7 @@
     <template #header>
       <div class="head">
         <span>菜单</span>
-        <el-button type="primary" @click="openCreate(0)">新增</el-button>
+        <el-button v-hasPermi="'system:menu:add'" type="primary" @click="openCreate(0)">新增</el-button>
       </div>
     </template>
     <el-form :inline="true" class="page-toolbar" @submit.prevent>
@@ -47,9 +47,9 @@
       </el-table-column>
       <el-table-column label="操作" width="200" fixed="right">
         <template #default="{ row }">
-          <el-button link type="primary" @click="openCreate(row.menuId)">新增</el-button>
-          <el-button link type="primary" @click="openEdit(row)">修改</el-button>
-          <el-button link type="danger" @click="onRemove(row)">删除</el-button>
+          <el-button v-hasPermi="'system:menu:add'" link type="primary" @click="openCreate(row.menuId)">新增</el-button>
+          <el-button v-hasPermi="'system:menu:edit'" link type="primary" @click="openEdit(row)">修改</el-button>
+          <el-button v-hasPermi="'system:menu:remove'" link type="danger" @click="onRemove(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>

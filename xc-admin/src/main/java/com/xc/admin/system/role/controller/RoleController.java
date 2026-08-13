@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import cn.dev33.satoken.annotation.SaCheckPermission;
+
 import com.xc.admin.system.log.domain.OperLog;
 import com.xc.admin.system.role.domain.RoleQuery;
 import com.xc.admin.system.role.domain.RoleStatusBody;
@@ -26,17 +28,20 @@ public class RoleController {
         this.roleService = roleService;
     }
 
+    @SaCheckPermission("system:role:list")
     @GetMapping("/list")
     public AjaxResult list(RoleQuery query) {
         return AjaxResult.ok("查询成功", roleService.page(query));
     }
 
+    @SaCheckPermission("system:role:query")
     @GetMapping("/{roleId}")
     public AjaxResult get(@PathVariable Long roleId) {
         return AjaxResult.ok("查询成功", roleService.get(roleId));
     }
 
     @OperLog(title = "角色", businessType = 1)
+    @SaCheckPermission("system:role:add")
     @PostMapping
     public AjaxResult add(@RequestBody SysRole role) {
         roleService.add(role);
@@ -44,6 +49,7 @@ public class RoleController {
     }
 
     @OperLog(title = "角色", businessType = 2)
+    @SaCheckPermission("system:role:edit")
     @PutMapping
     public AjaxResult update(@RequestBody SysRole role) {
         roleService.update(role);
@@ -51,6 +57,7 @@ public class RoleController {
     }
 
     @OperLog(title = "角色", businessType = 3)
+    @SaCheckPermission("system:role:remove")
     @DeleteMapping("/{roleIds}")
     public AjaxResult remove(@PathVariable Long[] roleIds) {
         roleService.remove(roleIds);
@@ -58,6 +65,7 @@ public class RoleController {
     }
 
     @OperLog(title = "角色", businessType = 2)
+    @SaCheckPermission("system:role:edit")
     @PutMapping("/changeStatus")
     public AjaxResult changeStatus(@RequestBody RoleStatusBody body) {
         roleService.changeStatus(body.getRoleId(), body.getStatus());

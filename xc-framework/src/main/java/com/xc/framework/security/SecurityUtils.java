@@ -1,23 +1,31 @@
 package com.xc.framework.security;
 
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
+import cn.dev33.satoken.session.SaSession;
+import cn.dev33.satoken.stp.StpUtil;
+
+import java.util.LinkedHashSet;
 
 public final class SecurityUtils {
+
+    public static final String LOGIN_USER_KEY = "loginUser";
 
     private SecurityUtils() {
     }
 
     public static LoginUser getLoginUser() {
-        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null) {
+        if (!StpUtil.isLogin()) {
             return null;
         }
-        Object principal = authentication.getPrincipal();
-        if (principal instanceof LoginUser) {
-            return (LoginUser) principal;
+        SaSession session = StpUtil.getTokenSession();
+        Object stored = session.get(LOGIN_USER_KEY);
+        if (!(stored instanceof LoginUser)) {
+            return null;
         }
-        return null;
+        LoginUser user = (LoginUser) stored;
+        user.setToken(StpUtil.getTokenValue());
+        user.setRoles(new LinkedHashSet<>(StpUtil.getRoleList()));
+        user.setPermissions(new LinkedHashSet<>(StpUtil.getPermissionList()));
+        return user;
     }
 
     public static String getUsername() {

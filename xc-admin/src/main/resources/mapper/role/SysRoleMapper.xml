@@ -9,4 +9,13 @@
             AND ROLE_ID &lt;&gt; #{excludeId}
         </if>
     </select>
+
+    <select id="selectRoleKeysByUserId" resultType="string">
+        SELECT r.ROLE_KEY
+        FROM SYS_ROLE r
+        INNER JOIN SYS_USER_ROLE ur ON r.ROLE_ID = ur.ROLE_ID
+        WHERE ur.USER_ID = #{userId}
+          AND r.DEL_FLAG = '0'
+          AND r.STATUS = '0'
+    </select>
 </mapper>
