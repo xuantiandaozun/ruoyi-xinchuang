@@ -27,7 +27,7 @@
 | JDK | 毕昇 11 / Dragonwell 11 / 麒麟 JDK 11 | 待验证 |
 | 应用服务器 | 东方通 TongWeb 7（war / `javax`） | 工程预留 |
 | 反向代理 | Nginx；严项目换 TongHttpServer 等 | 文档预留 |
-| 缓存 | 默认 Redis 协议；无缓存时显式 `xc.token.store=memory` | 代码已接 Sa-Token；本机 Redis 待点验 |
+| 缓存 | 默认 Redis 协议；无缓存时显式 `xc.token.store=memory`；键前缀默认 `xc:` | 代码已接 Sa-Token；本机遇旧会话撞车已修，待再点验登录 |
 | 国密 | SM2/SM3/SM4 SPI | 未开始 |
 
 ## 后续线

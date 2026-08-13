@@ -34,6 +34,10 @@ public class TokenProperties {
         private int port = 6379;
         private String password = "";
         private int database = 0;
+        /**
+         * 会话键前缀。本机 Redis 常被其它若依 / Sa-Token 占用 0 号库，不加前缀会读到对方会话。
+         */
+        private String keyPrefix = "xc:";
 
         public String getHost() {
             return host;
@@ -65,6 +69,14 @@ public class TokenProperties {
 
         public void setDatabase(int database) {
             this.database = database;
+        }
+
+        public String getKeyPrefix() {
+            return keyPrefix;
+        }
+
+        public void setKeyPrefix(String keyPrefix) {
+            this.keyPrefix = keyPrefix;
         }
     }
 }

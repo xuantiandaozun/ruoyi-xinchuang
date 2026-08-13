@@ -1,6 +1,21 @@
 $sidebar-width: 220px;
 $navbar-height: 56px;
-$primary: #1f6feb;
-$bg-page: #f3f5f7;
-$bg-sidebar: #1c2430;
-$text-sidebar: #c5ccd6;
+
+$primary: #1e5f8a;
+$primary-hover: #184e72;
+$primary-active: #14405d;
+$ink: #0c1a2b;
+$ink-soft: #15283d;
+$page: #eef1f5;
+$text: #1a2433;
+$muted: #5a6878;
+$line: #e2e8ef;
+$sidebar-text: #9aafc2;
+$motion-fast: 150ms;
+$motion-base: 180ms;
+$motion-layout: 240ms;
+$motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+$bg-page: $page;
+$bg-sidebar: $ink;
+$text-sidebar: $sidebar-text;

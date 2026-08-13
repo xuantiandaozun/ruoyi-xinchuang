@@ -74,7 +74,7 @@
 
 ## 前端加页
 
-在 `xc-ui`：`views/` 新页面 → `router/index.ts` → `router/menus.ts`。文案用操作员语言。细节见 [xc-ui/AGENTS.md](xc-ui/AGENTS.md)。
+在 `xc-ui`：`views/` 新页面 → `router/index.ts` → `router/menus.ts`。文案用操作员语言。侧栏只有一级菜单设图标，下级不要 `ICON`。细节见 [xc-ui/AGENTS.md](xc-ui/AGENTS.md)。
 
 ## 改代码前必读
 

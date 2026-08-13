@@ -25,6 +25,8 @@ xc:
       port: ${XC_TOKEN_REDIS_PORT:6379}
       password: ${XC_TOKEN_REDIS_PASSWORD:}
       database: ${XC_TOKEN_REDIS_DATABASE:0}
+      # 避免与同 Redis 上其它若依 / Sa-Token 会话撞键
+      key-prefix: ${XC_TOKEN_REDIS_KEY_PREFIX:xc:}
 
 sa-token:
   token-name: Authorization

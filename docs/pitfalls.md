@@ -41,6 +41,12 @@
 |---|---|---|
 | 达梦报「用户名或密码错误」，本机 `application-local.yml` 明明写对了 | `application.yml` 里 `spring.config.import` 早于 `application-dm.yml`，后者的 `${DM_PASSWORD:changeit}` 把本机口令盖掉 | 把 `local` 放在 `dm` 后面；classpath 的 `application-local.yml` 只 import 仓库外口令文件 |
 
+## 会话缓存
+
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| 登录 500，`SerializationException` / `missing type id property '@class'`，堆栈在 `SaTokenDaoRedisJackson.getObject` | 本机 Redis 0 号库里有其它若依 / Sa-Token 留下的会话（JSON 无 `@class`，或 `login_user_key` 那套旧结构）。默认 `token-name=Authorization` 会读到对方 `userId=1` 的账号会话 | 会话键默认加 `xc:`（`xc.token.redis.key-prefix`）。不必清空整个 Redis。读到无法反序列化的值会清掉本前缀下的坏键，按未登录重新写 |
+
 ## 运行环境
 
 | 现象 | 原因 | 处理 |

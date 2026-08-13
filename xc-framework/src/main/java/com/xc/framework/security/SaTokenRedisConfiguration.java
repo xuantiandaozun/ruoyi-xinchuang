@@ -37,9 +37,10 @@ public class SaTokenRedisConfiguration {
 
     @Bean
     @ConditionalOnProperty(name = "xc.token.store", havingValue = "redis", matchIfMissing = true)
-    public SaTokenDao saTokenDaoRedisJackson(LettuceConnectionFactory tokenRedisConnectionFactory) {
+    public SaTokenDao saTokenDaoRedisJackson(LettuceConnectionFactory tokenRedisConnectionFactory,
+                                            TokenProperties properties) {
         SaTokenDaoRedisJackson dao = new SaTokenDaoRedisJackson();
         dao.init(tokenRedisConnectionFactory);
-        return dao;
+        return new NamespacedSaTokenDao(dao, properties.getRedis().getKeyPrefix());
     }
 }

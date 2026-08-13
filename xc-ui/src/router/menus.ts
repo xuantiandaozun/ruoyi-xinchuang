@@ -7,15 +7,22 @@ export interface MenuItem {
   children?: MenuItem[];
 }
 
-/** 无后台 mock 时的侧栏。接通后由当前用户菜单覆盖。 */
+/** 无后台 mock 时的侧栏。接通后由当前用户菜单覆盖。侧栏只给一级菜单配图标。 */
+const pathIcons: Record<string, string> = {
+  "/workbench": "Odometer",
+  "/system": "Setting"
+};
+
 export const sideMenus: MenuItem[] = [
   {
     path: "/workbench",
-    title: "工作台"
+    title: "工作台",
+    icon: "Odometer"
   },
   {
     path: "/system",
     title: "系统管理",
+    icon: "Setting",
     children: [
       { path: "/system/user", title: "用户" },
       { path: "/system/role", title: "角色" },
@@ -40,18 +47,28 @@ export function toSideMenus(nodes: SysMenu[], parentPath = ""): MenuItem[] {
       continue;
     }
     const path = absPath(parentPath, node.routePath);
+    const topLevel = !parentPath;
     if (node.menuType === "M") {
       const children = toSideMenus(node.children || [], path);
       if (!children.length) {
         continue;
       }
-      items.push({ path, title: node.menuName || path, children });
+      items.push({
+        path,
+        title: node.menuName || path,
+        icon: topLevel ? node.icon || pathIcons[path] : undefined,
+        children
+      });
       continue;
     }
     if (!knownPaths.has(path)) {
       continue;
     }
-    items.push({ path, title: node.menuName || path });
+    items.push({
+      path,
+      title: node.menuName || path,
+      icon: topLevel ? node.icon || pathIcons[path] : undefined
+    });
   }
   return items;
 }

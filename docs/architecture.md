@@ -80,8 +80,8 @@ xc-ui  →  xc-admin  →  xc-framework  →  xc-adapter-db
 | 鉴权 | Sa-Token | 国内开源；禁止与 Spring Security 并存 |
 | ORM | MyBatis-Plus | 国内 |
 | 前端 | Vue 3 + Element Plus | 国内组件库 |
-| 缓存 | 默认 Redis 协议；无缓存时显式 `xc.token.store=memory` | 不绑开源 Redis 发行版，现场可换成国产兼容缓存 |
+| 缓存 | 默认 Redis 协议；无缓存时显式 `xc.token.store=memory` | 不绑开源 Redis 发行版，现场可换成国产兼容缓存；键前缀默认 `xc:` |
 
 ## 安全组件
 
-鉴权用 **Sa-Token**（国内开源），不要再引入 Spring Security 并存。口令哈希仍用 BCrypt（`spring-security-crypto`），与已入库口令兼容。会话默认走 Redis 协议；无缓存环境显式 `xc.token.store=memory`。现场可换成国产兼容缓存。国密不进默认登录链路，走 `com.xc.framework.crypto.CryptoProvider`，默认 `NoOpCryptoProvider`。
+鉴权用 **Sa-Token**（国内开源），不要再引入 Spring Security 并存。口令哈希仍用 BCrypt（`spring-security-crypto`），与已入库口令兼容。会话默认走 Redis 协议，键前缀默认 `xc:`；无缓存环境显式 `xc.token.store=memory`。现场可换成国产兼容缓存。国密不进默认登录链路，走 `com.xc.framework.crypto.CryptoProvider`，默认 `NoOpCryptoProvider`。

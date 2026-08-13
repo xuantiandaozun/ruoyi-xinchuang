@@ -10,7 +10,7 @@ src/layout     侧栏 + 顶栏，只有登录后的工作区
 src/router     路由与 menus.ts（侧栏文案）
 src/stores     pinia
 src/views      一页一个业务对象：views/system/user/index.vue
-src/components 跨页壳子（如 PendingTablePage）；不要为单个页面再建 components/user/
+src/components 跨页壳子（如 AppIcon、IconSelect）；不要为单个页面再建 components/user/
 ```
 
 和后端一样：按用户/角色/菜单分包，不要按「表格组件 / 表单组件 / API」拆目录。
@@ -22,7 +22,13 @@ src/components 跨页壳子（如 PendingTablePage）；不要为单个页面再
 3. `router/menus.ts` 增加侧栏对照项（接通后台后侧栏以后端当前用户菜单为准）
 4. `api/` 增加接口，不要在页面里直接 axios
 
-不要做在线代码生成页。开发依赖走 `.npmrc` 国内源，禁止境外 CDN。
+不要做在线代码生成页。开发依赖走 `.npmrc` 国内源，禁止境外 CDN。图标用已有的 `@element-plus/icons-vue`，不要再引 iconfont 或境外图标 CDN。
+
+侧栏只有一级菜单设图标（工作台、系统管理这类顶层项）。二级及以下、按钮权限不要填 `ICON`，菜单表单也不提供选图标。页内操作按钮（查询、新增、删除）仍可用图标。
+
+列表页不要用 `el-card` 的 header 再写一遍页面名并把「新增」放右上角。顶栏已有当前页名称；筛选和主操作放在同一行工具栏（左查右增），下面直接是表格。细节见 [docs/frontend.md](../docs/frontend.md)。
+
+动画用 `theme.scss` 里的 `--xc-motion-*`：布局 240ms，显隐 180ms，悬停 150ms，缓动 `cubic-bezier(0.4, 0, 0.2, 1)`。不要弹跳、不要超过 300ms 的布局动画、不要 `backdrop-filter`。细则见 [docs/frontend.md](../docs/frontend.md)。
 
 ## 登录
 

@@ -18,9 +18,9 @@
 | 文档与 Agent 约定 | 完成 | `docs/`、`AGENTS.md`、`.cursor/rules/` |
 | 后端模块 | 完成 | `xc-admin` / `xc-framework` / `xc-adapter-db`；无 Quartz、无独立 system 模块 |
 | 分页拦截器写死 DbType | 完成（代码） | `xc-adapter-db`；列表物理分页尚未用真库 SQL 核对 |
-| 管理端前端骨架 | 完成 | 登录 / 工作台 / 系统管理页；开发环境已关 mock |
+| 管理端前端骨架 | 完成 | 登录分栏重做；主题改为墨蓝；侧栏仅一级菜单有图标；列表页去掉卡片头标题+分割线，筛选与新增同一工具栏 |
 | `sql/dm8/` 初始化脚本 | 完成 | 本机 DM8 已导入；用户、角色、菜单、字典及关联表 |
-| 达梦连通与登录 | 完成 | 本机 `DmJdbcDriver8`；`/login` `/logout` `/profile` 查库 |
+| 达梦连通与登录 | 完成 | 本机 `DmJdbcDriver8`；`/login` `/logout` `/profile` 查库；Redis 会话键加 `xc:` 前缀，避免读到其它若依旧会话 |
 | 用户 / 角色 / 菜单 / 字典 / 日志 | 完成（代码） | 写在 `xc-admin`；管理端已接真接口；操作日志记请求/返回（CLOB）；按 `xc.log.retain-days` 定时清理过期记录；待本机点验 |
 | 权限落地 / Sa-Token | 完成（代码） | 鉴权改 Sa-Token；登录装入角色权限；接口按权限标识拦截；侧栏按当前用户菜单；会话默认 Redis 协议，无缓存时显式 `memory` |
 | Docker Compose 一键起 | 未开始 | |

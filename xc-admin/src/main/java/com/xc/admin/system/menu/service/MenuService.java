@@ -193,9 +193,15 @@ public class MenuService {
         if (menu.getPerms() == null) {
             menu.setPerms("");
         }
-        if (menu.getIcon() == null) {
+        if (!isTopLevel(menu) || "F".equals(menu.getMenuType())) {
+            menu.setIcon("");
+        } else if (menu.getIcon() == null) {
             menu.setIcon("");
         }
+    }
+
+    private static boolean isTopLevel(SysMenu menu) {
+        return menu.getParentId() == null || menu.getParentId() == 0L;
     }
 
     private List<SysMenu> excludeUnavailable(List<SysMenu> menus) {

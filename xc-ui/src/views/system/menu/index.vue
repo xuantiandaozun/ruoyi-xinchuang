@@ -1,20 +1,19 @@
 <template>
   <el-card class="page-card" shadow="never">
-    <template #header>
-      <div class="head">
-        <span>菜单</span>
-        <el-button v-hasPermi="'system:menu:add'" type="primary" @click="openCreate(0)">新增</el-button>
+    <div class="page-toolbar">
+      <el-form :inline="true" class="page-toolbar__filters" @submit.prevent>
+        <el-form-item label="菜单名称">
+          <el-input v-model="query.menuName" placeholder="按名称查找" clearable @keyup.enter="load" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" icon="Search" @click="load">查询</el-button>
+          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+        </el-form-item>
+      </el-form>
+      <div class="page-toolbar__actions">
+        <el-button v-hasPermi="'system:menu:add'" type="primary" icon="Plus" @click="openCreate(0)">新增</el-button>
       </div>
-    </template>
-    <el-form :inline="true" class="page-toolbar" @submit.prevent>
-      <el-form-item label="菜单名称">
-        <el-input v-model="query.menuName" placeholder="按名称查找" clearable @keyup.enter="load" />
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="load">查询</el-button>
-        <el-button @click="resetQuery">重置</el-button>
-      </el-form-item>
-    </el-form>
+    </div>
     <el-table
       v-loading="loading"
       :data="rows"
@@ -25,6 +24,12 @@
       empty-text="还没有菜单。"
     >
       <el-table-column prop="menuName" label="菜单名称" min-width="180" />
+      <el-table-column label="图标" width="70" align="center">
+        <template #default="{ row }">
+          <AppIcon v-if="isTopMenu(row)" :name="row.icon" :size="16" />
+          <span v-else>—</span>
+        </template>
+      </el-table-column>
       <el-table-column label="类型" width="90">
         <template #default="{ row }">{{ typeLabel(row.menuType) }}</template>
       </el-table-column>
@@ -45,11 +50,11 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column label="操作" width="200" fixed="right">
+      <el-table-column label="操作" width="240" fixed="right">
         <template #default="{ row }">
-          <el-button v-hasPermi="'system:menu:add'" link type="primary" @click="openCreate(row.menuId)">新增</el-button>
-          <el-button v-hasPermi="'system:menu:edit'" link type="primary" @click="openEdit(row)">修改</el-button>
-          <el-button v-hasPermi="'system:menu:remove'" link type="danger" @click="onRemove(row)">删除</el-button>
+          <el-button v-hasPermi="'system:menu:add'" link type="primary" icon="Plus" @click="openCreate(row.menuId)">新增</el-button>
+          <el-button v-hasPermi="'system:menu:edit'" link type="primary" icon="Edit" @click="openEdit(row)">修改</el-button>
+          <el-button v-hasPermi="'system:menu:remove'" link type="danger" icon="Delete" @click="onRemove(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -75,6 +80,9 @@
         </el-form-item>
         <el-form-item label="菜单名称" prop="menuName">
           <el-input v-model="form.menuName" maxlength="64" placeholder="侧栏或按钮上显示的名称" />
+        </el-form-item>
+        <el-form-item v-if="isTopLevelForm" label="图标">
+          <IconSelect v-model="form.icon" />
         </el-form-item>
         <el-form-item v-if="form.menuType !== 'F'" label="路由地址">
           <el-input v-model="form.routePath" maxlength="200" placeholder="如 user" />
@@ -110,9 +118,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from "vue";
+import { computed, onMounted, reactive, ref, watch } from "vue";
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from "element-plus";
 import { addMenu, listMenus, removeMenu, updateMenu, type SysMenu } from "@/api/system/menu";
+import AppIcon from "@/components/AppIcon.vue";
+import IconSelect from "@/components/IconSelect.vue";
 
 const loading = ref(false);
 const saving = ref(false);
@@ -129,6 +139,21 @@ const formRules: FormRules = {
 const parentOptions = computed(() => [
   { menuId: 0, menuName: "顶级", children: rows.value }
 ]);
+
+const isTopLevelForm = computed(() => (form.parentId ?? 0) === 0 && form.menuType !== "F");
+
+function isTopMenu(row: SysMenu) {
+  return (row.parentId ?? 0) === 0 && row.menuType !== "F";
+}
+
+watch(
+  () => [form.parentId, form.menuType],
+  () => {
+    if (!isTopLevelForm.value) {
+      form.icon = "";
+    }
+  }
+);
 
 function typeLabel(type?: string) {
   if (type === "M") {
@@ -167,6 +192,7 @@ function resetForm(parentId: number) {
   form.routePath = "";
   form.component = "";
   form.perms = "";
+  form.icon = "";
   form.visible = "0";
   form.status = "0";
 }
@@ -186,6 +212,7 @@ function openEdit(row: SysMenu) {
     routePath: row.routePath || "",
     component: row.component || "",
     perms: row.perms || "",
+    icon: row.icon || "",
     visible: row.visible || "0",
     status: row.status || "0"
   });
@@ -196,6 +223,9 @@ async function submitForm() {
   const valid = await formRef.value?.validate().catch(() => false);
   if (!valid) {
     return;
+  }
+  if (!isTopLevelForm.value) {
+    form.icon = "";
   }
   saving.value = true;
   try {
@@ -227,11 +257,3 @@ async function onRemove(row: SysMenu) {
 
 onMounted(load);
 </script>
-
-<style scoped>
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-</style>

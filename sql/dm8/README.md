@@ -8,6 +8,7 @@
 |---|---|
 | `xc_admin.sql` | 建表 + 用户 / 角色 / 菜单 / 字典等初始数据 |
 | `alter_oper_log_clob.sql` | 已有库：操作日志入参/出参改为 CLOB |
+| `alter_menu_icon_top_only.sql` | 已有库：下级菜单 ICON 清空，只留一级图标 |
 | `drop.sql` | 删除本套业务表，便于清空后重新导入 |
 
 不要把 MySQL 脚本改几个类型后放进来。不上 Quartz，不提供 QRTZ 脚本。`SYS_JOB` 表可留在脚本里，开源版不接任务管理。

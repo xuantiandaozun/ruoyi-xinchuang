@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
 import { getToken } from "@/utils/auth";
 import { useUserStore } from "@/stores/user";
+import { settings } from "@/settings";
 
 const Layout = () => import("@/layout/index.vue");
 
@@ -68,7 +69,7 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to) => {
-  const title = (to.meta.title as string) || "管理后台";
+  const title = (to.meta.title as string) || settings.title;
   document.title = title;
   if (to.meta.public) {
     return true;

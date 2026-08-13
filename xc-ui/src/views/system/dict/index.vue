@@ -1,23 +1,22 @@
 <template>
   <el-card class="page-card" shadow="never">
-    <template #header>
-      <div class="head">
-        <span>字典</span>
-        <el-button v-hasPermi="'system:dict:add'" type="primary" @click="openCreateType">新增</el-button>
+    <div class="page-toolbar">
+      <el-form :inline="true" class="page-toolbar__filters" @submit.prevent>
+        <el-form-item label="字典名称">
+          <el-input v-model="query.dictName" placeholder="按名称查找" clearable @keyup.enter="search" />
+        </el-form-item>
+        <el-form-item label="字典类型">
+          <el-input v-model="query.dictType" placeholder="按类型查找" clearable @keyup.enter="search" />
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" icon="Search" @click="search">查询</el-button>
+          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+        </el-form-item>
+      </el-form>
+      <div class="page-toolbar__actions">
+        <el-button v-hasPermi="'system:dict:add'" type="primary" icon="Plus" @click="openCreateType">新增</el-button>
       </div>
-    </template>
-    <el-form :inline="true" class="page-toolbar" @submit.prevent>
-      <el-form-item label="字典名称">
-        <el-input v-model="query.dictName" placeholder="按名称查找" clearable @keyup.enter="search" />
-      </el-form-item>
-      <el-form-item label="字典类型">
-        <el-input v-model="query.dictType" placeholder="按类型查找" clearable @keyup.enter="search" />
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="search">查询</el-button>
-        <el-button @click="resetQuery">重置</el-button>
-      </el-form-item>
-    </el-form>
+    </div>
     <el-table v-loading="loading" :data="rows" border empty-text="还没有字典。可新增一类取值，再维护具体选项。">
       <el-table-column prop="dictName" label="字典名称" min-width="140" />
       <el-table-column prop="dictType" label="字典类型" min-width="160" />
@@ -32,11 +31,11 @@
         <template #default="{ row }">{{ row.remark || "—" }}</template>
       </el-table-column>
       <el-table-column prop="createTime" label="创建时间" min-width="170" />
-      <el-table-column label="操作" width="200" fixed="right">
+      <el-table-column label="操作" width="260" fixed="right">
         <template #default="{ row }">
-          <el-button v-hasPermi="'system:dict:query'" link type="primary" @click="openData(row)">字典项</el-button>
-          <el-button v-hasPermi="'system:dict:edit'" link type="primary" @click="openEditType(row)">修改</el-button>
-          <el-button v-hasPermi="'system:dict:remove'" link type="danger" @click="onRemoveType(row)">删除</el-button>
+          <el-button v-hasPermi="'system:dict:query'" link type="primary" icon="Tickets" @click="openData(row)">字典项</el-button>
+          <el-button v-hasPermi="'system:dict:edit'" link type="primary" icon="Edit" @click="openEditType(row)">修改</el-button>
+          <el-button v-hasPermi="'system:dict:remove'" link type="danger" icon="Delete" @click="onRemoveType(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -78,7 +77,7 @@
 
     <el-drawer v-model="dataVisible" :title="`字典项 · ${currentType?.dictName || ''}`" size="640px" destroy-on-close>
       <div class="drawer-head">
-        <el-button v-hasPermi="'system:dict:add'" type="primary" @click="openCreateData">新增字典项</el-button>
+        <el-button v-hasPermi="'system:dict:add'" type="primary" icon="Plus" @click="openCreateData">新增字典项</el-button>
       </div>
       <el-table v-loading="dataLoading" :data="dataRows" border empty-text="还没有字典项。">
         <el-table-column prop="dictLabel" label="标签" min-width="120" />
@@ -91,10 +90,10 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="140" fixed="right">
+        <el-table-column label="操作" width="180" fixed="right">
           <template #default="{ row }">
-            <el-button v-hasPermi="'system:dict:edit'" link type="primary" @click="openEditData(row)">修改</el-button>
-            <el-button v-hasPermi="'system:dict:remove'" link type="danger" @click="onRemoveData(row)">删除</el-button>
+            <el-button v-hasPermi="'system:dict:edit'" link type="primary" icon="Edit" @click="openEditData(row)">修改</el-button>
+            <el-button v-hasPermi="'system:dict:remove'" link type="danger" icon="Delete" @click="onRemoveData(row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -321,16 +320,11 @@ onMounted(load);
 </script>
 
 <style scoped>
-.head,
 .drawer-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.drawer-head {
-  margin-bottom: 12px;
   justify-content: flex-end;
+  margin-bottom: 12px;
 }
 
 .pager {

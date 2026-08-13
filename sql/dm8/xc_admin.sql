@@ -366,21 +366,21 @@ INSERT INTO SYS_USER_POST (USER_ID, POST_ID) VALUES (1, 1);
 
 SET IDENTITY_INSERT SYS_MENU ON;
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, ICON, CREATE_BY, CREATE_TIME, REMARK)
-VALUES (1, '工作台', 0, 1, 'workbench', 'workbench/index', 'C', '0', '0', '', 'dashboard', 'admin', SYSDATE, '');
+VALUES (1, '工作台', 0, 1, 'workbench', 'workbench/index', 'C', '0', '0', '', 'Odometer', 'admin', SYSDATE, '');
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, ICON, CREATE_BY, CREATE_TIME, REMARK)
-VALUES (2, '系统管理', 0, 2, 'system', '', 'M', '0', '0', '', 'system', 'admin', SYSDATE, '');
+VALUES (2, '系统管理', 0, 2, 'system', '', 'M', '0', '0', '', 'Setting', 'admin', SYSDATE, '');
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, ICON, CREATE_BY, CREATE_TIME, REMARK)
-VALUES (100, '用户', 2, 1, 'user', 'system/user/index', 'C', '0', '0', 'system:user:list', 'user', 'admin', SYSDATE, '');
+VALUES (100, '用户', 2, 1, 'user', 'system/user/index', 'C', '0', '0', 'system:user:list', '', 'admin', SYSDATE, '');
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, ICON, CREATE_BY, CREATE_TIME, REMARK)
-VALUES (101, '角色', 2, 2, 'role', 'system/role/index', 'C', '0', '0', 'system:role:list', 'peoples', 'admin', SYSDATE, '');
+VALUES (101, '角色', 2, 2, 'role', 'system/role/index', 'C', '0', '0', 'system:role:list', '', 'admin', SYSDATE, '');
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, ICON, CREATE_BY, CREATE_TIME, REMARK)
-VALUES (102, '菜单', 2, 3, 'menu', 'system/menu/index', 'C', '0', '0', 'system:menu:list', 'tree-table', 'admin', SYSDATE, '');
+VALUES (102, '菜单', 2, 3, 'menu', 'system/menu/index', 'C', '0', '0', 'system:menu:list', '', 'admin', SYSDATE, '');
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, ICON, CREATE_BY, CREATE_TIME, REMARK)
-VALUES (103, '字典', 2, 4, 'dict', 'system/dict/index', 'C', '0', '0', 'system:dict:list', 'dict', 'admin', SYSDATE, '');
+VALUES (103, '字典', 2, 4, 'dict', 'system/dict/index', 'C', '0', '0', 'system:dict:list', '', 'admin', SYSDATE, '');
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, ICON, CREATE_BY, CREATE_TIME, REMARK)
-VALUES (104, '日志', 2, 5, 'log', 'system/log/index', 'C', '0', '0', 'monitor:log:list', 'log', 'admin', SYSDATE, '');
+VALUES (104, '日志', 2, 5, 'log', 'system/log/index', 'C', '0', '0', 'monitor:log:list', '', 'admin', SYSDATE, '');
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, ICON, CREATE_BY, CREATE_TIME, REMARK)
-VALUES (105, '定时任务', 2, 6, 'job', 'system/job/index', 'C', '0', '0', 'monitor:job:list', 'job', 'admin', SYSDATE, '');
+VALUES (105, '定时任务', 2, 6, 'job', 'system/job/index', 'C', '0', '0', 'monitor:job:list', '', 'admin', SYSDATE, '');
 
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, CREATE_BY, CREATE_TIME)
 VALUES (1000, '用户查询', 100, 1, '', '', 'F', '0', '0', 'system:user:query', 'admin', SYSDATE);

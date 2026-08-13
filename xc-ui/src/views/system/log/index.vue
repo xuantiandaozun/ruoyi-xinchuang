@@ -1,33 +1,37 @@
 <template>
   <el-card class="page-card" shadow="never">
-    <template #header>日志</template>
     <el-tabs v-model="tab">
       <el-tab-pane label="操作记录" name="oper">
         <p class="hint">{{ retainHint }}</p>
-        <el-form :inline="true" class="page-toolbar" @submit.prevent>
-          <el-form-item label="操作人员">
-            <el-input v-model="operQuery.operName" placeholder="按人员查找" clearable @keyup.enter="searchOper" />
-          </el-form-item>
-          <el-form-item label="结果">
-            <el-select v-model="operQuery.status" placeholder="全部" clearable style="width: 120px">
-              <el-option label="成功" value="0" />
-              <el-option label="失败" value="1" />
-            </el-select>
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" @click="searchOper">查询</el-button>
-            <el-button @click="resetOper">重置</el-button>
+        <div class="page-toolbar">
+          <el-form :inline="true" class="page-toolbar__filters" @submit.prevent>
+            <el-form-item label="操作人员">
+              <el-input v-model="operQuery.operName" placeholder="按人员查找" clearable @keyup.enter="searchOper" />
+            </el-form-item>
+            <el-form-item label="结果">
+              <el-select v-model="operQuery.status" placeholder="全部" clearable style="width: 120px">
+                <el-option label="成功" value="0" />
+                <el-option label="失败" value="1" />
+              </el-select>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" icon="Search" @click="searchOper">查询</el-button>
+              <el-button icon="Refresh" @click="resetOper">重置</el-button>
+            </el-form-item>
+          </el-form>
+          <div class="page-toolbar__actions">
             <el-button
               v-if="retainDays > 0"
               v-hasPermi="'monitor:log:remove'"
               type="danger"
               plain
+              icon="Delete"
               @click="onCleanOper"
             >
               清理过期
             </el-button>
-          </el-form-item>
-        </el-form>
+          </div>
+        </div>
         <el-table v-loading="operLoading" :data="operRows" border empty-text="还没有操作记录。增删改用户、角色、菜单后会出现在这里。">
           <el-table-column prop="title" label="模块" width="100" />
           <el-table-column label="动作" width="90">
@@ -45,10 +49,10 @@
           </el-table-column>
           <el-table-column prop="operTime" label="时间" min-width="170" />
           <el-table-column prop="costTime" label="耗时(ms)" width="100" />
-          <el-table-column label="操作" width="140" fixed="right">
+          <el-table-column label="操作" width="180" fixed="right">
             <template #default="{ row }">
-              <el-button v-hasPermi="'monitor:log:list'" link type="primary" @click="onViewOper(row)">查看</el-button>
-              <el-button v-hasPermi="'monitor:log:remove'" link type="danger" @click="onRemoveOper(row)">删除</el-button>
+              <el-button v-hasPermi="'monitor:log:list'" link type="primary" icon="View" @click="onViewOper(row)">查看</el-button>
+              <el-button v-hasPermi="'monitor:log:remove'" link type="danger" icon="Delete" @click="onRemoveOper(row)">删除</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -66,30 +70,35 @@
       </el-tab-pane>
       <el-tab-pane label="登录记录" name="login">
         <p class="hint">{{ retainHint }}</p>
-        <el-form :inline="true" class="page-toolbar" @submit.prevent>
-          <el-form-item label="账号">
-            <el-input v-model="loginQuery.userName" placeholder="按账号查找" clearable @keyup.enter="searchLogin" />
-          </el-form-item>
-          <el-form-item label="结果">
-            <el-select v-model="loginQuery.status" placeholder="全部" clearable style="width: 120px">
-              <el-option label="成功" value="0" />
-              <el-option label="失败" value="1" />
-            </el-select>
-          </el-form-item>
-          <el-form-item>
-            <el-button type="primary" @click="searchLogin">查询</el-button>
-            <el-button @click="resetLogin">重置</el-button>
+        <div class="page-toolbar">
+          <el-form :inline="true" class="page-toolbar__filters" @submit.prevent>
+            <el-form-item label="账号">
+              <el-input v-model="loginQuery.userName" placeholder="按账号查找" clearable @keyup.enter="searchLogin" />
+            </el-form-item>
+            <el-form-item label="结果">
+              <el-select v-model="loginQuery.status" placeholder="全部" clearable style="width: 120px">
+                <el-option label="成功" value="0" />
+                <el-option label="失败" value="1" />
+              </el-select>
+            </el-form-item>
+            <el-form-item>
+              <el-button type="primary" icon="Search" @click="searchLogin">查询</el-button>
+              <el-button icon="Refresh" @click="resetLogin">重置</el-button>
+            </el-form-item>
+          </el-form>
+          <div class="page-toolbar__actions">
             <el-button
               v-if="retainDays > 0"
               v-hasPermi="'monitor:log:remove'"
               type="danger"
               plain
+              icon="Delete"
               @click="onCleanLogin"
             >
               清理过期
             </el-button>
-          </el-form-item>
-        </el-form>
+          </div>
+        </div>
         <el-table v-loading="loginLoading" :data="loginRows" border empty-text="还没有登录记录。登录成功或失败后会出现在这里。">
           <el-table-column prop="userName" label="账号" min-width="120" />
           <el-table-column prop="ipaddr" label="来源" min-width="140" />
@@ -102,9 +111,9 @@
           </el-table-column>
           <el-table-column prop="msg" label="说明" min-width="160" />
           <el-table-column prop="loginTime" label="时间" min-width="170" />
-          <el-table-column label="操作" width="90" fixed="right">
+          <el-table-column label="操作" width="110" fixed="right">
             <template #default="{ row }">
-              <el-button v-hasPermi="'monitor:log:remove'" link type="danger" @click="onRemoveLogin(row)">删除</el-button>
+              <el-button v-hasPermi="'monitor:log:remove'" link type="danger" icon="Delete" @click="onRemoveLogin(row)">删除</el-button>
             </template>
           </el-table-column>
         </el-table>

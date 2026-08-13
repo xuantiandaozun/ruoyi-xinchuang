@@ -1,26 +1,25 @@
 <template>
   <el-card class="page-card" shadow="never">
-    <template #header>
-      <div class="head">
-        <span>用户</span>
-        <el-button v-hasPermi="'system:user:add'" type="primary" @click="openCreate">新增</el-button>
+    <div class="page-toolbar">
+      <el-form :inline="true" class="page-toolbar__filters" @submit.prevent>
+        <el-form-item label="账号">
+          <el-input v-model="query.userName" placeholder="按账号查找" clearable @keyup.enter="search" />
+        </el-form-item>
+        <el-form-item label="状态">
+          <el-select v-model="query.status" placeholder="全部" clearable style="width: 120px">
+            <el-option label="正常" value="0" />
+            <el-option label="停用" value="1" />
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button type="primary" icon="Search" @click="search">查询</el-button>
+          <el-button icon="Refresh" @click="resetQuery">重置</el-button>
+        </el-form-item>
+      </el-form>
+      <div class="page-toolbar__actions">
+        <el-button v-hasPermi="'system:user:add'" type="primary" icon="Plus" @click="openCreate">新增</el-button>
       </div>
-    </template>
-    <el-form :inline="true" class="page-toolbar" @submit.prevent>
-      <el-form-item label="账号">
-        <el-input v-model="query.userName" placeholder="按账号查找" clearable @keyup.enter="search" />
-      </el-form-item>
-      <el-form-item label="状态">
-        <el-select v-model="query.status" placeholder="全部" clearable style="width: 120px">
-          <el-option label="正常" value="0" />
-          <el-option label="停用" value="1" />
-        </el-select>
-      </el-form-item>
-      <el-form-item>
-        <el-button type="primary" @click="search">查询</el-button>
-        <el-button @click="resetQuery">重置</el-button>
-      </el-form-item>
-    </el-form>
+    </div>
     <el-table v-loading="loading" :data="rows" border empty-text="还没有用户。可以新增一个可登录账号。">
       <el-table-column prop="userName" label="账号" min-width="120" />
       <el-table-column prop="nickName" label="名称" min-width="120" />
@@ -41,14 +40,14 @@
         </template>
       </el-table-column>
       <el-table-column prop="createTime" label="创建时间" min-width="170" />
-      <el-table-column label="操作" width="220" fixed="right">
+      <el-table-column label="操作" width="280" fixed="right">
         <template #default="{ row }">
-          <el-button v-hasPermi="'system:user:edit'" link type="primary" @click="openEdit(row)">修改</el-button>
-          <el-button v-hasPermi="'system:user:resetPwd'" link type="primary" @click="openReset(row)">重置口令</el-button>
-          <el-button v-if="row.userId !== 1" v-hasPermi="'system:user:edit'" link type="primary" @click="toggleStatus(row)">
+          <el-button v-hasPermi="'system:user:edit'" link type="primary" icon="Edit" @click="openEdit(row)">修改</el-button>
+          <el-button v-hasPermi="'system:user:resetPwd'" link type="primary" icon="Key" @click="openReset(row)">重置口令</el-button>
+          <el-button v-if="row.userId !== 1" v-hasPermi="'system:user:edit'" link type="primary" icon="Switch" @click="toggleStatus(row)">
             {{ row.status === "0" ? "停用" : "启用" }}
           </el-button>
-          <el-button v-if="row.userId !== 1" v-hasPermi="'system:user:remove'" link type="danger" @click="onRemove(row)">删除</el-button>
+          <el-button v-if="row.userId !== 1" v-hasPermi="'system:user:remove'" link type="danger" icon="Delete" @click="onRemove(row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -306,12 +305,6 @@ onMounted(async () => {
 </script>
 
 <style scoped>
-.head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
 .pager {
   display: flex;
   justify-content: flex-end;
