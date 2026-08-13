@@ -14,7 +14,9 @@ alwaysApply: true
 
 # 禁止
 
-PageHelper、JPA、Solon、在 main 升 Boot 3/4、业务手写 `LIMIT`/`IFNULL`/`FIND_IN_SET`、应用 SYSDBA、一物一码、提交达梦安装包或 license。
+PageHelper、JPA、Solon、代码生成器模块、在 main 升 Boot 3/4、业务手写 `LIMIT`/`IFNULL`/`FIND_IN_SET`、应用 SYSDBA、一物一码、提交达梦安装包或 license。
+
+新业务由 Agent 按 `AGENTS.md` 直接写 Entity/Mapper/SQL，不要恢复 `xc-generator`。
 
 # 文档
 

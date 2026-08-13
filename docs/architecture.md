@@ -6,6 +6,7 @@
 2. 切换库只改 profile + SQL 脚本；切换中间件只改打包方式。
 3. 适配层是仓库资产；CRUD 壳可替换。
 4. 不采用 Solon：改造单客户存量是 Spring；招标常写 Spring Boot。Solon 只作为「为何不用」写在文档，不进依赖。
+5. **不内置代码生成器。** 新模块由 Agent 按 `AGENTS.md` 与方言约定直接写，生成器页面在 AI 辅助开发下已经多余，还会把错误的 MySQL SQL 批量铺开。
 
 ## 目标模块
 
@@ -17,7 +18,6 @@ XCRuoYi/
 ├── xc-framework            安全、数据权限、配置
 ├── xc-system               用户角色菜单字典日志
 ├── xc-quartz               定时任务（达梦版 QRTZ 脚本）
-├── xc-generator            代码生成（达梦元数据，P0 可实验性）
 ├── xc-boot-web             Servlet/WAR/过滤器隔离层（便于升 Boot）
 ├── xc-adapter-db           DbType、databaseId、达梦/金仓函数封装
 ├── xc-adapter-crypto       国密 SPI（默认可替换实现）
@@ -41,6 +41,8 @@ xc-ui  →  xc-admin  →  xc-system / xc-quartz
                          ↓
                    配置 profile：dm | kb | mysql
 ```
+
+新增业务不要做「在线生成 Java/XML」。按 `docs/sql-dialect.md` 写 Mapper，分页走 `xc-adapter-db`。Agent 的上下文入口是根目录 `AGENTS.md`。
 
 - `jar`：`spring-boot-starter-tomcat` 内嵌，给 GitHub 演示和一般项目
 - `war`：排除 tomcat，主类继承 `SpringBootServletInitializer`，给 TongWeb 7（`javax`）

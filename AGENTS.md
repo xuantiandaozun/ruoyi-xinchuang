@@ -34,6 +34,18 @@
 - 把破解版达梦镜像、Oracle JDK 写进仓库或文档
 - 一物一码、防伪溯源相关能力
 - 一次 PR 同时升 Boot + MP 大版本 + JDK release
+- 新增 **代码生成器** 模块或后台「在线生成代码」页面
+
+## 新业务怎么写（给 Agent）
+
+不要做 Velocity/Freemarker 生成器。按对象直接写：
+
+1. `sql/dm8/` 建表（IDENTITY、无反引号）
+2. `xc-system`（或新业务模块）里 Entity / Mapper / Service / Controller
+3. 列表分页只走 `xc-adapter-db` 的拦截器；XML 禁止 `LIMIT`
+4. 一次只加一个业务对象，并补菜单 SQL
+
+方言对照见 `docs/sql-dialect.md`。
 
 ## 改代码前必读
 

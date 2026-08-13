@@ -60,10 +60,9 @@ CREATE TABLE SYS_USER (
 
 禁止 PageHelper（官方 FAQ：会拼 MySQL `LIMIT`，字符串转换出错）。
 
-## 代码生成与 Quartz
+## Quartz
 
-- 生成器读达梦 `USER_TAB_COLUMNS` / `ALL_TAB_COLUMNS`，不读 MySQL `information_schema` 写法
-- Quartz 使用达梦版 QRTZ 脚本，注意 BLOB
+使用达梦版 QRTZ 脚本，注意 BLOB。不要做读 `information_schema` 的代码生成器。
 
 ## 与业务代码的边界
 

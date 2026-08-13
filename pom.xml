@@ -19,7 +19,6 @@
         <module>xc-framework</module>
         <module>xc-system</module>
         <module>xc-quartz</module>
-        <module>xc-generator</module>
         <module>xc-admin</module>
     </modules>
 
@@ -82,11 +81,6 @@
             <dependency>
                 <groupId>com.xc</groupId>
                 <artifactId>xc-quartz</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xc</groupId>
-                <artifactId>xc-generator</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <!-- 现场优先用达梦安装目录 drivers/jdbc；此坐标仅开发期可选 -->

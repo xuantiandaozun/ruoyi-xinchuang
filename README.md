@@ -21,6 +21,7 @@
 | JDK | 开发 11；交付用毕昇 / Dragonwell / 麒麟 JDK |
 | 后端 | Spring Boot 2.7.18 |
 | ORM | MyBatis-Plus（**不用 PageHelper**） |
+| 开发方式 | Agent 按约定写业务，**无代码生成器** |
 | 前端 | Vue 3 + Element Plus |
 | 数据库 | 达梦 DM8 主线；金仓为后续 |
 | 运行 | `jar` + 内嵌 Tomcat；同一套代码预留 `war` → 东方通 |
