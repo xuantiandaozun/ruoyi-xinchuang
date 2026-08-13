@@ -20,4 +20,4 @@ PageHelper、JPA、Solon、代码生成器模块、在 main 升 Boot 3/4、业�
 
 # 文档
 
-兼容性变化必须改 `docs/support-matrix.md`。达梦/SQL 改动同步 `docs/dameng.md` 或 `docs/sql-dialect.md`。
+兼容性变化必须改 `docs/support-matrix.md`。达梦/SQL 改动同步 `docs/dameng.md` 或 `docs/sql-dialect.md`。交付完成情况改 `docs/progress.md`。

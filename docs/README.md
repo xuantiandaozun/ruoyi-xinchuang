@@ -9,6 +9,7 @@
 | [product.md](product.md) | 谁在用、要什么结果、P0 不做的事 |
 | [boundaries.md](boundaries.md) | 开源范围与付费边界 |
 | [roadmap.md](roadmap.md) | P0–P3 与验收标准 |
+| [progress.md](progress.md) | 当前做到哪、下一步做什么 |
 
 ## 工程
 

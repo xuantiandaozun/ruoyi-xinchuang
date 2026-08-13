@@ -61,8 +61,9 @@
 | 踩坑 / 报错 | [docs/pitfalls.md](docs/pitfalls.md) |
 | 开源范围 vs 收费 | [docs/boundaries.md](docs/boundaries.md) |
 | 阶段范围 | [docs/roadmap.md](docs/roadmap.md) |
+| 当前进度 | [docs/progress.md](docs/progress.md) |
 
-改完若影响兼容性，必须同步改 `docs/support-matrix.md`。
+改完若影响兼容性，必须同步改 `docs/support-matrix.md`。完成或放弃某项交付时，同步 `docs/progress.md`。
 
 ## 模块与包名
 
