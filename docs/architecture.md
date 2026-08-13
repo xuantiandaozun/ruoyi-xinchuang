@@ -36,7 +36,7 @@ XCRuoYi/
 
 Java 包名：`com.xc.*`。不要新增 `com.ruoyi.*`。
 
-分包按业务能力，不按 Entity/Mapper/Service 分层。系统功能示例：`com.xc.admin.system.user`（用户+登录）、`system.role`、`system.menu`。同一能力的类放在同一个包，不要再拆 `domain`/`service`。细则见根目录 `AGENTS.md`「包名与分包」。
+分包先按业务能力（`system.user`、`system.role`），能力内部再按 `controller` / `domain` / `mapper` / `service` 分层。不要把全部业务类平铺进 `com.xc.admin.system`。细则见根目录 `AGENTS.md`「包名与分包」。
 
 ## 运行时切分
 

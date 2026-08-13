@@ -19,4 +19,13 @@ public final class SecurityUtils {
         }
         return null;
     }
+
+    public static String getUsername() {
+        LoginUser user = getLoginUser();
+        return user == null || user.getUserName() == null ? "" : user.getUserName();
+    }
+
+    public static boolean isAdmin(Long userId) {
+        return userId != null && userId == 1L;
+    }
 }

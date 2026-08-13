@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xc.admin.system.role.mapper.SysRoleMapper">
+
+    <select id="countByRoleKey" resultType="int">
+        SELECT COUNT(1) FROM SYS_ROLE
+        WHERE ROLE_KEY = #{roleKey}
+        <if test="excludeId != null">
+            AND ROLE_ID &lt;&gt; #{excludeId}
+        </if>
+    </select>
+</mapper>

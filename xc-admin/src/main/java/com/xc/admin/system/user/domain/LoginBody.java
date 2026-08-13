@@ -1,4 +1,4 @@
-package com.xc.admin.system.user;
+package com.xc.admin.system.user.domain;
 
 public class LoginBody {
 

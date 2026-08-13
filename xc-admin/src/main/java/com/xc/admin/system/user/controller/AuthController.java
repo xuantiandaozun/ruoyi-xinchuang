@@ -1,10 +1,13 @@
-package com.xc.admin.system.user;
+package com.xc.admin.system.user.controller;
 
-import com.xc.framework.web.AjaxResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
+
+import com.xc.admin.system.user.domain.LoginBody;
+import com.xc.admin.system.user.service.AuthService;
+import com.xc.framework.web.AjaxResult;
 
 @RestController
 public class AuthController {

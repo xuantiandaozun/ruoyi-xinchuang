@@ -10,6 +10,11 @@ export interface PageQuery {
   pageSize: number;
 }
 
+export interface PageData<T> {
+  total: number;
+  records: T[];
+}
+
 export interface LoginBody {
   username: string;
   password: string;

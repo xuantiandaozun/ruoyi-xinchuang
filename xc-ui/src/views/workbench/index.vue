@@ -19,8 +19,10 @@ import { useRouter } from "vue-router";
 const router = useRouter();
 const cards = [
   { path: "/system/user", title: "用户", desc: "查看和配置可登录的人员" },
-  { path: "/system/role", title: "角色", desc: "分配菜单和数据范围" },
-  { path: "/system/menu", title: "菜单", desc: "调整侧栏与按钮权限" }
+  { path: "/system/role", title: "角色", desc: "分配菜单权限" },
+  { path: "/system/menu", title: "菜单", desc: "调整侧栏与按钮" },
+  { path: "/system/dict", title: "字典", desc: "维护下拉等固定取值" },
+  { path: "/system/log", title: "日志", desc: "查看操作和登录记录" }
 ];
 
 function go(path: string) {

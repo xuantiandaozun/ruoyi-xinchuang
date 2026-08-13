@@ -55,7 +55,7 @@
 不要做 Velocity/Freemarker 生成器。按对象直接写：
 
 1. `sql/dm8/` 建表（IDENTITY、无反引号）
-2. `xc-admin` 里按**业务能力**写 Entity / Mapper / Service / Controller（见下方分包），不要按分层再拆包
+2. `xc-admin` 里按**业务能力**建包，包内再按 `controller` / `domain` / `mapper` / `service` 分层（见下方分包）
 3. 列表分页只走 `xc-adapter-db` 的拦截器；XML 禁止 `LIMIT`
 4. 一次只加一个业务对象，并补菜单 SQL
 
@@ -85,49 +85,64 @@ Java 包名 `com.xc`，不要继续扩散 `com.ruoyi`。行为学若依（用户
 
 适配层（数据源、DbType、databaseId）是核心资产；CRUD 壳在 `xc-admin`，预期被现场改。
 
-### 分包按业务能力，不按技术分层
+### 先按业务能力，能力内再按分层
 
-**能力** = 操作员或二次开发能单独叫出来的一块工作，通常对应一个菜单项（用户、角色、菜单）。同一能力的 Entity、Mapper、Service、Controller、入参出参放在**同一个包**里。
+**能力** = 操作员或二次开发能单独叫出来的一块工作，通常对应一个菜单项（用户、角色、菜单）。第一层按能力拆：`system.user`、`system.role`。不要把全部业务类平铺进 `com.xc.admin.system`。
 
-形态：`com.xc.{模块}.{分组?}.{能力}`
+能力包内部再按技术分层，不要把 Controller、实体、Mapper、Service 丢在同一个目录：
+
+| 子包 | 放什么 |
+|---|---|
+| `controller` | HTTP 入口 |
+| `domain` | 实体、查询对象、入参 |
+| `mapper` | Mapper 接口（XML 仍在 `resources/mapper/{能力}/`） |
+| `service` | 业务规则 |
+| `aspect` | 仅当该能力有切面时（如操作日志） |
+
+形态：`com.xc.{模块}.{分组?}.{能力}.{分层}`
 
 | 段 | 何时有 | 例子 |
 |---|---|---|
 | 模块 | 总是 | `admin`、`framework`、`adapter.db` |
 | 分组 | 仅当有产品分区 | 系统管理用 `system`；现场业务不要塞进 `system` |
 | 能力 | 总是 | `user`、`role`、`menu`、`dict`、`log` |
+| 分层 | 能力包内总是 | `controller`、`domain`、`mapper`、`service` |
 
 P0 示例：
 
 ```
-com.xc.admin                          启动类、健康检查（太小不成包）
-com.xc.admin.system.user              用户 + 登录（登录挂在用户上）
-com.xc.admin.system.role              角色与授权
-com.xc.admin.system.menu
-com.xc.admin.system.dict
-com.xc.admin.system.log
-com.xc.framework.security             Token、过滤器、LoginUser
-com.xc.framework.web                  AjaxResult、业务异常、全局异常
-com.xc.framework.crypto               国密 SPI
+com.xc.admin                                启动类、健康检查（太小不成包）
+com.xc.admin.system.user.controller         登录与用户接口
+com.xc.admin.system.user.domain
+com.xc.admin.system.user.mapper
+com.xc.admin.system.user.service
+com.xc.admin.system.role.controller
+com.xc.admin.system.role.domain
+com.xc.admin.system.role.mapper
+com.xc.admin.system.role.service
+com.xc.admin.system.menu.{controller,domain,mapper,service}
+com.xc.admin.system.dict.{controller,domain,mapper,service}
+com.xc.admin.system.log.{controller,domain,mapper,service,aspect}
+com.xc.framework.security                   Token、过滤器、LoginUser
+com.xc.framework.web                        AjaxResult、业务异常、全局异常
+com.xc.framework.crypto                     国密 SPI
 ```
 
-现场新业务：`com.xc.admin.order`，不要放到 `system` 下。
+现场新业务：`com.xc.admin.order.controller` 等，不要放到 `system` 下。
 
 ### 何时拆、何时合
 
-- **该拆**：有独立生命周期或独立菜单，并且可以大部分时间单独改完。用户和角色有外键/授权，仍是两个包。
-- **该合**：同一对象的 Entity 与 Mapper、Service、Controller；登录与用户；给某侧做的中间表（用户-角色关联挂在「分配」发生的那一侧，不要单独 `relation` 包）。
-- **跨包用 import**。不要为了少写 import 把用户和角色揉进一个包；也不要因为「解耦」把 SysUser 和 SysUserMapper 拆开。
-
-一包大约一个主对象、几个到十几个类。少于 3 个类不要新开包；大约超过 15 个类并且已经能说出两块独立工作，再拆。
+- **该拆（能力）**：有独立生命周期或独立菜单，并且可以大部分时间单独改完。用户和角色有外键/授权，仍是两个能力包。
+- **该合（能力）**：登录与用户；给某侧做的中间表（用户-角色关联挂在「分配」发生的那一侧，不要单独 `relation` 包）。
+- **跨能力用 import**。不要为了少写 import 把用户和角色揉进一个能力包。
+- 能力内部的分层是固定的四件套，不要再拆 `impl` / `dto` / `vo` / `converter`。查询对象和入参放 `domain`。
 
 ### 禁止
 
-- 同一能力下再拆 `domain` / `mapper` / `service` / `controller` / `impl` / `dto` / `vo` / `converter`
-- 一个类一个包，或按「必须强关联才合包」把本是一套 CRUD 的类拆散
+- 一个类一个包，或把本是一套 CRUD 的类拆到不同能力包
 - 把用户+角色+菜单+字典+日志的类全部平铺进 `com.xc.admin.system`
 - 在 `xc-admin` 里新建 `common` / `util` / `misc` 往里堆业务类型
-- Mapper XML 按 `dao` 另开一套目录；XML 放 `resources/mapper/{能力}/`，与 Java 能力包对应
+- Mapper XML 按 `dao` 另开一套目录；XML 放 `resources/mapper/{能力}/`，与 Java 能力包对应，不要再套一层 `mapper/user/mapper`
 
 `AjaxResult`、`LoginUser`、业务异常这类**跨能力**类型放 `xc-framework`，不要在 admin 再造一层 common。
 
