@@ -2,7 +2,29 @@
   "name": "xc-ui",
   "private": true,
   "version": "0.1.0",
+  "type": "module",
   "description": "XCRuoYi 管理端（Vue3 + Element Plus）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "2.3.1",
+    "axios": "1.6.8",
+    "element-plus": "2.6.3",
+    "pinia": "2.1.7",
+    "vue": "3.4.21",
+    "vue-router": "4.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "20.12.7",
+    "@vitejs/plugin-vue": "5.0.4",
+    "sass": "1.74.1",
+    "typescript": "5.4.5",
+    "vite": "5.2.8",
+    "vue-tsc": "2.0.13"
+  },
   "engines": {
     "node": ">=18"
   }

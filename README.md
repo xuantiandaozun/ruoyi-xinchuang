@@ -30,7 +30,7 @@
 
 ## 仓库状态
 
-多模块骨架已建立（`mvn -pl xc-admin -am package` 可编译）。达梦脚本、Docker 一键登录、完整 RBAC 按 [路线图](docs/roadmap.md) P0 推进。当前 `/health` 为占位接口，连库前不要当作开箱即用。
+多模块骨架已建立（后端 `mvn -pl xc-admin -am package`；前端 `cd xc-ui && npm install && npm run dev`）。达梦脚本、完整 RBAC 按 [路线图](docs/roadmap.md) P0 推进。`/health` 与管理端列表在接通接口前不要当作开箱即用。
 
 ## 文档
 
@@ -46,8 +46,9 @@
 | [踩坑清单](docs/pitfalls.md) | 驱动、大小写、分页、字体 |
 | [开源边界](docs/boundaries.md) | 免费 vs 定制 |
 | [路线图](docs/roadmap.md) | P0–P3 |
+| [管理端前端](docs/frontend.md) | Vue3 操作员界面 |
 
-Agent 开发约定：[AGENTS.md](AGENTS.md)
+Agent 开发约定：[AGENTS.md](AGENTS.md) · [xc-ui/AGENTS.md](xc-ui/AGENTS.md)
 
 ## 开源与商业
 

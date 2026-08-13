@@ -21,7 +21,7 @@ XCRuoYi/
 ├── xc-boot-web             Servlet/WAR/过滤器隔离层（便于升 Boot）
 ├── xc-adapter-db           DbType、databaseId、达梦/金仓函数封装
 ├── xc-adapter-crypto       国密 SPI（默认可替换实现）
-├── xc-ui                   Vue3 + Element Plus
+├── xc-ui                   Vue3 管理端（Vite + Element Plus）
 ├── sql/mysql               对照用
 ├── sql/dm8                 达梦主线脚本
 ├── docker/
@@ -42,7 +42,7 @@ xc-ui  →  xc-admin  →  xc-system / xc-quartz
                    配置 profile：dm | kb | mysql
 ```
 
-新增业务不要做「在线生成 Java/XML」。按 `docs/sql-dialect.md` 写 Mapper，分页走 `xc-adapter-db`。Agent 的上下文入口是根目录 `AGENTS.md`。
+新增业务不要做「在线生成 Java/XML」。按 `docs/sql-dialect.md` 写 Mapper，分页走 `xc-adapter-db`。Agent 的上下文入口是根目录 `AGENTS.md`。前端加页入口是 `xc-ui/AGENTS.md`。
 
 - `jar`：`spring-boot-starter-tomcat` 内嵌，给 GitHub 演示和一般项目
 - `war`：排除 tomcat，主类继承 `SpringBootServletInitializer`，给 TongWeb 7（`javax`）

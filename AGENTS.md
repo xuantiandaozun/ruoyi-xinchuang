@@ -45,7 +45,9 @@
 3. 列表分页只走 `xc-adapter-db` 的拦截器；XML 禁止 `LIMIT`
 4. 一次只加一个业务对象，并补菜单 SQL
 
-方言对照见 `docs/sql-dialect.md`。
+## 前端加页
+
+在 `xc-ui`：`views/` 新页面 → `router/index.ts` → `router/menus.ts`。文案用操作员语言。细节见 [xc-ui/AGENTS.md](xc-ui/AGENTS.md)。
 
 ## 改代码前必读
 
@@ -54,6 +56,7 @@
 | 任何功能 | [docs/architecture.md](docs/architecture.md) |
 | 建表 / Mapper / 分页 | [docs/dameng.md](docs/dameng.md)、[docs/sql-dialect.md](docs/sql-dialect.md) |
 | 部署 / Docker / 麒麟 | [docs/deploy.md](docs/deploy.md)、[docs/support-matrix.md](docs/support-matrix.md) |
+| 管理端页面 | [docs/frontend.md](docs/frontend.md)、[xc-ui/AGENTS.md](xc-ui/AGENTS.md) |
 | 升版本 | [docs/upgrade.md](docs/upgrade.md) |
 | 踩坑 / 报错 | [docs/pitfalls.md](docs/pitfalls.md) |
 | 开源范围 vs 收费 | [docs/boundaries.md](docs/boundaries.md) |

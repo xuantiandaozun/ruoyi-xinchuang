@@ -17,6 +17,7 @@
 | [architecture.md](architecture.md) | 模块、适配层、双线、包名 |
 | [support-matrix.md](support-matrix.md) | 版本锁定与验证状态 |
 | [development.md](development.md) | 本机 JDK、目录、开发约定 |
+| [frontend.md](frontend.md) | Vue3 管理端结构与操作员导航 |
 | [upgrade.md](upgrade.md) | JDK / Boot / MyBatis-Plus 怎么升 |
 
 ## 达梦与 SQL
@@ -35,4 +36,4 @@
 
 ## Agent
 
-根目录 [AGENTS.md](../AGENTS.md) 是所有 Agent 的入口。Cursor 规则在 `.cursor/rules/`。
+根目录 [AGENTS.md](../AGENTS.md) 是所有 Agent 的入口。前端另见 [../xc-ui/AGENTS.md](../xc-ui/AGENTS.md)。Cursor 规则在 `.cursor/rules/`。

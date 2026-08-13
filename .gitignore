@@ -37,8 +37,8 @@ logs/
 !**/src/main/resources/**/*.jar
 
 # Env / secrets
-.env
-.env.*
+.env.local
+.env.*.local
 *.lic
 license.dat
 application-local.yml

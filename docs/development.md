@@ -30,4 +30,10 @@
 
 ## 前端
 
-国产浏览器（360 信创、奇安信、统信）内核偏旧。不要用过新的 CSS；不要境外 CDN。P0 至少在 Chromium 内核浏览器冒烟。
+```bash
+cd xc-ui
+npm install
+npm run dev
+```
+
+打开 http://localhost:5173 。开发骨架账号 `admin` / `admin123`。国产浏览器内核偏旧：不要用过新 CSS；不要境外 CDN。约定见 [frontend.md](frontend.md) 与 `xc-ui/AGENTS.md`。
