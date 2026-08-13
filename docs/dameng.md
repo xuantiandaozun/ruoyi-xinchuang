@@ -49,7 +49,8 @@ CREATE TABLE SYS_USER (
 - 主键：`IDENTITY(1,1)`，不用 `AUTO_INCREMENT`，P0 不用序列
 - 插入：`useGeneratedKeys=true`，INSERT 列不要带 ID
 - `DATETIME` → `TIMESTAMP(0)`；`TEXT` → `CLOB`；`TINYINT` → `INT`
-- 禁止反引号；关键字列名（`USER`、`LEVEL`、`COMMENT`、`FILE`、`PATH`、`ORDER`）改名或加双引号
+- 禁止反引号；关键字列名（`USER`、`LEVEL`、`COMMENT`、`FILE`、`PATH`、`ORDER`、`GROUP`）改名或加双引号
+- 本仓库脚本已改名：`SYS_MENU.ROUTE_PATH`（路由地址）、`SYS_JOB.JOB_GROUP_NAME`（任务组）
 - 脚本按 SCHEMA 执行；提供可重复导入或 drop+init
 
 脚本放 `sql/dm8/`，对照 MySQL 放 `sql/mysql/`，禁止只改 MySQL 文件冒充达梦。

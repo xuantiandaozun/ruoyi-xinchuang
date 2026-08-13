@@ -1,63 +1,91 @@
-# XCRuoYi（ruoyi-xinchuang）
+# XCRuoYi
 
-开箱即用的**信创版管理后台**。一句话：把管理后台跑在国产数据库和国产操作系统上，文档和适配层齐套，而不是只换一个 JDBC 驱动。
+面向信创环境的管理后台。操作员使用的仍是用户、角色、菜单、字典、日志、定时任务；数据库按达梦 DM8 编写，部署面向麒麟，而不是只换一个 JDBC 驱动。
 
-> 基于 [RuoYi-Vue](https://gitee.com/y_project/RuoYi-Vue)（MIT）改造思路，包名与模块自有。Powered by RuoYi。
+基于 [RuoYi-Vue](https://gitee.com/y_project/RuoYi-Vue)（MIT）的改造思路，包名与模块独立。Powered by RuoYi。
 
-## 定位
+## 能做什么
 
-| 角色 | 用它完成什么 |
+- 在达梦上使用熟悉的用户 / 角色 / 菜单权限模型
+- 按支持矩阵核对 JDK、数据库、操作系统是否可进现场
+- 同一套代码可打 `jar`（内嵌 Tomcat）或 `war`（预留东方通）
+
+开源范围是适配能力与这套管理后台，不包含行业业务模块，也不包含在线代码生成器。边界见 [开源与商业](docs/boundaries.md)。
+
+## 技术栈
+
+| 项 | 选择 |
 |---|---|
-| 集成商 / 开发 | clone 后按文档起达梦环境，用户角色菜单可用 |
-| 信创项目经理 | 看支持矩阵，判断能不能进现场 |
-| 付费客户 | 开源版证明做过；迁移、TongWeb、国密、驻场走定制 |
-
-开源版卖的是「能跑、能部署、能排错」。不做新的行业业务模块。
-
-## 当前基线
-
-| 层 | 选择 |
-|---|---|
-| JDK | 开发 11；交付用毕昇 / Dragonwell / 麒麟 JDK |
+| JDK | 开发 11；现场使用毕昇 / Dragonwell / 麒麟 JDK |
 | 后端 | Spring Boot 2.7.18 |
-| ORM | MyBatis-Plus（**不用 PageHelper**） |
-| 开发方式 | Agent 按约定写业务，**无代码生成器** |
+| ORM | MyBatis-Plus |
 | 前端 | Vue 3 + Element Plus |
-| 数据库 | 达梦 DM8 主线；金仓为后续 |
-| 运行 | `jar` + 内嵌 Tomcat；同一套代码预留 `war` → 东方通 |
+| 数据库 | 达梦 DM8（主线） |
+| 运行 | `jar` + 内嵌 Tomcat；可打 `war` |
 
-不采用 Solon：信创改造单的客户存量几乎都是 Spring，换框架接不住迁移单。说明见 [docs/architecture.md](docs/architecture.md)。
+已验证与未验证的组合以 [支持矩阵](docs/support-matrix.md) 为准，不要把「进行中」当成已支持。
 
-## 仓库状态
+## 当前状态
 
-多模块骨架已建立。当前进度见 [docs/progress.md](docs/progress.md)。达梦脚本和完整登录尚未做，不要宣传成开箱即用。
+多模块工程与管理端界面骨架已就绪，达梦初始化脚本见 `sql/dm8/`。真实登录、定时任务调度和 Docker 一键启动仍在完善。现场实施前请先对照支持矩阵。
+
+## 环境要求
+
+- JDK 11、Maven 3.8+
+- Node.js 18+
+- 达梦 DM8 实例（需自行准备；驱动使用现场 `DmJdbcDriver18`）
+
+达梦实例参数、JDBC 与 SCHEMA 约定见 [达梦约定](docs/dameng.md)。开发 JDK 不要写入交付清单，现场换国产 JDK。
+
+## 初始化数据库
+
+1. 用 SYSDBA 创建业务用户 `XC_ADMIN`（与 SCHEMA 同名），不要让应用使用 SYSDBA。
+2. 用该用户执行 `sql/dm8/xc_admin.sql`。
+3. 需要清空重导时，先执行 `sql/dm8/drop.sql`。
+
+步骤与授权示例见 [sql/dm8/README.md](sql/dm8/README.md)。
+
+导入后的默认管理员为 `admin` / `admin123`，请立即修改。
+
+## 启动
+
+```bash
+# 后端（默认 dm profile）
+mvn -pl xc-admin -am package
+java -jar xc-admin/target/xc-admin-0.1.0-SNAPSHOT.jar
+
+# 前端
+cd xc-ui
+npm install
+npm run dev
+```
+
+- 管理端开发地址：http://localhost:5173
+- 后端默认：http://localhost:8080
+
+数据源见 `xc-admin/src/main/resources/application-dm.yml`。口令使用环境变量或已忽略的 `application-local.yml`，不要提交到仓库。
+
+真实登录接通前，前端开发可用界面骨架查看页面结构。
 
 ## 文档
 
 | 文档 | 内容 |
 |---|---|
-| [文档目录](docs/README.md) | 全套索引 |
+| [文档目录](docs/README.md) | 全部文档索引 |
 | [支持矩阵](docs/support-matrix.md) | 已验证 / 进行中 / 不支持 |
-| [架构](docs/architecture.md) | 模块、适配层、双线升级 |
 | [达梦约定](docs/dameng.md) | 实例、JDBC、主键、SCHEMA |
 | [SQL 方言](docs/sql-dialect.md) | 禁止的 MySQL 写法与替换 |
 | [部署](docs/deploy.md) | 开发机、Docker、麒麟、WAR |
-| [升级](docs/upgrade.md) | JDK / Boot / MyBatis-Plus |
 | [踩坑清单](docs/pitfalls.md) | 驱动、大小写、分页、字体 |
-| [开源边界](docs/boundaries.md) | 免费 vs 定制 |
-| [路线图](docs/roadmap.md) | P0–P3 |
-| [开发进度](docs/progress.md) | 当前做到哪 |
-| [管理端前端](docs/frontend.md) | Vue3 操作员界面 |
+| [架构](docs/architecture.md) | 模块与适配层 |
+| [开源边界](docs/boundaries.md) | 开源范围与定制范围 |
 
-Agent 开发约定：[AGENTS.md](AGENTS.md) · [xc-ui/AGENTS.md](xc-ui/AGENTS.md)
+## 开源与定制
 
-## 开源与商业
+本仓库源码以 MIT 发布。Issue 用于可复现的缺陷、脚本导入失败和文档错误。
 
-- 开源：本仓库源码、Issue（可复现的缺陷与脚本错误）
-- 商业：达梦/金仓整库迁移、麒麟/统信实施、东方通部署、国密、加业务模块、培训驻场
-
-详见 [docs/boundaries.md](docs/boundaries.md)。
+达梦或金仓整库迁移、麒麟 / 统信实施、东方通部署、国密与驻场等不在开源范围内，见 [开源边界](docs/boundaries.md)。
 
 ## 许可证
 
-[MIT](LICENSE)。第三方与若依归属见 [NOTICE](NOTICE)。达梦数据库与 JDBC 驱动版权归达梦公司，使用须遵守其许可；本仓库不提供破解镜像。
+[MIT](LICENSE)。第三方与若依归属见 [NOTICE](NOTICE)。达梦数据库与 JDBC 驱动版权归达梦公司，使用须遵守其许可；本仓库不提供安装介质。

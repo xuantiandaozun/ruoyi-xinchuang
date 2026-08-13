@@ -28,6 +28,7 @@
 | [dameng.md](dameng.md) | 实例参数、JDBC、SCHEMA、主键 |
 | [sql-dialect.md](sql-dialect.md) | 方言对照与分页 |
 | [pitfalls.md](pitfalls.md) | 已登记的坑 |
+| [sql/dm8](../sql/dm8/README.md) | 达梦建表与初始化脚本 |
 
 ## 交付
 
