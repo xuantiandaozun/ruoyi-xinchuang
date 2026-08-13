@@ -29,7 +29,10 @@
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <spring-boot.version>2.7.18</spring-boot.version>
         <mybatis-plus.version>3.5.9</mybatis-plus.version>
-        <dm.jdbc.version>10.10.0.4</dm.jdbc.version>
+        <!-- 本机达梦安装目录；现场改 -Ddm.home=... -->
+        <dm.home>D:/dmdbms</dm.home>
+        <dm.jdbc.path>${dm.home}/drivers/jdbc/DmJdbcDriver8.jar</dm.jdbc.path>
+        <dm.jdbc.version>20260709</dm.jdbc.version>
     </properties>
 
     <dependencyManagement>
@@ -83,10 +86,10 @@
                 <artifactId>xc-quartz</artifactId>
                 <version>${project.version}</version>
             </dependency>
-            <!-- 现场优先用达梦安装目录 drivers/jdbc；此坐标仅开发期可选 -->
+            <!-- 与本机/现场安装目录 drivers/jdbc 对齐；不提交 jar -->
             <dependency>
                 <groupId>com.dameng</groupId>
-                <artifactId>DmJdbcDriver18</artifactId>
+                <artifactId>DmJdbcDriver8</artifactId>
                 <version>${dm.jdbc.version}</version>
             </dependency>
         </dependencies>

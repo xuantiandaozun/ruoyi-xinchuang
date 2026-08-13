@@ -25,7 +25,9 @@
 
 ## 配置
 
-- 本地覆盖：`application-local.yml`（已忽略）
+- 本地覆盖：`xc-admin/application-local.yml`（已忽略）。`profiles.active` 必须是 `dm,local`（`local` 在后），否则 `application-dm.yml` 里的占位口令会盖掉本机配置
+- classpath 里的 `application-local.yml` 只负责 import 上述文件，不要把真实密码写进去
+- 达梦驱动：本机 `D:\dmdbms\drivers\jdbc\DmJdbcDriver8.jar`（POM `dm.home`，不要提交 jar）
 - 不要提交真实密码、`license.dat`、达梦安装目录
 
 ## 前端
@@ -36,4 +38,4 @@ npm install
 npm run dev
 ```
 
-打开 http://localhost:5173 。开发骨架账号 `admin` / `admin123`。国产浏览器内核偏旧：不要用过新 CSS；不要境外 CDN。约定见 [frontend.md](frontend.md) 与 `xc-ui/AGENTS.md`。
+打开 http://localhost:5173 。默认管理员 `admin` / `admin123`（脚本导入后的账号，登录后请改口令）。国产浏览器内核偏旧：不要用过新 CSS；不要境外 CDN。约定见 [frontend.md](frontend.md) 与 `xc-ui/AGENTS.md`。

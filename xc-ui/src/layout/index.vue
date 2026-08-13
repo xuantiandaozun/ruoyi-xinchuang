@@ -55,8 +55,9 @@ const active = computed(() => route.path);
 const currentTitle = computed(() => (route.meta.title as string) || settings.title);
 
 function onLogout() {
-  userStore.logout();
-  router.push("/login");
+  userStore.logout().then(() => {
+    router.push("/login");
+  });
 }
 </script>
 

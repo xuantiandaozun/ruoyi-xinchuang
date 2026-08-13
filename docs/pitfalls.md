@@ -13,7 +13,7 @@
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| insert 拿不到自增 ID | 驱动与库版本差太远，或 Windows/Linux 驱动混用不当 | 用现场 `drivers/jdbc/DmJdbcDriver18.jar` |
+| insert 拿不到自增 ID | 驱动与库版本差太远，或 Windows/Linux 驱动混用不当 | 用现场 `drivers/jdbc` 下的 jar（本机开发为 `DmJdbcDriver8.jar`） |
 | `仅当指定列列表且 IDENTITY_INSERT 为 ON` | INSERT 带了自增列 | 实体插入不写 ID |
 | 方法未实现 / 无效列类型（Boot3 场景） | JDBC 规范与旧驱动 | `line-2.7` 避开；`line-3` 必须新驱动 |
 
@@ -32,6 +32,12 @@
 | 不是 group by 表达式 | 达梦 GROUP BY 更严 | 改 SQL，见方言文档 |
 | CLOB 列表接口异常 | 当成流取出 | `clobAsString=1` |
 | 只读事务里修改数据 | `setReadOnly(true)` 与兼容模式 | 应用不要随意只读连接 |
+
+## 本机配置加载
+
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| 达梦报「用户名或密码错误」，本机 `application-local.yml` 明明写对了 | `application.yml` 里 `spring.config.import` 早于 `application-dm.yml`，后者的 `${DM_PASSWORD:changeit}` 把本机口令盖掉 | 把 `local` 放在 `dm` 后面；classpath 的 `application-local.yml` 只 import 仓库外口令文件 |
 
 ## 运行环境
 

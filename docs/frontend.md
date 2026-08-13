@@ -20,4 +20,4 @@
 没有代码生成页。新页面按 `xc-ui/AGENTS.md` 加路由和侧栏。
 
 开发：`cd xc-ui && npm install && npm run dev` → http://localhost:5173  
-开发登录骨架：`admin` / `admin123`（仅 `VITE_APP_MOCK_LOGIN=true`）。
+默认管理员：`admin` / `admin123`（达梦脚本导入后的账号）。`VITE_APP_MOCK_LOGIN` 仅作无后台时的界面骨架，接通真实登录后保持 `false`。

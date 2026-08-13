@@ -41,8 +41,10 @@ logs/
 .env.*.local
 *.lic
 license.dat
-application-local.yml
-application-local.yaml
+/application-local.yml
+/application-local.yaml
+/xc-admin/application-local.yml
+/xc-admin/application-local.yaml
 
 # Dameng / vendor blobs (keep scripts, not installers)
 *.iso

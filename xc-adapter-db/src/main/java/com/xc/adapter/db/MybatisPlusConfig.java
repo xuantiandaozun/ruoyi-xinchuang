@@ -3,6 +3,7 @@ package com.xc.adapter.db;
 import com.baomidou.mybatisplus.annotation.DbType;
 import com.baomidou.mybatisplus.extension.plugins.MybatisPlusInterceptor;
 import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerInterceptor;
+import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -11,6 +12,7 @@ import org.springframework.context.annotation.Configuration;
  * 分页必须写死 DbType。达梦产品名常为 DM DBMS，自动探测会退化成内存分页。
  */
 @Configuration
+@MapperScan("com.xc")
 public class MybatisPlusConfig {
 
     @Value("${xc.db-type:dm}")

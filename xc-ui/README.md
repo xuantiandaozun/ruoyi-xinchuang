@@ -12,7 +12,7 @@ npm run dev
 
 浏览器打开 http://localhost:5173。
 
-依赖走 `.npmrc` 国内源，不要引入境外 CDN。真实登录接通前，开发环境可用 `admin` / `admin123` 查看界面骨架（`VITE_APP_MOCK_LOGIN=true`）。
+依赖走 `.npmrc` 国内源，不要引入境外 CDN。开发环境默认走真实登录（`VITE_APP_MOCK_LOGIN=false`），账号 `admin` / `admin123`。无后台时才把 mock 打开看界面骨架。
 
 ## 页面
 

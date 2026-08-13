@@ -27,13 +27,13 @@
 
 ## 当前状态
 
-多模块工程与管理端界面骨架已就绪，达梦初始化脚本见 `sql/dm8/`。真实登录、定时任务调度和 Docker 一键启动仍在完善。现场实施前请先对照支持矩阵。
+多模块工程与管理端界面已能在本机达梦上登录。用户/角色/菜单等业务接口、定时任务和 Docker 一键启动仍在完善。现场实施前请先对照支持矩阵。
 
 ## 环境要求
 
 - JDK 11、Maven 3.8+
 - Node.js 18+
-- 达梦 DM8 实例（需自行准备；驱动使用现场 `DmJdbcDriver18`）
+- 达梦 DM8 实例（需自行准备；驱动使用现场 `drivers/jdbc` 下与库同系列的 jar，本机开发包为 `DmJdbcDriver8`）
 
 达梦实例参数、JDBC 与 SCHEMA 约定见 [达梦约定](docs/dameng.md)。开发 JDK 不要写入交付清单，现场换国产 JDK。
 
@@ -63,9 +63,7 @@ npm run dev
 - 管理端开发地址：http://localhost:5173
 - 后端默认：http://localhost:8080
 
-数据源见 `xc-admin/src/main/resources/application-dm.yml`。口令使用环境变量或已忽略的 `application-local.yml`，不要提交到仓库。
-
-真实登录接通前，前端开发可用界面骨架查看页面结构。
+数据源见 `xc-admin/src/main/resources/application-dm.yml`。口令使用环境变量或已忽略的 `xc-admin/application-local.yml`，不要提交到仓库。`spring.profiles.active` 使用 `dm,local`（`local` 必须在后）。
 
 ## 文档
 

@@ -3,8 +3,9 @@ package com.xc.admin;
 import com.xc.boot.web.XcServletInitializer;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
 
-@SpringBootApplication(scanBasePackages = "com.xc")
+@SpringBootApplication(scanBasePackages = "com.xc", exclude = UserDetailsServiceAutoConfiguration.class)
 public class XcAdminApplication extends XcServletInitializer {
 
     public static void main(String[] args) {

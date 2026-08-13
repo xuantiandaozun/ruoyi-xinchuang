@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
-import { login as loginApi } from "@/api/auth";
+import { getProfile, login as loginApi, logout as logoutApi } from "@/api/auth";
 import { getToken, removeToken, setToken } from "@/utils/auth";
-import type { LoginBody } from "@/api/types";
+import type { AjaxResult, LoginBody } from "@/api/types";
 
 const mockEnabled = import.meta.env.VITE_APP_MOCK_LOGIN === "true";
 
@@ -23,17 +23,33 @@ export const useUserStore = defineStore("user", {
         }
         throw new Error("账号或密码不正确");
       }
-      const res = await loginApi(form);
-      const token = (res as unknown as { data?: { token?: string } }).data?.token;
+      const res = (await loginApi(form)) as unknown as AjaxResult<{ token?: string }>;
+      const token = res.data?.token;
       if (!token) {
-        throw new Error("登录结果无效");
+        throw new Error(res.msg || "登录结果无效");
       }
       this.token = token;
-      this.userName = form.username;
-      this.nickName = form.username;
       setToken(token);
+      try {
+        const profile = (await getProfile()) as unknown as AjaxResult<{
+          userName?: string;
+          nickName?: string;
+        }>;
+        this.userName = profile.data?.userName || form.username;
+        this.nickName = profile.data?.nickName || form.username;
+      } catch {
+        this.userName = form.username;
+        this.nickName = form.username;
+      }
     },
-    logout() {
+    async logout() {
+      try {
+        if (!mockEnabled && this.token) {
+          await logoutApi();
+        }
+      } catch {
+        /* 本地清会话即可 */
+      }
       this.token = "";
       this.userName = "";
       this.nickName = "";

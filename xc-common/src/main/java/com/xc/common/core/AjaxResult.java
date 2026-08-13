@@ -22,10 +22,18 @@ public class AjaxResult {
     }
 
     public static AjaxResult fail(String msg) {
+        return fail(500, msg);
+    }
+
+    public static AjaxResult fail(int code, String msg) {
         AjaxResult r = new AjaxResult();
-        r.code = 500;
+        r.code = code;
         r.msg = msg;
         return r;
+    }
+
+    public static AjaxResult unauthorized(String msg) {
+        return fail(401, msg);
     }
 
     public int getCode() {

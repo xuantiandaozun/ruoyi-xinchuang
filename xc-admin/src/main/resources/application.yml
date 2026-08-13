@@ -2,7 +2,7 @@ spring:
   application:
     name: xc-admin
   profiles:
-    active: dm
+    active: dm,local
 
 server:
   port: 8080

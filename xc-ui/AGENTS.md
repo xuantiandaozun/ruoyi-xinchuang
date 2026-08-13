@@ -24,4 +24,4 @@ src/components 跨页壳子（如 PendingTablePage）
 
 ## 登录
 
-开发可用 `VITE_APP_MOCK_LOGIN=true`（admin / admin123）看布局。生产必须关 mock，走 `/login`。
+开发可用 `VITE_APP_MOCK_LOGIN=true` 在无后台时看布局。已接通达梦后保持 `false`，走 `/login`。

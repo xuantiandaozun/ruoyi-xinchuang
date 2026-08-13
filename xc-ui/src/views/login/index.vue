@@ -14,7 +14,6 @@
           登录
         </el-button>
       </el-form>
-      <p v-if="mockLogin" class="dev">开发环境可使用 admin / admin123 进入界面骨架</p>
     </div>
   </div>
 </template>
@@ -26,15 +25,14 @@ import type { FormInstance, FormRules } from "element-plus";
 import { ElMessage } from "element-plus";
 import { useUserStore } from "@/stores/user";
 
-const mockLogin = import.meta.env.VITE_APP_MOCK_LOGIN === "true";
 const router = useRouter();
 const route = useRoute();
 const userStore = useUserStore();
 const formRef = ref<FormInstance>();
 const loading = ref(false);
 const form = reactive({
-  username: mockLogin ? "admin" : "",
-  password: mockLogin ? "admin123" : ""
+  username: "admin",
+  password: "admin123"
 });
 
 const rules: FormRules = {
@@ -54,7 +52,9 @@ async function onSubmit() {
     const redirect = (route.query.redirect as string) || "/workbench";
     await router.replace(redirect);
   } catch (e) {
-    ElMessage.error(e instanceof Error ? e.message : "登录失败");
+    if (e instanceof Error) {
+      ElMessage.error(e.message);
+    }
   } finally {
     loading.value = false;
   }

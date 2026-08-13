@@ -2,7 +2,7 @@
 
 只写实际验证过的组合。「进行中」不得在 README 首页画成已支持。每次发版对照本表更新日期。
 
-最后更新：2026-08-13（文档基线，运行时尚未验证）
+最后更新：2026-08-13（本机 DM8 登录已验证；麒麟 / Compose 未验）
 
 ## 开箱配置（P0 目标）
 
@@ -14,8 +14,8 @@
 | MyBatis-Plus | 3.5.x + `mybatis-plus-boot-starter` | 基线已锁定 |
 | 分页 | `PaginationInnerInterceptor(DbType.DM)` | 基线已锁定 |
 | 前端 | Vue 3 + Element Plus + Node 18 | 基线已锁定 |
-| 达梦 | DM8（发版时锁定具体小版本与驱动） | 待验证 |
-| JDBC | `DmJdbcDriver18`，与现场库同系列 | 待验证 |
+| 达梦 | DM8 开发版 `20260709`（Windows x86_64，本机 `D:\dmdbms`） | 本机登录已验证 |
+| JDBC | 与库同系列；本机为 `DmJdbcDriver8.jar`（该安装包无 Driver18） | 本机登录已验证 |
 | 操作系统（演示） | Docker 内 Linux x86_64 | 待验证 |
 | 操作系统（信创） | 麒麟 V10 SP3 x86_64 | 待验证 |
 
@@ -63,4 +63,4 @@
 
 | 日期 | 组合 | 结果 | 记录人 |
 |---|---|---|---|
-| 2026-08-13 | 文档基线 | 未跑通运行时 | — |
+| 2026-08-13 | Windows 10 + Temurin 11.0.19 + DM8 `20260709` + `DmJdbcDriver8` | 导入 `sql/dm8/` 后 `/login` `/logout` `/profile` 通过 | 本机 |

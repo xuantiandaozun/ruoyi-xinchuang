@@ -19,7 +19,8 @@
 ## JDBC
 
 ```
-驱动：现场安装目录 drivers/jdbc 下的 DmJdbcDriver18.jar（JDK 8+）
+驱动：现场安装目录 drivers/jdbc 下的 jar，与库同系列。
+本机 Windows 开发包（2026-07-09）提供 `DmJdbcDriver8.jar`（JDK 8/11/17）。
 类名：dm.jdbc.driver.DmDriver
 URL ：jdbc:dm://host:5236?schema=业务SCHEMA&clobAsString=1&characterEncoding=utf-8
 校验：SELECT 1 FROM DUAL
