@@ -50,12 +50,6 @@ export const routes: RouteRecordRaw[] = [
         name: "SystemLog",
         component: () => import("@/views/system/log/index.vue"),
         meta: { title: "日志" }
-      },
-      {
-        path: "system/job",
-        name: "SystemJob",
-        component: () => import("@/views/system/job/index.vue"),
-        meta: { title: "定时任务" }
       }
     ]
   },

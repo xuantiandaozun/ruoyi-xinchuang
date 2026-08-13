@@ -10,15 +10,11 @@
     </parent>
     <artifactId>xc-admin</artifactId>
     <name>xc-admin</name>
-    <description>启动模块，默认 jar，可打 war</description>
+    <description>启动模块与系统功能（用户角色菜单字典日志）；二次开发主要改这里</description>
     <dependencies>
         <dependency>
             <groupId>com.xc</groupId>
-            <artifactId>xc-system</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.xc</groupId>
-            <artifactId>xc-quartz</artifactId>
+            <artifactId>xc-framework</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -62,10 +62,12 @@ CREATE TABLE SYS_USER (
 
 禁止 PageHelper（官方 FAQ：会拼 MySQL `LIMIT`，字符串转换出错）。
 
-## Quartz
+## 定时
 
-使用达梦版 QRTZ 脚本，注意 BLOB。不要做读 `information_schema` 的代码生成器。
+不上 Quartz，不提供 QRTZ 脚本。需要定时用 Spring `@Scheduled`。
+
+`sql/dm8/` 里仍有 `SYS_JOB` / `SYS_JOB_LOG`（若依习惯表），P0 不接管理页，也不往里写调度。不要做读 `information_schema` 的代码生成器。
 
 ## 与业务代码的边界
 
-`dm.jdbc`、驱动类名、SCHEMA 名只出现在 `xc-adapter-db` 与 `application-dm.yml`。业务 Service 只看见 Mapper。
+`dm.jdbc`、驱动类名、SCHEMA 名只出现在 `xc-adapter-db` 与 `application-dm.yml`。`xc-admin` 里的业务 Service 只看见 Mapper。

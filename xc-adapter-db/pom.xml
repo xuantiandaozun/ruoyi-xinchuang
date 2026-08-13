@@ -13,10 +13,6 @@
     <description>达梦/金仓方言、分页 DbType、databaseId</description>
     <dependencies>
         <dependency>
-            <groupId>com.xc</groupId>
-            <artifactId>xc-common</artifactId>
-        </dependency>
-        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter</artifactId>
         </dependency>

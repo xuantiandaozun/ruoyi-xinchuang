@@ -1,6 +1,5 @@
 package com.xc.framework.security;
 
-import com.xc.common.core.LoginUser;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;

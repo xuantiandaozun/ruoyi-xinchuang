@@ -21,7 +21,7 @@
 
 ## 目录（落地后）
 
-见 [architecture.md](architecture.md)。**没有代码生成器模块**；加功能读 `AGENTS.md` 后直接改 `xc-system`（或新模块）。
+见 [architecture.md](architecture.md)。**没有代码生成器模块**；加功能读 `AGENTS.md` 后直接改 `xc-admin`（大业务再新建模块）。
 
 ## 配置
 

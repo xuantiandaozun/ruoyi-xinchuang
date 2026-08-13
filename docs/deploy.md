@@ -38,7 +38,7 @@
 | `java -jar xc-admin.jar` | 默认、演示、无中间件要求的项目 |
 | `xc-admin.war` | 排除内嵌 Tomcat，部署 TongWeb 7 |
 
-WAR 相关代码只放 `xc-boot-web`。现场 TongWeb 版本与 Boot 线必须匹配：7 → 2.7；8 → `line-3`。
+WAR 入口在 `xc-admin` 的 `XcAdminApplication`（继承 `SpringBootServletInitializer`）。业务 Controller 不要 import Servlet。现场 TongWeb 版本与 Boot 线必须匹配：7 → 2.7；8 → `line-3`。
 
 ## 配置
 

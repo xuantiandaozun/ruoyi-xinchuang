@@ -1,7 +1,5 @@
 package com.xc.framework.web;
 
-import com.xc.common.core.AjaxResult;
-import com.xc.common.exception.ServiceException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.ExceptionHandler;

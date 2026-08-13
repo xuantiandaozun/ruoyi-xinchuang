@@ -23,25 +23,39 @@
 | 前端 | Vue 3 + Element Plus |
 | 数据库主线 | 达梦 DM8，按达梦方言写，不把 MySQL 兼容模式当架构 |
 | 部署 | 同一套代码：`jar`（内嵌 Tomcat）+ 预留 `war`（TongWeb） |
+| 定时 | 需要时用 Spring `@Scheduled`，**不上 Quartz** |
 
 ## 硬性禁止
 
-- 引入 **PageHelper**、**JPA/Hibernate**、**Solon**
+- 引入 **PageHelper**、**JPA/Hibernate**、**Solon**、**Quartz**
 - 在 `main` 上升 Spring Boot 3/4，或把 `java.release` 改成 17
 - 业务模块手写 `LIMIT`、`IFNULL`、`FIND_IN_SET`、`GROUP_CONCAT`、MySQL 反引号
-- 业务代码 `import` Servlet / TongWeb / `dm.jdbc`（放适配模块）
+- 业务代码 `import` Servlet / TongWeb / `dm.jdbc`（Servlet 只允许出现在启动类和安全过滤器）
 - 应用使用 `SYSDBA`；SQL 脚本不写 `schema`
 - 把破解版达梦镜像、Oracle JDK 写进仓库或文档
 - 一物一码、防伪溯源相关能力
 - 一次 PR 同时升 Boot + MP 大版本 + JDK release
 - 新增 **代码生成器** 模块或后台「在线生成代码」页面
+- 恢复 `xc-system`、`xc-quartz`、`xc-boot-web`、`xc-common`、`xc-adapter-crypto` 作为独立 Maven 模块
+
+## 模块怎么理解
+
+二次开发会改用户、角色、登录，这些不是「框架库」。
+
+| 模块 | 改谁 | 放什么 |
+|---|---|---|
+| `xc-admin` | 现场项目主要改这里 | 启动、WAR 入口、用户/角色/菜单/字典/日志 |
+| `xc-framework` | 少改 | Token、Security、异常、`AjaxResult`、国密 SPI |
+| `xc-adapter-db` | 少改 | 分页 `DbType`、方言 |
+
+新业务小的仍放 `xc-admin`；大了再新建 `xc-xxx`，依赖 `xc-framework`。不要把项目业务塞进 `xc-framework` 或 `xc-adapter-db`。
 
 ## 新业务怎么写（给 Agent）
 
 不要做 Velocity/Freemarker 生成器。按对象直接写：
 
 1. `sql/dm8/` 建表（IDENTITY、无反引号）
-2. `xc-system`（或新业务模块）里 Entity / Mapper / Service / Controller
+2. `xc-admin` 里按**业务能力**写 Entity / Mapper / Service / Controller（见下方分包），不要按分层再拆包
 3. 列表分页只走 `xc-adapter-db` 的拦截器；XML 禁止 `LIMIT`
 4. 一次只加一个业务对象，并补菜单 SQL
 
@@ -65,17 +79,64 @@
 
 改完若影响兼容性，必须同步改 `docs/support-matrix.md`。完成或放弃某项交付时，同步 `docs/progress.md`。
 
-## 模块与包名
+## 包名与分包
 
-目标结构见架构文档。Java 包名 `com.xc`，不要继续扩散 `com.ruoyi`。行为学若依（用户/角色/菜单/字典/日志/定时任务），代码不绑死若依包名。
+Java 包名 `com.xc`，不要继续扩散 `com.ruoyi`。行为学若依（用户/角色/菜单/字典/日志），代码不绑死若依包名。
 
-适配层（数据源、DbType、databaseId、WAR、国密 SPI）是核心资产；CRUD 页面是可替换壳。
+适配层（数据源、DbType、databaseId）是核心资产；CRUD 壳在 `xc-admin`，预期被现场改。
+
+### 分包按业务能力，不按技术分层
+
+**能力** = 操作员或二次开发能单独叫出来的一块工作，通常对应一个菜单项（用户、角色、菜单）。同一能力的 Entity、Mapper、Service、Controller、入参出参放在**同一个包**里。
+
+形态：`com.xc.{模块}.{分组?}.{能力}`
+
+| 段 | 何时有 | 例子 |
+|---|---|---|
+| 模块 | 总是 | `admin`、`framework`、`adapter.db` |
+| 分组 | 仅当有产品分区 | 系统管理用 `system`；现场业务不要塞进 `system` |
+| 能力 | 总是 | `user`、`role`、`menu`、`dict`、`log` |
+
+P0 示例：
+
+```
+com.xc.admin                          启动类、健康检查（太小不成包）
+com.xc.admin.system.user              用户 + 登录（登录挂在用户上）
+com.xc.admin.system.role              角色与授权
+com.xc.admin.system.menu
+com.xc.admin.system.dict
+com.xc.admin.system.log
+com.xc.framework.security             Token、过滤器、LoginUser
+com.xc.framework.web                  AjaxResult、业务异常、全局异常
+com.xc.framework.crypto               国密 SPI
+```
+
+现场新业务：`com.xc.admin.order`，不要放到 `system` 下。
+
+### 何时拆、何时合
+
+- **该拆**：有独立生命周期或独立菜单，并且可以大部分时间单独改完。用户和角色有外键/授权，仍是两个包。
+- **该合**：同一对象的 Entity 与 Mapper、Service、Controller；登录与用户；给某侧做的中间表（用户-角色关联挂在「分配」发生的那一侧，不要单独 `relation` 包）。
+- **跨包用 import**。不要为了少写 import 把用户和角色揉进一个包；也不要因为「解耦」把 SysUser 和 SysUserMapper 拆开。
+
+一包大约一个主对象、几个到十几个类。少于 3 个类不要新开包；大约超过 15 个类并且已经能说出两块独立工作，再拆。
+
+### 禁止
+
+- 同一能力下再拆 `domain` / `mapper` / `service` / `controller` / `impl` / `dto` / `vo` / `converter`
+- 一个类一个包，或按「必须强关联才合包」把本是一套 CRUD 的类拆散
+- 把用户+角色+菜单+字典+日志的类全部平铺进 `com.xc.admin.system`
+- 在 `xc-admin` 里新建 `common` / `util` / `misc` 往里堆业务类型
+- Mapper XML 按 `dao` 另开一套目录；XML 放 `resources/mapper/{能力}/`，与 Java 能力包对应
+
+`AjaxResult`、`LoginUser`、业务异常这类**跨能力**类型放 `xc-framework`，不要在 admin 再造一层 common。
 
 ## 双线
 
 - `main` / `line-2.7`：接现在的信创单（JDK 8/11、TongWeb 7）
 - `line-3`：现场具备 JDK 17 + TongWeb 8 后再切主线
 - 达梦脚本与方言两线共用，禁止每条线复制一份互不相干的 SQL
+- `javax` → `jakarta` 靠切分支，不靠再拆一个 Web 模块。升 Boot 改 `xc-admin` 启动类 import + 父 POM
 
 ## 临时文件
 

@@ -50,14 +50,15 @@ JDK 8 用 `mybatis-plus-jsqlparser-4.9`；JDK 11+ 用 `mybatis-plus-jsqlparser`�
 
 ### C. Boot 大版本（一年最多一次）
 
-本质：JDK≥17、`javax`→`jakarta`、换 MP starter。只改 `xc-boot-web` 与父 POM。不要与达梦方言大改同一 PR。
+本质：JDK≥17、`javax`→`jakarta`、换 MP starter。改 `xc-admin` 启动类 import、安全过滤器里的 Servlet 包名，以及父 POM。不要与达梦方言大改同一 PR。`javax`/`jakarta` 靠 `line-3` 分支隔离，不拆独立 Web 模块。
 
 不推荐 2.7 → 3.5 再 4.1（3.x 已 OSS 停更）。新线直接评估 4.1。
 
 ## 工程约束
 
 - 版本只出现在父 POM：`spring-boot.version`、`mybatis-plus.version`、`java.release`、`dm.jdbc.version`
-- 业务不 import Servlet
+- 业务 Controller / Service 不 import Servlet
+- 启动类和安全过滤器可以依赖 Servlet；`javax`→`jakarta` 走 `line-3` 分支
 - 一次 PR 不同时升 Boot + MP 大版本 + JDK release
 - 客户合同锁定现场版本；跟开源 `main` 升级算新工作量
 

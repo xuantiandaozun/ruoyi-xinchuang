@@ -1,7 +1,7 @@
 package com.xc.framework.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.xc.common.core.AjaxResult;
+import com.xc.framework.web.AjaxResult;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;

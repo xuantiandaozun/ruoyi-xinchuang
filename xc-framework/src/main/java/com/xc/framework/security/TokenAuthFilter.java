@@ -1,8 +1,7 @@
 package com.xc.framework.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.xc.common.core.AjaxResult;
-import com.xc.common.core.LoginUser;
+import com.xc.framework.web.AjaxResult;
 import org.springframework.http.MediaType;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;

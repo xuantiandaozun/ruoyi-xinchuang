@@ -1,6 +1,5 @@
 package com.xc.framework.security;
 
-import com.xc.common.core.LoginUser;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 

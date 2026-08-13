@@ -1,19 +1,20 @@
 package com.xc.admin;
 
-import com.xc.boot.web.XcServletInitializer;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration;
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.boot.web.servlet.support.SpringBootServletInitializer;
 
 @SpringBootApplication(scanBasePackages = "com.xc", exclude = UserDetailsServiceAutoConfiguration.class)
-public class XcAdminApplication extends XcServletInitializer {
+public class XcAdminApplication extends SpringBootServletInitializer {
 
     public static void main(String[] args) {
         SpringApplication.run(XcAdminApplication.class, args);
     }
 
     @Override
-    protected Class<?> applicationClass() {
-        return XcAdminApplication.class;
+    protected SpringApplicationBuilder configure(SpringApplicationBuilder builder) {
+        return builder.sources(XcAdminApplication.class);
     }
 }

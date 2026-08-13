@@ -16,7 +16,7 @@ alwaysApply: true
 
 PageHelper、JPA、Solon、代码生成器模块、在 main 升 Boot 3/4、业务手写 `LIMIT`/`IFNULL`/`FIND_IN_SET`、应用 SYSDBA、一物一码、提交达梦安装包或 license。
 
-新业务由 Agent 按 `AGENTS.md` 直接写 Entity/Mapper/SQL，不要恢复 `xc-generator`。
+新业务由 Agent 按 `AGENTS.md` 写在 `xc-admin`（或新建业务模块）。分包按业务能力，不要按分层拆包，也不要一个 `system` 包装下所有业务。不要恢复 `xc-generator`、`xc-system`、`xc-quartz`。
 
 # 文档
 

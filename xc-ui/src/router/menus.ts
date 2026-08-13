@@ -19,8 +19,7 @@ export const sideMenus: MenuItem[] = [
       { path: "/system/role", title: "角色" },
       { path: "/system/menu", title: "菜单" },
       { path: "/system/dict", title: "字典" },
-      { path: "/system/log", title: "日志" },
-      { path: "/system/job", title: "定时任务" }
+      { path: "/system/log", title: "日志" }
     ]
   }
 ];

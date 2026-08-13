@@ -12,13 +12,8 @@
     <description>信创版管理后台框架（达梦 / 麒麟适配）</description>
 
     <modules>
-        <module>xc-common</module>
         <module>xc-adapter-db</module>
-        <module>xc-adapter-crypto</module>
-        <module>xc-boot-web</module>
         <module>xc-framework</module>
-        <module>xc-system</module>
-        <module>xc-quartz</module>
         <module>xc-admin</module>
     </modules>
 
@@ -53,37 +48,12 @@
             </dependency>
             <dependency>
                 <groupId>com.xc</groupId>
-                <artifactId>xc-common</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xc</groupId>
                 <artifactId>xc-adapter-db</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>com.xc</groupId>
-                <artifactId>xc-adapter-crypto</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xc</groupId>
-                <artifactId>xc-boot-web</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xc</groupId>
                 <artifactId>xc-framework</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xc</groupId>
-                <artifactId>xc-system</artifactId>
-                <version>${project.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>com.xc</groupId>
-                <artifactId>xc-quartz</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <!-- 与本机/现场安装目录 drivers/jdbc 对齐；不提交 jar -->

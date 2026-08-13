@@ -1,17 +1,19 @@
 # xc-ui · Agent 约定
 
-管理端给**操作员**用：用户、角色、菜单、字典、日志、定时任务。不要把达梦、驱动、SCHEMA、DbType 写进界面。
+管理端给**操作员**用：用户、角色、菜单、字典、日志。不要把达梦、驱动、SCHEMA、DbType 写进界面。不要加定时任务管理页。
 
 ## 目录
 
 ```
-src/api        请求与接口，响应形状为 { code, msg, data }
+src/api        按业务对象一个文件（如 system/user.ts），不要按 list/form 再拆
 src/layout     侧栏 + 顶栏，只有登录后的工作区
 src/router     路由与 menus.ts（侧栏文案）
 src/stores     pinia
-src/views      一页一个业务对象
-src/components 跨页壳子（如 PendingTablePage）
+src/views      一页一个业务对象：views/system/user/index.vue
+src/components 跨页壳子（如 PendingTablePage）；不要为单个页面再建 components/user/
 ```
+
+和后端一样：按用户/角色/菜单分包，不要按「表格组件 / 表单组件 / API」拆目录。
 
 ## 加一个管理页
 

@@ -6,7 +6,7 @@
 
 ## 现在处于哪
 
-**M1 已完成。本机 DM8 已导入脚本，真实 `/login` 已接通。P0 未完成：用户/角色/菜单等业务接口、定时任务、Docker 一键起尚未做。**
+**M1 已完成。本机 DM8 已导入脚本，真实 `/login` 已接通。后端已收成 3 个 Java 模块。P0 未完成：用户/角色/菜单等业务接口、Docker 一键起尚未做。**
 
 远程：https://github.com/xuantiandaozun/ruoyi-xinchuang （`main`）
 
@@ -16,20 +16,20 @@
 |---|---|---|
 | 仓库 / LICENSE / NOTICE / GitHub | 完成 | `ruoyi-xinchuang` 公开库 |
 | 文档与 Agent 约定 | 完成 | `docs/`、`AGENTS.md`、`.cursor/rules/` |
-| 后端多模块骨架 | 完成 | Boot 2.7.18，无 `xc-generator`，`mvn package` 可通过 |
+| 后端模块 | 完成 | `xc-admin` / `xc-framework` / `xc-adapter-db`；无 Quartz、无独立 system 模块 |
 | 分页拦截器写死 DbType | 完成（代码） | `xc-adapter-db`；列表物理分页尚未用真库 SQL 核对 |
 | 管理端前端骨架 | 完成 | 登录 / 工作台 / 系统管理空表；开发环境已关 mock |
 | `sql/dm8/` 初始化脚本 | 完成 | 本机 DM8 已导入；用户、角色、菜单、字典及关联表 |
 | 达梦连通与登录 | 完成 | 本机 `DmJdbcDriver8`；`/login` `/logout` `/profile` 查库 |
-| 用户 / 角色 / 菜单 / 字典 / 日志 | 未开始 | 前后端接通 |
-| 一条定时任务 | 未开始 | 达梦版 QRTZ + `sys_job` |
+| 用户 / 角色 / 菜单 / 字典 / 日志 | 未开始 | 前后端接通；代码写在 `xc-admin` |
 | Docker Compose 一键起 | 未开始 | |
 | 麒麟冒烟 | 未开始 | |
 | 演示 GIF | 未开始 | |
+| 定时任务 / Quartz | 已砍 | 不上 Quartz；需要时用 Spring `@Scheduled`，不进 P0 |
 
 ## 下一件（只做这一件）
 
-用户 / 角色 / 菜单 / 字典 / 日志：前后端接通，不再只是空表。
+用户 / 角色 / 菜单 / 字典 / 日志：前后端接通，不再只是空表。全部写在 `xc-admin`。
 
 ## 里程碑
 

@@ -10,23 +10,15 @@
     </parent>
     <artifactId>xc-framework</artifactId>
     <name>xc-framework</name>
-    <description>安全、数据权限、全局配置</description>
+    <description>安全、通用模型、国密 SPI；二次开发尽量少改</description>
     <dependencies>
-        <dependency>
-            <groupId>com.xc</groupId>
-            <artifactId>xc-common</artifactId>
-        </dependency>
         <dependency>
             <groupId>com.xc</groupId>
             <artifactId>xc-adapter-db</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.xc</groupId>
-            <artifactId>xc-adapter-crypto</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.xc</groupId>
-            <artifactId>xc-boot-web</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
