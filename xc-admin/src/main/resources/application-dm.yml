@@ -1,0 +1,12 @@
+# 达梦。口令用环境变量或 application-local.yml，不要提交真实密码。
+spring:
+  datasource:
+    driver-class-name: dm.jdbc.driver.DmDriver
+    url: jdbc:dm://${DM_HOST:127.0.0.1}:${DM_PORT:5236}?schema=${DM_SCHEMA:XC_ADMIN}&clobAsString=1&characterEncoding=utf-8
+    username: ${DM_USER:XC_ADMIN}
+    password: ${DM_PASSWORD:changeit}
+    hikari:
+      connection-test-query: SELECT 1 FROM DUAL
+
+xc:
+  db-type: dm

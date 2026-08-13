@@ -1,0 +1,66 @@
+# XCRuoYi · Agent 工作约定
+
+本文件是仓库里所有 AI Agent 的入口。改代码或文档前先读这里，再按任务去读 `docs/` 对应篇。不要凭若依默认习惯或网上最新 Spring 版本覆盖本仓库基线。
+
+更细的 Cursor 规则在 `.cursor/rules/`。人类贡献者同样遵守本文「硬性禁止」和「支持矩阵」。
+
+## 项目是什么
+
+开箱即用的**信创版管理后台框架**。开源是钩子，定制（达梦/金仓迁移、麒麟部署、TongWeb、国密）是利润。
+
+用户不是业务操作员，而是集成商、信创项目经理、要做国产化替换的技术负责人。P0 不新增行业业务模块。
+
+## 已锁定的技术基线（未经文档评审不得改）
+
+| 项 | 基线 |
+|---|---|
+| 开发 JDK | 11（本机可用 `D:\javajdk\jdk-11.0.19+7`），`release=11` |
+| 交付 JDK | 毕昇 / Dragonwell / 麒麟 JDK，禁止把 Temurin 写入交付清单 |
+| 框架 | Spring Boot **2.7.18**（`main` / `line-2.7`） |
+| 下一代 | `line-3`：JDK 17 + Boot 4.x，不在 `main` 上直接升 |
+| ORM | MyBatis-Plus 3.5.x + `mybatis-plus-boot-starter` |
+| 分页 | `PaginationInnerInterceptor`，**写死 `DbType`** |
+| 前端 | Vue 3 + Element Plus |
+| 数据库主线 | 达梦 DM8，按达梦方言写，不把 MySQL 兼容模式当架构 |
+| 部署 | 同一套代码：`jar`（内嵌 Tomcat）+ 预留 `war`（TongWeb） |
+
+## 硬性禁止
+
+- 引入 **PageHelper**、**JPA/Hibernate**、**Solon**
+- 在 `main` 上升 Spring Boot 3/4，或把 `java.release` 改成 17
+- 业务模块手写 `LIMIT`、`IFNULL`、`FIND_IN_SET`、`GROUP_CONCAT`、MySQL 反引号
+- 业务代码 `import` Servlet / TongWeb / `dm.jdbc`（放适配模块）
+- 应用使用 `SYSDBA`；SQL 脚本不写 `schema`
+- 把破解版达梦镜像、Oracle JDK 写进仓库或文档
+- 一物一码、防伪溯源相关能力
+- 一次 PR 同时升 Boot + MP 大版本 + JDK release
+
+## 改代码前必读
+
+| 任务 | 先读 |
+|---|---|
+| 任何功能 | [docs/architecture.md](docs/architecture.md) |
+| 建表 / Mapper / 分页 | [docs/dameng.md](docs/dameng.md)、[docs/sql-dialect.md](docs/sql-dialect.md) |
+| 部署 / Docker / 麒麟 | [docs/deploy.md](docs/deploy.md)、[docs/support-matrix.md](docs/support-matrix.md) |
+| 升版本 | [docs/upgrade.md](docs/upgrade.md) |
+| 踩坑 / 报错 | [docs/pitfalls.md](docs/pitfalls.md) |
+| 开源范围 vs 收费 | [docs/boundaries.md](docs/boundaries.md) |
+| 阶段范围 | [docs/roadmap.md](docs/roadmap.md) |
+
+改完若影响兼容性，必须同步改 `docs/support-matrix.md`。
+
+## 模块与包名
+
+目标结构见架构文档。Java 包名 `com.xc`，不要继续扩散 `com.ruoyi`。行为学若依（用户/角色/菜单/字典/日志/定时任务），代码不绑死若依包名。
+
+适配层（数据源、DbType、databaseId、WAR、国密 SPI）是核心资产；CRUD 页面是可替换壳。
+
+## 双线
+
+- `main` / `line-2.7`：接现在的信创单（JDK 8/11、TongWeb 7）
+- `line-3`：现场具备 JDK 17 + TongWeb 8 后再切主线
+- 达梦脚本与方言两线共用，禁止每条线复制一份互不相干的 SQL
+
+## 文档语言
+
+对外文档用中文。标识符、配置键、类名保持英文。不要把协议细节、驱动类名堆到管理后台界面上。

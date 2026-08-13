@@ -1,0 +1,21 @@
+---
+description: XCRuoYi 全局基线：栈锁定、禁止项、文档优先
+alwaysApply: true
+---
+
+# 基线
+
+先读根目录 `AGENTS.md` 和 `docs/README.md`。本仓库是信创管理后台，不是通用最新 Spring 项目。
+
+- 框架：Spring Boot 2.7.18；ORM：MyBatis-Plus；JDK 编译：11
+- 分页：`PaginationInnerInterceptor` + 写死 `DbType`（达梦用 `DM`）
+- 数据库：达梦按达梦写；禁止把 MySQL 兼容模式当架构
+- 包名：`com.xc.*`；行为学若依，不扩散 `com.ruoyi`
+
+# 禁止
+
+PageHelper、JPA、Solon、在 main 升 Boot 3/4、业务手写 `LIMIT`/`IFNULL`/`FIND_IN_SET`、应用 SYSDBA、一物一码、提交达梦安装包或 license。
+
+# 文档
+
+兼容性变化必须改 `docs/support-matrix.md`。达梦/SQL 改动同步 `docs/dameng.md` 或 `docs/sql-dialect.md`。

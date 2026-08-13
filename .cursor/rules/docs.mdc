@@ -1,0 +1,14 @@
+---
+description: 文档与支持矩阵必须同步代码事实
+globs: "docs/**/*.md"
+alwaysApply: false
+---
+
+# 文档
+
+- 中文叙述；标识符、配置键保持英文
+- 「已支持」只写验证过的组合；否则写「待验证」或「进行中」
+- 改版本/驱动/OS 结论时同步 `docs/support-matrix.md` 日期
+- 新坑按 `docs/pitfalls.md` 模板登记，写环境与处理
+- 不把破解镜像、Oracle JDK、Temurin 写成生产推荐
+- 开源承诺与收费边界以 `docs/boundaries.md` 为准，不要在 README 另开一套

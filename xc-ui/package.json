@@ -1,0 +1,9 @@
+{
+  "name": "xc-ui",
+  "private": true,
+  "version": "0.1.0",
+  "description": "XCRuoYi 管理端（Vue3 + Element Plus）",
+  "engines": {
+    "node": ">=18"
+  }
+}

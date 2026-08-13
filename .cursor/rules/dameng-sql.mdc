@@ -1,0 +1,25 @@
+---
+description: 达梦 SQL 与 MyBatis XML 方言
+globs: "**/*.sql,**/*Mapper.xml,**/mapper/**/*.xml"
+alwaysApply: false
+---
+
+# SQL / Mapper
+
+达梦脚本在 `sql/dm8/`。不要只改 `sql/mysql/` 冒充已适配。
+
+```sql
+-- ✅
+ID BIGINT IDENTITY(1,1) PRIMARY KEY
+CREATE_TIME TIMESTAMP(0) DEFAULT SYSDATE
+
+-- ❌
+ID BIGINT AUTO_INCREMENT
+`user_name` varchar(64)
+```
+
+禁止：`LIMIT`、`IFNULL`、`FIND_IN_SET`、`GROUP_CONCAT`、反引号、INSERT 自增列。
+
+无法公共化的语句用 `databaseId="dm"`（及以后的 `kb` / `mysql`）。复杂分页可手写 count，仍用达梦语法。
+
+关键字列名改名，或按 `docs/dameng.md` 加双引号。脚本必须带 SCHEMA，可重复执行或提供 drop+init。

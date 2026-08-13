@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: xc-admin
+  profiles:
+    active: dm
+
+server:
+  port: 8080
+
+xc:
+  db-type: dm
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true

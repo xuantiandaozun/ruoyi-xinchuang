@@ -1,0 +1,13 @@
+---
+description: Vue3 管理端与国产浏览器
+globs: "**/*.{vue,ts,js,scss}"
+alwaysApply: false
+---
+
+# 前端
+
+- Vue 3 + Element Plus；交互学若依后台，不创新业务信息架构
+- 禁止境外 CDN；构建走国内或内网源
+- 国产浏览器内核偏旧：不用过新 CSS/API，关键页要能登录
+- 界面文案用操作员语言（用户、角色、菜单），不出现驱动类名、DbType、SCHEMA
+- 不在前端实现国密算法细节（P0）；密钥与算法在后端 SPI

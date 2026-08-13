@@ -1,0 +1,66 @@
+# 支持矩阵
+
+只写实际验证过的组合。「进行中」不得在 README 首页画成已支持。每次发版对照本表更新日期。
+
+最后更新：2026-08-13（文档基线，运行时尚未验证）
+
+## 开箱配置（P0 目标）
+
+| 组件 | 版本 | 状态 |
+|---|---|---|
+| Spring Boot | 2.7.18 | 基线已锁定 |
+| JDK 编译 | 11（`release=11`） | 基线已锁定 |
+| 开发 JDK 示例 | Eclipse Temurin 11.0.19（`D:\javajdk\jdk-11.0.19+7`） | 仅开发 |
+| MyBatis-Plus | 3.5.x + `mybatis-plus-boot-starter` | 基线已锁定 |
+| 分页 | `PaginationInnerInterceptor(DbType.DM)` | 基线已锁定 |
+| 前端 | Vue 3 + Element Plus + Node 18 | 基线已锁定 |
+| 达梦 | DM8（发版时锁定具体小版本与驱动） | 待验证 |
+| JDBC | `DmJdbcDriver18`，与现场库同系列 | 待验证 |
+| 操作系统（演示） | Docker 内 Linux x86_64 | 待验证 |
+| 操作系统（信创） | 麒麟 V10 SP3 x86_64 | 待验证 |
+
+## 交付可切换（有要求再换，代码预留）
+
+| 组件 | 目标 | 状态 |
+|---|---|---|
+| JDK | 毕昇 11 / Dragonwell 11 / 麒麟 JDK 11 | 待验证 |
+| 应用服务器 | 东方通 TongWeb 7（war / `javax`） | 工程预留 |
+| 反向代理 | Nginx；严项目换 TongHttpServer 等 | 文档预留 |
+| 缓存 | 默认可不用；严项目 Redis 协议国产缓存 | 未开始 |
+| 国密 | SM2/SM3/SM4 SPI | 未开始 |
+
+## 后续线
+
+| 组合 | 状态 |
+|---|---|
+| 人大金仓 KingbaseES + `DbType.KINGBASE_ES` | P1 |
+| 统信 UOS | P1 |
+| 鲲鹏 / 飞腾 ARM | P2 |
+| JDK 17 + Boot 4.x + TongWeb 8（`line-3`） | P2 实验 |
+| Spring Boot 3.x | 不作为新主线（OSS 已停更，过渡价值低） |
+| Solon | 不支持 |
+| PageHelper | 不支持 |
+| JPA | 不支持 |
+
+## 达梦实例约定（与脚本绑定）
+
+| 参数 | 开源脚本假设 | 说明 |
+|---|---|---|
+| `CASE_SENSITIVE` | 0（不敏感） | 敏感实例走第二套加引号脚本，不混用 |
+| `COMPATIBLE_MODE` | 0（新库） | 从 MySQL 迁可临时 4，从 Oracle 迁 2；框架不依赖兼容模式 |
+| 应用账号 | 业务用户 = SCHEMA，不用 SYSDBA | 见 [dameng.md](dameng.md) |
+
+## 验证记录
+
+发版前至少留下：
+
+1. 干净 DM8 导入 `sql/dm8/` 的日志
+2. 登录 + 用户 CRUD + 角色授权 + 字典 + 一条定时任务
+3. 列表 SQL 确认物理分页
+4. （P0）麒麟或 x86 Linux Compose 一次冒烟
+
+表格：
+
+| 日期 | 组合 | 结果 | 记录人 |
+|---|---|---|---|
+| 2026-08-13 | 文档基线 | 未跑通运行时 | — |
