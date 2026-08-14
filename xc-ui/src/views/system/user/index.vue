@@ -62,7 +62,7 @@
       <el-table-column label="操作" width="280" fixed="right">
         <template #default="{ row }">
           <el-button v-hasPermi="'system:user:edit'" link type="primary" icon="Edit" @click="openEdit(row)">修改</el-button>
-          <el-button v-hasPermi="'system:user:resetPwd'" link type="primary" icon="Key" @click="openReset(row)">重置口令</el-button>
+          <el-button v-hasPermi="'system:user:resetPwd'" link type="primary" icon="Key" @click="openReset(row)">重置密码</el-button>
           <el-button v-if="row.userId !== 1" v-hasPermi="'system:user:edit'" link type="primary" icon="Switch" @click="toggleStatus(row)">
             {{ row.status === "0" ? "停用" : "启用" }}
           </el-button>
@@ -91,8 +91,8 @@
         <el-form-item label="名称" prop="nickName">
           <el-input v-model="form.nickName" maxlength="64" placeholder="列表和顶栏显示的名称" />
         </el-form-item>
-        <el-form-item v-if="!form.userId" label="口令" prop="password">
-          <el-input v-model="form.password" type="password" show-password placeholder="不填则用参数设置中的初始口令" />
+        <el-form-item v-if="!form.userId" label="密码" prop="password">
+          <el-input v-model="form.password" type="password" show-password placeholder="不填则用参数设置中的初始密码" />
         </el-form-item>
         <el-form-item label="部门" prop="deptId">
           <el-tree-select
@@ -140,10 +140,10 @@
       </template>
     </el-dialog>
 
-    <el-dialog v-model="pwdVisible" title="重置口令" width="420px" destroy-on-close>
-      <p class="hint">将为「{{ pwdTarget?.nickName || pwdTarget?.userName }}」设置新口令，对方需用新口令登录。</p>
+    <el-dialog v-model="pwdVisible" title="重置密码" width="420px" destroy-on-close>
+      <p class="hint">将为「{{ pwdTarget?.nickName || pwdTarget?.userName }}」设置新密码，对方需用新密码登录。</p>
       <el-form ref="pwdRef" :model="pwdForm" :rules="pwdRules" label-width="88px">
-        <el-form-item label="新口令" prop="password">
+        <el-form-item label="新密码" prop="password">
           <el-input v-model="pwdForm.password" type="password" show-password placeholder="至少 5 位" />
         </el-form-item>
       </el-form>
@@ -195,7 +195,7 @@ const pwdRef = ref<FormInstance>();
 const pwdTarget = ref<SysUser>();
 const pwdForm = reactive({ password: "" });
 const pwdRules: FormRules = {
-  password: [{ required: true, message: "请填写新口令", trigger: "blur" }]
+  password: [{ required: true, message: "请填写新密码", trigger: "blur" }]
 };
 
 async function load() {
@@ -300,7 +300,7 @@ async function submitPwd() {
   saving.value = true;
   try {
     await resetUserPwd(pwdTarget.value.userId, pwdForm.password);
-    ElMessage.success("口令已重置，请通知对方使用新口令登录");
+    ElMessage.success("密码已重置，请通知对方使用新密码登录");
     pwdVisible.value = false;
   } finally {
     saving.value = false;

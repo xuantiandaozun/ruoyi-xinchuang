@@ -1,4 +1,4 @@
-# 本 profile 在 dm 之后加载，只负责引入仓库外的本机口令文件。
+# 本 profile 在 dm 之后加载，只负责引入仓库外的本机密码文件。
 # 真实用户名和密码写在 xc-admin/application-local.yml（已 gitignore），不要写进本文件。
 spring:
   config:

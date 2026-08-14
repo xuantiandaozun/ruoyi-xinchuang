@@ -88,6 +88,12 @@ export const routes: RouteRecordRaw[] = [
         name: "MonitorCacheList",
         component: () => import("@/views/monitor/cacheList/index.vue"),
         meta: { title: "缓存列表" }
+      },
+      {
+        path: "profile",
+        name: "Profile",
+        component: () => import("@/views/profile/index.vue"),
+        meta: { title: "个人中心" }
       }
     ]
   },

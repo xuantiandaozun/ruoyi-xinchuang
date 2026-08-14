@@ -39,7 +39,7 @@
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| 达梦报「用户名或密码错误」，本机 `application-local.yml` 明明写对了 | `application.yml` 里 `spring.config.import` 早于 `application-dm.yml`，后者的 `${DM_PASSWORD:changeit}` 把本机口令盖掉 | 把 `local` 放在 `dm` 后面；classpath 的 `application-local.yml` 只 import 仓库外口令文件 |
+| 达梦报「用户名或密码错误」，本机 `application-local.yml` 明明写对了 | `application.yml` 里 `spring.config.import` 早于 `application-dm.yml`，后者的 `${DM_PASSWORD:changeit}` 把本机密码盖掉 | 把 `local` 放在 `dm` 后面；classpath 的 `application-local.yml` 只 import 仓库外密码文件 |
 
 ## 会话缓存
 

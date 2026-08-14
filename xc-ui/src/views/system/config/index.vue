@@ -90,7 +90,7 @@
             type="password"
             show-password
             maxlength="500"
-            placeholder="口令、密钥等"
+            placeholder="密码、密钥等"
           />
           <el-input
             v-else

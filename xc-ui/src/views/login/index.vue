@@ -29,7 +29,7 @@
             </el-input>
           </el-form-item>
           <el-form-item prop="password">
-            <el-input v-model="form.password" type="password" placeholder="口令" size="large" show-password>
+            <el-input v-model="form.password" type="password" placeholder="密码" size="large" show-password>
               <template #prefix>
                 <AppIcon name="Lock" :size="16" />
               </template>
@@ -69,7 +69,7 @@ const form = reactive({
 
 const rules: FormRules = {
   username: [{ required: true, message: "请输入账号", trigger: "blur" }],
-  password: [{ required: true, message: "请输入口令", trigger: "blur" }]
+  password: [{ required: true, message: "请输入密码", trigger: "blur" }]
 };
 
 async function onSubmit() {

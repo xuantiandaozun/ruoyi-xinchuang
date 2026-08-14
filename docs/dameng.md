@@ -77,7 +77,7 @@ CREATE TABLE SYS_USER (
 
 ## 本机执行 SQL
 
-Agent 连本机达梦用业务用户，不用 SYSDBA。口令只从已忽略的 `application-local.yml` 读取，不要写进仓库或回复。
+Agent 连本机达梦用业务用户，不用 SYSDBA。密码只从已忽略的 `application-local.yml` 读取，不要写进仓库或回复。
 
 | 可直接执行 | 必须先得到批准 |
 |---|---|
@@ -85,6 +85,6 @@ Agent 连本机达梦用业务用户，不用 SYSDBA。口令只从已忽略的 
 | `COMMENT ON` | 无 WHERE 或整表 `DELETE` / `UPDATE` |
 | 新建空表 | 删列、缩类型、改主键 |
 | 加可空列 / 加索引 | `drop.sql`、重新导入会清空数据 |
-| 加宽类型（如 `VARCHAR` → `CLOB`） | `SYSDBA`、建删用户、`GRANT`、改口令 |
+| 加宽类型（如 `VARCHAR` → `CLOB`） | `SYSDBA`、建删用户、`GRANT`、改密码 |
 
 判断不清当作危险，先说明影响再等批准。

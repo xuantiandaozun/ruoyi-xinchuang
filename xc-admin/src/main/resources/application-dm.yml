@@ -1,4 +1,4 @@
-# 达梦。口令用环境变量或 application-local.yml，不要提交真实密码。
+# 达梦。密码用环境变量或 application-local.yml，不要提交真实密码。
 spring:
   datasource:
     driver-class-name: dm.jdbc.driver.DmDriver

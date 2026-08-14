@@ -334,8 +334,8 @@ CREATE TABLE SYS_JOB_LOG (
 COMMENT ON TABLE SYS_JOB_LOG IS '定时任务日志';
 
 -- ---------------------------------------------------------------------------
--- 初始数据（显式主键，导入后请立刻修改 admin 口令）
--- 口令 admin123 的 BCrypt 哈希，与界面开发骨架一致
+-- 初始数据（显式主键，导入后请立刻修改 admin 密码）
+-- 密码 admin123 的 BCrypt 哈希，与界面开发骨架一致
 -- ---------------------------------------------------------------------------
 SET IDENTITY_INSERT SYS_DEPT ON;
 INSERT INTO SYS_DEPT (DEPT_ID, PARENT_ID, ANCESTORS, DEPT_NAME, ORDER_NUM, LEADER, STATUS, DEL_FLAG, CREATE_BY, CREATE_TIME)
@@ -350,7 +350,7 @@ SET IDENTITY_INSERT SYS_USER ON;
 INSERT INTO SYS_USER (USER_ID, DEPT_ID, USER_NAME, NICK_NAME, USER_TYPE, EMAIL, PHONE_NUMBER, SEX, PASSWORD, STATUS, DEL_FLAG, CREATE_BY, CREATE_TIME, REMARK)
 VALUES (1, 100, 'admin', '管理员', '00', 'admin@localhost', '13800000000', '0',
         '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2',
-        '0', '0', 'admin', SYSDATE, '默认管理员，请修改口令');
+        '0', '0', 'admin', SYSDATE, '默认管理员，请修改密码');
 SET IDENTITY_INSERT SYS_USER OFF;
 
 SET IDENTITY_INSERT SYS_POST ON;
@@ -409,7 +409,7 @@ VALUES (1002, '用户修改', 100, 3, '', '', 'F', '0', '0', 'system:user:edit',
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, CREATE_BY, CREATE_TIME)
 VALUES (1003, '用户删除', 100, 4, '', '', 'F', '0', '0', 'system:user:remove', 'admin', SYSDATE);
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, CREATE_BY, CREATE_TIME)
-VALUES (1004, '重置口令', 100, 5, '', '', 'F', '0', '0', 'system:user:resetPwd', 'admin', SYSDATE);
+VALUES (1004, '重置密码', 100, 5, '', '', 'F', '0', '0', 'system:user:resetPwd', 'admin', SYSDATE);
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, CREATE_BY, CREATE_TIME)
 VALUES (1024, '部门查询', 106, 1, '', '', 'F', '0', '0', 'system:dept:query', 'admin', SYSDATE);
 INSERT INTO SYS_MENU (MENU_ID, MENU_NAME, PARENT_ID, ORDER_NUM, ROUTE_PATH, COMPONENT, MENU_TYPE, VISIBLE, STATUS, PERMS, CREATE_BY, CREATE_TIME)
@@ -561,7 +561,7 @@ SET IDENTITY_INSERT SYS_DICT_DATA OFF;
 
 SET IDENTITY_INSERT SYS_CONFIG ON;
 INSERT INTO SYS_CONFIG (CONFIG_ID, CONFIG_NAME, CONFIG_KEY, CONFIG_VALUE, CONFIG_TYPE, CREATE_BY, CREATE_TIME, REMARK)
-VALUES (1, '账号初始口令', 'sys.user.initPassword', 'admin123', 'Y', 'admin', SYSDATE, '新增用户未填写口令时使用');
+VALUES (1, '账号初始密码', 'sys.user.initPassword', 'admin123', 'Y', 'admin', SYSDATE, '新增用户未填写密码时使用');
 SET IDENTITY_INSERT SYS_CONFIG OFF;
 
 COMMIT;

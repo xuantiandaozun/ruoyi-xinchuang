@@ -1,6 +1,6 @@
 # xc-ui · Agent 约定
 
-管理端给**操作员**用：用户管理、部门管理、角色管理、菜单管理、字典管理、参数设置、日志管理；另有一级「系统监控」（在线用户、服务监控、缓存监控、缓存列表）。不要把达梦、驱动、SCHEMA、DbType、Redis 协议细节写进界面。不要加定时任务管理页。日志页用「查看 / 清理过期」，不要展示 CLOB 或 cron。参数设置放现场约定的运行时取值，不要和字典混用；不要预置注册开关。缓存清理只动本系统键前缀，不要提供清空整个缓存库。
+管理端给**操作员**用：用户管理、部门管理、角色管理、菜单管理、字典管理、参数设置、日志管理；另有一级「系统监控」（在线用户、服务监控、缓存监控、缓存列表）。顶栏点名称进个人中心（查看本人资料、改密码），不要做成侧栏菜单。不要把达梦、驱动、SCHEMA、DbType、Redis 协议细节写进界面。不要加定时任务管理页。日志页用「查看 / 清理过期」，不要展示 CLOB 或 cron。参数设置放现场约定的运行时取值，不要和字典混用；不要预置注册开关。缓存清理只动本系统键前缀，不要提供清空整个缓存库。
 
 ## 目录
 
@@ -9,7 +9,7 @@ src/api        按业务对象一个文件（如 system/user.ts），不要按 l
 src/layout     侧栏 + 顶栏，只有登录后的工作区
 src/router     路由与 menus.ts（侧栏文案）
 src/stores     pinia
-src/views      一页一个业务对象：views/system/user/index.vue
+src/views      一页一个业务对象：views/system/user/index.vue；个人中心在 views/profile/，不进侧栏
 src/components 跨页壳子（如 AppIcon、IconSelect）；不要为单个页面再建 components/user/
 ```
 
@@ -19,7 +19,7 @@ src/components 跨页壳子（如 AppIcon、IconSelect）；不要为单个页�
 
 1. 在 `views/` 增加页面，文案用操作员语言
 2. `router/index.ts` 注册路由
-3. `router/menus.ts` 增加侧栏对照项（接通后台后侧栏以后端当前用户菜单为准）
+3. `router/menus.ts` 增加侧栏对照项（接通后台后侧栏以后端当前用户菜单为准）。个人中心这类「关于我」的页只注册路由，不要写进侧栏。
 4. `api/` 增加接口，不要在页面里直接 axios
 
 不要做在线代码生成页。开发依赖走 `.npmrc` 国内源，禁止境外 CDN。图标用已有的 `@element-plus/icons-vue`，不要再引 iconfont 或境外图标 CDN。
@@ -37,7 +37,7 @@ src/components 跨页壳子（如 AppIcon、IconSelect）；不要为单个页�
 - 表格：包在 `page-table` 里，`el-table` 必须 `height="100%"`
 - 分页：表格下面 `pager`，钉在卡片底，不要跟表格一起滚走
 - 高度：卡片撑满顶栏以下剩余高度。禁止 `min-height: 360px` 当撑满，禁止 `calc(100vh - Npx)`，禁止内容区再出一条滚动条（只滚表体）
-- 工作台 / 无表格的页：只用 `page-card`，不要加 `page-list`
+- 工作台 / 个人中心 / 无表格的页：只用 `page-card`，不要加 `page-list`
 
 带 Tab 的列表（如日志）再加 `page-tabs`。细则见 [docs/frontend.md](../docs/frontend.md)。
 

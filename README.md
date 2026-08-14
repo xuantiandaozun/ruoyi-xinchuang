@@ -63,7 +63,7 @@ npm run dev
 - 管理端开发地址：http://localhost:5173
 - 后端默认：http://localhost:8080
 
-数据源见 `xc-admin/src/main/resources/application-dm.yml`。口令使用环境变量或已忽略的 `xc-admin/application-local.yml`，不要提交到仓库。`spring.profiles.active` 使用 `dm,local`（`local` 必须在后）。
+数据源见 `xc-admin/src/main/resources/application-dm.yml`。密码使用环境变量或已忽略的 `xc-admin/application-local.yml`，不要提交到仓库。`spring.profiles.active` 使用 `dm,local`（`local` 必须在后）。
 
 ## 文档
 

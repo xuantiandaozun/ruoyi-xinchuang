@@ -8,7 +8,7 @@
 4. 不采用 Solon：改造单客户存量是 Spring；招标常写 Spring Boot。Solon 只作为「为何不用」写在文档，不进依赖。
 5. **不内置代码生成器。** 新功能由 Agent 按 `AGENTS.md` 与方言约定直接写。
 6. **不上 Quartz。** 需要定时用 Spring `@Scheduled`（操作日志按 `xc.log.retain-days` 清理过期记录）。
-7. **业务操作日志必须记。** 会改数据的接口加 `@OperLog`；切面写入请求参数和返回参数；长文本用达梦 CLOB。登录/退出记登录记录，不记入口令。
+7. **业务操作日志必须记。** 会改数据的接口加 `@OperLog`；切面写入请求参数和返回参数；长文本用达梦 CLOB。登录/退出记登录记录，不记登录密码。
 8. **达梦专有能力不进 `main`。** 存储过程、达梦作业、分区、全文检索、TDE 等以后单独开分支。主线只按达梦方言建表和写 SQL，业务规则留在 Java，便于换金仓、便于现场改 `xc-admin`。
 
 ## 模块
@@ -18,7 +18,7 @@
 ```
 XCRuoYi/
 ├── pom.xml                 父工程，版本只在这里改
-├── xc-admin                启动 + 用户/部门/角色/菜单/字典/参数/日志/监控 + WAR 入口
+├── xc-admin                启动 + 用户/部门/角色/菜单/字典/参数/日志/监控/个人中心 + WAR 入口
 ├── xc-framework            Sa-Token、异常、AjaxResult、国密 SPI
 ├── xc-adapter-db           DbType、databaseId、达梦/金仓分页
 ├── xc-ui                   Vue3 管理端（Vite + Element Plus）
@@ -30,7 +30,7 @@ XCRuoYi/
 
 | 模块 | 谁改 | 说明 |
 |---|---|---|
-| `xc-admin` | 二次开发主要改 | 现场会微调用户、登录、菜单；新业务默认也写这里。系统监控（在线用户、服务、缓存）也在本模块 |
+| `xc-admin` | 二次开发主要改 | 现场会微调用户、登录、菜单；新业务默认也写这里。系统监控（在线用户、服务、缓存）和个人中心也在本模块 |
 | `xc-framework` | 少改 | 与具体 `SYS_USER` 表无关的权限底座 |
 | `xc-adapter-db` | 少改 | 信创差异化：分页必须写死 `DbType` |
 
@@ -84,4 +84,4 @@ xc-ui  →  xc-admin  →  xc-framework  →  xc-adapter-db
 
 ## 安全组件
 
-鉴权用 **Sa-Token**（国内开源），不要再引入 Spring Security 并存。口令哈希仍用 BCrypt（`spring-security-crypto`），与已入库口令兼容。会话默认走 Redis 协议，键前缀默认 `xc:`；无缓存环境显式 `xc.token.store=memory`。现场可换成国产兼容缓存。国密不进默认登录链路，走 `com.xc.framework.crypto.CryptoProvider`，默认 `NoOpCryptoProvider`。
+鉴权用 **Sa-Token**（国内开源），不要再引入 Spring Security 并存。密码哈希仍用 BCrypt（`spring-security-crypto`），与已入库密码兼容。会话默认走 Redis 协议，键前缀默认 `xc:`；无缓存环境显式 `xc.token.store=memory`。现场可换成国产兼容缓存。国密不进默认登录链路，走 `com.xc.framework.crypto.CryptoProvider`，默认 `NoOpCryptoProvider`。

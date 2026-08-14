@@ -25,10 +25,10 @@
 
 ## 配置
 
-- 本地覆盖：`xc-admin/application-local.yml`（已忽略）。`profiles.active` 必须是 `dm,local`（`local` 在后），否则 `application-dm.yml` 里的占位口令会盖掉本机配置
+- 本地覆盖：`xc-admin/application-local.yml`（已忽略）。`profiles.active` 必须是 `dm,local`（`local` 在后），否则 `application-dm.yml` 里的占位密码会盖掉本机配置
 - classpath 里的 `application-local.yml` 只负责 import 上述文件，不要把真实密码写进去
 - 达梦驱动：本机 `D:\dmdbms\drivers\jdbc\DmJdbcDriver8.jar`（POM `dm.home`，不要提交 jar）
-- 会话默认连本机 Redis 协议服务；口令写在已忽略的 `application-local.yml`。没有缓存时显式 `xc.token.store=memory`。键前缀默认 `xc:`（`xc.token.redis.key-prefix`），避免和同实例上其它若依会话撞车
+- 会话默认连本机 Redis 协议服务；密码写在已忽略的 `application-local.yml`。没有缓存时显式 `xc.token.store=memory`。键前缀默认 `xc:`（`xc.token.redis.key-prefix`），避免和同实例上其它若依会话撞车
 - 操作日志：`xc.log.retain-days`（默认 90）、`xc.log.cleanup-cron`、`xc.log.max-body-chars`。会改数据的接口必须 `@OperLog`，入参出参落 CLOB
 - 对本机达梦执行 SQL：不危险的可以直接跑；会丢数据的必须先得到批准。见 [dameng.md](dameng.md)「本机执行 SQL」
 - 不要提交真实密码、`license.dat`、达梦安装目录
@@ -41,4 +41,4 @@ npm install
 npm run dev
 ```
 
-打开 http://localhost:5173 。默认管理员 `admin` / `admin123`（脚本导入后的账号，登录后请改口令）。国产浏览器内核偏旧：不要用过新 CSS；不要境外 CDN。约定见 [frontend.md](frontend.md) 与 `xc-ui/AGENTS.md`。
+打开 http://localhost:5173 。默认管理员 `admin` / `admin123`（脚本导入后的账号，登录后请改密码）。国产浏览器内核偏旧：不要用过新 CSS；不要境外 CDN。约定见 [frontend.md](frontend.md) 与 `xc-ui/AGENTS.md`。

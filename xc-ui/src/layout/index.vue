@@ -37,9 +37,19 @@
         </el-tooltip>
         <span class="crumb">{{ currentTitle }}</span>
         <div class="spacer" />
-        <AppIcon name="Avatar" :size="18" />
-        <span class="user">{{ userStore.nickName || userStore.userName || "管理员" }}</span>
-        <el-button text icon="SwitchButton" @click="onLogout">退出</el-button>
+        <el-dropdown trigger="click" @command="onUserCommand">
+          <span class="user-entry">
+            <AppIcon name="Avatar" :size="18" />
+            <span class="user">{{ userStore.nickName || userStore.userName || "管理员" }}</span>
+            <AppIcon name="ArrowDown" :size="12" />
+          </span>
+          <template #dropdown>
+            <el-dropdown-menu>
+              <el-dropdown-item command="profile">个人中心</el-dropdown-item>
+              <el-dropdown-item command="logout" divided>退出</el-dropdown-item>
+            </el-dropdown-menu>
+          </template>
+        </el-dropdown>
       </header>
       <main class="layout-content">
         <router-view />
@@ -63,20 +73,20 @@ const appStore = useAppStore();
 const userStore = useUserStore();
 const menus = computed(() => userStore.menus);
 const menuCollapse = ref(appStore.sidebarCollapsed);
-let expandTimer: ReturnType<typeof window.setTimeout> | undefined;
+let expandTimer: ReturnType<typeof setTimeout> | undefined;
 
 watch(
   () => appStore.sidebarCollapsed,
   (collapsed) => {
     if (expandTimer !== undefined) {
-      window.clearTimeout(expandTimer);
+      clearTimeout(expandTimer);
       expandTimer = undefined;
     }
     if (collapsed) {
       menuCollapse.value = true;
       return;
     }
-    expandTimer = window.setTimeout(() => {
+    expandTimer = setTimeout(() => {
       if (!appStore.sidebarCollapsed) {
         menuCollapse.value = false;
       }
@@ -86,17 +96,23 @@ watch(
 
 onBeforeUnmount(() => {
   if (expandTimer !== undefined) {
-    window.clearTimeout(expandTimer);
+    clearTimeout(expandTimer);
   }
 });
 
 const active = computed(() => route.path);
 const currentTitle = computed(() => (route.meta.title as string) || settings.title);
 
-function onLogout() {
-  userStore.logout().then(() => {
-    router.push("/login");
-  });
+function onUserCommand(command: string) {
+  if (command === "profile") {
+    router.push("/profile");
+    return;
+  }
+  if (command === "logout") {
+    userStore.logout().then(() => {
+      router.push("/login");
+    });
+  }
 }
 </script>
 
@@ -219,8 +235,26 @@ function onLogout() {
   flex: 1;
 }
 
+.user-entry {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  color: $muted;
+  outline: none;
+  transition: color $motion-fast $motion-ease;
+}
+
+.user-entry:hover {
+  color: $text;
+}
+
+.layout-navbar :deep(.el-dropdown) {
+  display: flex;
+  align-items: center;
+}
+
 .user {
-  margin: 0 8px 0 6px;
+  margin: 0 6px 0 6px;
   color: $muted;
 }
 

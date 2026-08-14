@@ -88,7 +88,7 @@ public class UserController {
     @PutMapping("/resetPwd")
     public AjaxResult resetPwd(@RequestBody ResetPwdBody body) {
         userService.resetPwd(body);
-        return AjaxResult.ok("口令已重置，请通知对方使用新口令登录", null);
+        return AjaxResult.ok("密码已重置，请通知对方使用新密码登录", null);
     }
 
     @OperLog(title = "用户", businessType = 2)

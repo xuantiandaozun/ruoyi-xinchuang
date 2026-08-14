@@ -48,8 +48,8 @@ WHERE m.MENU_ID IN (107, 1028, 1029, 1030, 1031)
       WHERE rm.ROLE_ID = 1 AND rm.MENU_ID = m.MENU_ID
   );
 
-UPDATE SYS_CONFIG SET CONFIG_NAME = '账号初始口令', CONFIG_TYPE = 'Y',
-    REMARK = '新增用户未填写口令时使用'
+UPDATE SYS_CONFIG SET CONFIG_NAME = '账号初始密码', CONFIG_TYPE = 'Y',
+    REMARK = '新增用户未填写密码时使用'
 WHERE CONFIG_KEY = 'sys.user.initPassword';
 
 DELETE FROM SYS_CONFIG

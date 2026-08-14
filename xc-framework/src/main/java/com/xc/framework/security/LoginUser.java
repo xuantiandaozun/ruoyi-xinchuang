@@ -6,7 +6,7 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 
 /**
- * 当前登录操作员。不包含口令。
+ * 当前登录操作员。不包含密码。
  */
 public class LoginUser implements Serializable {
 

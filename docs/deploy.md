@@ -42,4 +42,4 @@ WAR 入口在 `xc-admin` 的 `XcAdminApplication`（继承 `SpringBootServletIni
 
 ## 配置
 
-敏感项（密码、license）走环境变量或 `application-local.yml`（已 gitignore）。示例配置里的口令必须是占位符。
+敏感项（密码、license）走环境变量或 `application-local.yml`（已 gitignore）。示例配置里的密码必须是占位符。

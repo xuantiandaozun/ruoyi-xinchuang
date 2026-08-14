@@ -163,10 +163,10 @@ public class UserService {
 
     public void resetPwd(ResetPwdBody body) {
         if (body == null || body.getUserId() == null) {
-            throw new ServiceException("请选择要重置口令的用户");
+            throw new ServiceException("请选择要重置密码的用户");
         }
         if (!StringUtils.hasText(body.getPassword()) || body.getPassword().length() < 5) {
-            throw new ServiceException("新口令至少 5 位");
+            throw new ServiceException("新密码至少 5 位");
         }
         SysUser existing = sysUserMapper.selectById(body.getUserId());
         if (existing == null) {
@@ -229,7 +229,7 @@ public class UserService {
             throw new ServiceException("名称不能为空，最多 64 字");
         }
         if (creating && StringUtils.hasText(user.getPassword()) && user.getPassword().length() < 5) {
-            throw new ServiceException("口令至少 5 位");
+            throw new ServiceException("密码至少 5 位");
         }
     }
 
@@ -244,7 +244,7 @@ public class UserService {
         }
         String initial = initPassword();
         if (!StringUtils.hasText(initial) || initial.length() < 5) {
-            throw new ServiceException("请填写口令，或在参数设置中配置至少 5 位的账号初始口令");
+            throw new ServiceException("请填写密码，或在参数设置中配置至少 5 位的账号初始密码");
         }
         return initial;
     }

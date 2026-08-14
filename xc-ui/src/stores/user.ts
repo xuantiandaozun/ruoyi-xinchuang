@@ -3,7 +3,7 @@ import { getProfile, login as loginApi, logout as logoutApi } from "@/api/auth";
 import { listRouters } from "@/api/system/menu";
 import { getToken, removeToken, setToken } from "@/utils/auth";
 import { sideMenus, toSideMenus, type MenuItem } from "@/router/menus";
-import type { AjaxResult, LoginBody } from "@/api/types";
+import type { LoginBody } from "@/api/types";
 
 const mockEnabled = import.meta.env.VITE_APP_MOCK_LOGIN === "true";
 
@@ -33,7 +33,7 @@ export const useUserStore = defineStore("user", {
         }
         throw new Error("账号或密码不正确");
       }
-      const res = (await loginApi(form)) as unknown as AjaxResult<{ token?: string }>;
+      const res = await loginApi(form);
       const token = res.data?.token;
       if (!token) {
         throw new Error(res.msg || "登录结果无效");
@@ -51,12 +51,7 @@ export const useUserStore = defineStore("user", {
         this.sessionLoaded = true;
         return;
       }
-      const profile = (await getProfile()) as unknown as AjaxResult<{
-        userName?: string;
-        nickName?: string;
-        roles?: string[];
-        permissions?: string[];
-      }>;
+      const profile = await getProfile();
       this.userName = profile.data?.userName || "";
       this.nickName = profile.data?.nickName || this.userName;
       this.roles = profile.data?.roles || [];
@@ -65,9 +60,9 @@ export const useUserStore = defineStore("user", {
       this.menus = toSideMenus(routers.data || []);
       this.sessionLoaded = true;
     },
-    async logout() {
+    async logout(remote = true) {
       try {
-        if (!mockEnabled && this.token) {
+        if (remote && !mockEnabled && this.token) {
           await logoutApi();
         }
       } catch {
