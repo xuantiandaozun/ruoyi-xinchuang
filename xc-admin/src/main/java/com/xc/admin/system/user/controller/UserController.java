@@ -36,9 +36,15 @@ public class UserController {
     }
 
     @SaCheckPermission("system:user:query")
-    @GetMapping("/{userId}")
+    @GetMapping("/{userId:\\d+}")
     public AjaxResult get(@PathVariable Long userId) {
         return AjaxResult.ok("查询成功", userService.get(userId));
+    }
+
+    @SaCheckPermission("system:user:list")
+    @GetMapping("/initPassword")
+    public AjaxResult initPassword() {
+        return AjaxResult.ok("查询成功", userService.initPassword());
     }
 
     @SaCheckPermission("system:user:list")

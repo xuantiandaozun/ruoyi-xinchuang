@@ -1,9 +1,21 @@
 <template>
-  <el-card class="page-card" shadow="never">
+  <el-card class="page-card page-list" shadow="never">
     <div class="page-toolbar">
       <el-form :inline="true" class="page-toolbar__filters" @submit.prevent>
         <el-form-item label="账号">
           <el-input v-model="query.userName" placeholder="按账号查找" clearable @keyup.enter="search" />
+        </el-form-item>
+        <el-form-item label="部门">
+          <el-tree-select
+            v-model="query.deptId"
+            :data="depts"
+            check-strictly
+            clearable
+            :render-after-expand="false"
+            :props="{ label: 'deptName', value: 'deptId', children: 'children' }"
+            placeholder="全部"
+            style="width: 180px"
+          />
         </el-form-item>
         <el-form-item label="状态">
           <el-select v-model="query.status" placeholder="全部" clearable style="width: 120px">
@@ -20,7 +32,14 @@
         <el-button v-hasPermi="'system:user:add'" type="primary" icon="Plus" @click="openCreate">新增</el-button>
       </div>
     </div>
-    <el-table v-loading="loading" :data="rows" border empty-text="还没有用户。可以新增一个可登录账号。">
+    <div class="page-table">
+      <el-table
+        v-loading="loading"
+        :data="rows"
+        border
+        height="100%"
+        empty-text="还没有用户。可以新增一个可登录账号。"
+      >
       <el-table-column prop="userName" label="账号" min-width="120" />
       <el-table-column prop="nickName" label="名称" min-width="120" />
       <el-table-column prop="deptName" label="部门" min-width="120">
@@ -51,6 +70,7 @@
         </template>
       </el-table-column>
     </el-table>
+    </div>
     <div class="pager">
       <el-pagination
         v-model:current-page="query.pageNum"
@@ -72,12 +92,19 @@
           <el-input v-model="form.nickName" maxlength="64" placeholder="列表和顶栏显示的名称" />
         </el-form-item>
         <el-form-item v-if="!form.userId" label="口令" prop="password">
-          <el-input v-model="form.password" type="password" show-password placeholder="至少 5 位" />
+          <el-input v-model="form.password" type="password" show-password placeholder="不填则用参数设置中的初始口令" />
         </el-form-item>
         <el-form-item label="部门" prop="deptId">
-          <el-select v-model="form.deptId" placeholder="选择部门" clearable style="width: 100%">
-            <el-option v-for="item in depts" :key="item.deptId" :label="item.deptName" :value="item.deptId" />
-          </el-select>
+          <el-tree-select
+            v-model="form.deptId"
+            :data="depts"
+            check-strictly
+            clearable
+            :render-after-expand="false"
+            :props="{ label: 'deptName', value: 'deptId', children: 'children' }"
+            placeholder="选择部门"
+            style="width: 100%"
+          />
         </el-form-item>
         <el-form-item label="角色" prop="roleIds">
           <el-select v-model="form.roleIds" multiple placeholder="可登录后能做什么，由角色决定" style="width: 100%">
@@ -135,32 +162,32 @@ import {
   addUser,
   changeUserStatus,
   getUser,
+  getInitPassword,
   listDeptOptions,
   listRoleOptions,
   listUsers,
   removeUser,
   resetUserPwd,
   updateUser,
-  type DeptOption,
   type RoleOption,
   type SysUser
 } from "@/api/system/user";
+import type { SysDept } from "@/api/system/dept";
 
 const loading = ref(false);
 const saving = ref(false);
 const rows = ref<SysUser[]>([]);
 const total = ref(0);
-const depts = ref<DeptOption[]>([]);
+const depts = ref<SysDept[]>([]);
 const roles = ref<RoleOption[]>([]);
-const query = reactive({ pageNum: 1, pageSize: 10, userName: "", status: "" });
+const query = reactive({ pageNum: 1, pageSize: 10, userName: "", status: "", deptId: undefined as number | undefined });
 
 const formVisible = ref(false);
 const formRef = ref<FormInstance>();
 const form = reactive<SysUser>({});
 const formRules: FormRules = {
   userName: [{ required: true, message: "请填写账号", trigger: "blur" }],
-  nickName: [{ required: true, message: "请填写名称", trigger: "blur" }],
-  password: [{ required: true, message: "请填写口令", trigger: "blur" }]
+  nickName: [{ required: true, message: "请填写名称", trigger: "blur" }]
 };
 
 const pwdVisible = ref(false);
@@ -190,6 +217,7 @@ function search() {
 function resetQuery() {
   query.userName = "";
   query.status = "";
+  query.deptId = undefined;
   search();
 }
 
@@ -213,8 +241,14 @@ function resetForm() {
   form.roleIds = [];
 }
 
-function openCreate() {
+async function openCreate() {
   resetForm();
+  try {
+    const res = await getInitPassword();
+    form.password = res.data || "";
+  } catch {
+    form.password = "";
+  }
   formVisible.value = true;
 }
 

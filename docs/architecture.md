@@ -18,7 +18,7 @@
 ```
 XCRuoYi/
 ├── pom.xml                 父工程，版本只在这里改
-├── xc-admin                启动 + 用户/角色/菜单/字典/日志 + WAR 入口
+├── xc-admin                启动 + 用户/部门/角色/菜单/字典/参数/日志/监控 + WAR 入口
 ├── xc-framework            Sa-Token、异常、AjaxResult、国密 SPI
 ├── xc-adapter-db           DbType、databaseId、达梦/金仓分页
 ├── xc-ui                   Vue3 管理端（Vite + Element Plus）
@@ -30,7 +30,7 @@ XCRuoYi/
 
 | 模块 | 谁改 | 说明 |
 |---|---|---|
-| `xc-admin` | 二次开发主要改 | 现场会微调用户、登录、菜单；新业务默认也写这里 |
+| `xc-admin` | 二次开发主要改 | 现场会微调用户、登录、菜单；新业务默认也写这里。系统监控（在线用户、服务、缓存）也在本模块 |
 | `xc-framework` | 少改 | 与具体 `SYS_USER` 表无关的权限底座 |
 | `xc-adapter-db` | 少改 | 信创差异化：分页必须写死 `DbType` |
 

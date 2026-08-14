@@ -27,31 +27,67 @@ export const routes: RouteRecordRaw[] = [
         path: "system/user",
         name: "SystemUser",
         component: () => import("@/views/system/user/index.vue"),
-        meta: { title: "用户" }
+        meta: { title: "用户管理" }
+      },
+      {
+        path: "system/dept",
+        name: "SystemDept",
+        component: () => import("@/views/system/dept/index.vue"),
+        meta: { title: "部门管理" }
       },
       {
         path: "system/role",
         name: "SystemRole",
         component: () => import("@/views/system/role/index.vue"),
-        meta: { title: "角色" }
+        meta: { title: "角色管理" }
       },
       {
         path: "system/menu",
         name: "SystemMenu",
         component: () => import("@/views/system/menu/index.vue"),
-        meta: { title: "菜单" }
+        meta: { title: "菜单管理" }
       },
       {
         path: "system/dict",
         name: "SystemDict",
         component: () => import("@/views/system/dict/index.vue"),
-        meta: { title: "字典" }
+        meta: { title: "字典管理" }
+      },
+      {
+        path: "system/config",
+        name: "SystemConfig",
+        component: () => import("@/views/system/config/index.vue"),
+        meta: { title: "参数设置" }
       },
       {
         path: "system/log",
         name: "SystemLog",
         component: () => import("@/views/system/log/index.vue"),
-        meta: { title: "日志" }
+        meta: { title: "日志管理" }
+      },
+      {
+        path: "monitor/online",
+        name: "MonitorOnline",
+        component: () => import("@/views/monitor/online/index.vue"),
+        meta: { title: "在线用户" }
+      },
+      {
+        path: "monitor/server",
+        name: "MonitorServer",
+        component: () => import("@/views/monitor/server/index.vue"),
+        meta: { title: "服务监控" }
+      },
+      {
+        path: "monitor/cache",
+        name: "MonitorCache",
+        component: () => import("@/views/monitor/cache/index.vue"),
+        meta: { title: "缓存监控" }
+      },
+      {
+        path: "monitor/cacheList",
+        name: "MonitorCacheList",
+        component: () => import("@/views/monitor/cacheList/index.vue"),
+        meta: { title: "缓存列表" }
       }
     ]
   },

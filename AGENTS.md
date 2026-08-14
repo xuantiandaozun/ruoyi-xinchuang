@@ -60,12 +60,12 @@
 1. `sql/dm8/` 建表（IDENTITY、无反引号）
 2. `xc-admin` 里按**业务能力**建包，包内再按 `controller` / `domain` / `mapper` / `service` 分层（见下方分包）
 3. 列表分页只走 `xc-adapter-db` 的拦截器；XML 禁止 `LIMIT`
-4. 一次只加一个业务对象，并补菜单 SQL
+4. 一次只加一个业务对象，并补菜单 SQL（二级菜单名四个汉字）
 5. 会改数据的接口必须加 `@OperLog`（请求/返回由切面写入）；查询列表和详情不加
 
 ## 业务操作日志
 
-操作员「日志」页只看业务审计，不要和 SLF4J/Logback 运行日志混为一谈。
+操作员「日志管理」页只看业务审计，不要和 SLF4J/Logback 运行日志混为一谈。
 
 - **必须记**：增、删、改、授权、重置口令等会改数据的接口加 `@OperLog`。查询不加。日志页自己的删除/清理不加，避免写进正被清理的表。
 - **记什么**：模块、动作、人、URL、IP、成败、耗时，以及**请求参数和返回参数**。口令、secret 等字段写入前脱敏为 `******`。登录/退出记 `SYS_LOGININFOR`，不要记入口令。
@@ -74,7 +74,9 @@
 
 ## 前端加页
 
-在 `xc-ui`：`views/` 新页面 → `router/index.ts` → `router/menus.ts`。文案用操作员语言。侧栏只有一级菜单设图标，下级不要 `ICON`。细节见 [xc-ui/AGENTS.md](xc-ui/AGENTS.md)。
+在 `xc-ui`：`views/` 新页面 → `router/index.ts` → `router/menus.ts`。文案用操作员语言。侧栏只有一级菜单设图标，下级不要 `ICON`。侧栏二级菜单名称尽量四个汉字（用户管理、部门管理、角色管理、在线用户、服务监控），同一组不要 2 字和 4 字混排；路由 `meta.title` 与菜单名一致。一级目录同样优先四字（系统管理、系统监控）；工作台这种独立入口不必硬凑。按钮权限用「对象+动作」（用户新增），不要求四字。新路径必须写入 `menus.ts` 的 `knownPaths`（侧栏对照项），否则后台菜单不会显示。
+
+列表页：不要卡片 header 再写页面名；筛选和新增同一行；卡片用 `page-list` 撑满顶栏以下剩余高度，表体内部滚动、分页钉底。禁止 `calc(100vh - Npx)`、禁止整页第二条滚动条。照抄 `views/system/user/index.vue`。细节见 [xc-ui/AGENTS.md](xc-ui/AGENTS.md)、[docs/frontend.md](docs/frontend.md)。
 
 ## 改代码前必读
 
@@ -94,13 +96,13 @@
 
 ## 包名与分包
 
-Java 包名 `com.xc`，不要继续扩散 `com.ruoyi`。行为学若依（用户/角色/菜单/字典/日志），代码不绑死若依包名。
+Java 包名 `com.xc`，不要继续扩散 `com.ruoyi`。行为学若依（用户/部门/角色/菜单/字典/参数/日志），代码不绑死若依包名。
 
 适配层（数据源、DbType、databaseId）是核心资产；CRUD 壳在 `xc-admin`，预期被现场改。
 
 ### 先按业务能力，能力内再按分层
 
-**能力** = 操作员或二次开发能单独叫出来的一块工作，通常对应一个菜单项（用户、角色、菜单）。第一层按能力拆：`system.user`、`system.role`。不要把全部业务类平铺进 `com.xc.admin.system`。
+**能力** = 操作员或二次开发能单独叫出来的一块工作，通常对应一个菜单项（用户、部门、角色、菜单）。第一层按能力拆：`system.user`、`system.dept`、`system.role`。不要把全部业务类平铺进 `com.xc.admin.system`。
 
 能力包内部再按技术分层，不要把 Controller、实体、Mapper、Service 丢在同一个目录：
 
@@ -117,8 +119,8 @@ Java 包名 `com.xc`，不要继续扩散 `com.ruoyi`。行为学若依（用户
 | 段 | 何时有 | 例子 |
 |---|---|---|
 | 模块 | 总是 | `admin`、`framework`、`adapter.db` |
-| 分组 | 仅当有产品分区 | 系统管理用 `system`；现场业务不要塞进 `system` |
-| 能力 | 总是 | `user`、`role`、`menu`、`dict`、`log` |
+| 分组 | 仅当有产品分区 | 系统管理用 `system`，系统监控用 `monitor`；现场业务不要塞进 `system` |
+| 能力 | 总是 | `user`、`dept`、`role`、`menu`、`dict`、`config`、`log`、`online`、`server`、`cache` |
 | 分层 | 能力包内总是 | `controller`、`domain`、`mapper`、`service` |
 
 P0 示例：
@@ -129,13 +131,18 @@ com.xc.admin.system.user.controller         登录与用户接口
 com.xc.admin.system.user.domain
 com.xc.admin.system.user.mapper
 com.xc.admin.system.user.service
+com.xc.admin.system.dept.{controller,domain,mapper,service}
 com.xc.admin.system.role.controller
 com.xc.admin.system.role.domain
 com.xc.admin.system.role.mapper
 com.xc.admin.system.role.service
 com.xc.admin.system.menu.{controller,domain,mapper,service}
 com.xc.admin.system.dict.{controller,domain,mapper,service}
+com.xc.admin.system.config.{controller,domain,mapper,service}
 com.xc.admin.system.log.{controller,domain,mapper,service,aspect}
+com.xc.admin.monitor.online.{controller,domain,service}
+com.xc.admin.monitor.server.{controller,domain,service}
+com.xc.admin.monitor.cache.{controller,domain,service}
 com.xc.framework.security                   Sa-Token、LoginUser
 com.xc.framework.web                        AjaxResult、业务异常、全局异常
 com.xc.framework.crypto                     国密 SPI

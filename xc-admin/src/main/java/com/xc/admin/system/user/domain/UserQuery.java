@@ -7,6 +7,7 @@ public class UserQuery extends PageQuery {
     private String userName;
     private String nickName;
     private String status;
+    private Long deptId;
 
     public String getUserName() {
         return userName;
@@ -30,5 +31,13 @@ public class UserQuery extends PageQuery {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public Long getDeptId() {
+        return deptId;
+    }
+
+    public void setDeptId(Long deptId) {
+        this.deptId = deptId;
     }
 }

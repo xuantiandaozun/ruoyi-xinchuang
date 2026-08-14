@@ -1,5 +1,6 @@
 import request from "@/api/request";
 import type { AjaxResult, PageData, PageQuery } from "@/api/types";
+import type { SysDept } from "@/api/system/dept";
 
 export interface SysUser {
   userId?: number;
@@ -21,11 +22,7 @@ export interface SysUser {
 export interface UserQuery extends PageQuery {
   userName?: string;
   status?: string;
-}
-
-export interface DeptOption {
-  deptId: number;
-  deptName: string;
+  deptId?: number;
 }
 
 export interface RoleOption {
@@ -63,9 +60,13 @@ export function changeUserStatus(userId: number, status: string) {
 }
 
 export function listDeptOptions() {
-  return request.get("/system/user/deptOptions") as Promise<AjaxResult<DeptOption[]>>;
+  return request.get("/system/user/deptOptions") as Promise<AjaxResult<SysDept[]>>;
 }
 
 export function listRoleOptions() {
   return request.get("/system/user/roleOptions") as Promise<AjaxResult<RoleOption[]>>;
+}
+
+export function getInitPassword() {
+  return request.get("/system/user/initPassword") as Promise<AjaxResult<string>>;
 }

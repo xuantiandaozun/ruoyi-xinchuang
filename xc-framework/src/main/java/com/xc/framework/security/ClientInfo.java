@@ -40,6 +40,19 @@ public final class ClientInfo {
         return request == null || request.getRequestURI() == null ? "" : request.getRequestURI();
     }
 
+    public static String userAgent() {
+        HttpServletRequest request = request();
+        if (request == null) {
+            return "";
+        }
+        String agent = request.getHeader("User-Agent");
+        if (agent == null || agent.isBlank()) {
+            return "";
+        }
+        String trimmed = agent.trim();
+        return trimmed.length() > 200 ? trimmed.substring(0, 200) : trimmed;
+    }
+
     private static HttpServletRequest request() {
         if (!(RequestContextHolder.getRequestAttributes() instanceof ServletRequestAttributes)) {
             return null;

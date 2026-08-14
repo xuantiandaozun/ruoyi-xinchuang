@@ -1,6 +1,7 @@
 package com.xc.framework.security;
 
 import java.io.Serializable;
+import java.util.Date;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
@@ -15,6 +16,9 @@ public class LoginUser implements Serializable {
     private String userName;
     private String nickName;
     private String token;
+    private String loginIp;
+    private Date loginTime;
+    private String client;
     private Set<String> roles = new LinkedHashSet<>();
     private Set<String> permissions = new LinkedHashSet<>();
 
@@ -48,6 +52,30 @@ public class LoginUser implements Serializable {
 
     public void setToken(String token) {
         this.token = token;
+    }
+
+    public String getLoginIp() {
+        return loginIp;
+    }
+
+    public void setLoginIp(String loginIp) {
+        this.loginIp = loginIp;
+    }
+
+    public Date getLoginTime() {
+        return loginTime;
+    }
+
+    public void setLoginTime(Date loginTime) {
+        this.loginTime = loginTime;
+    }
+
+    public String getClient() {
+        return client;
+    }
+
+    public void setClient(String client) {
+        this.client = client;
     }
 
     public Set<String> getRoles() {

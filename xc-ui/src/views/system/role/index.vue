@@ -1,5 +1,5 @@
 <template>
-  <el-card class="page-card" shadow="never">
+  <el-card class="page-card page-list" shadow="never">
     <div class="page-toolbar">
       <el-form :inline="true" class="page-toolbar__filters" @submit.prevent>
         <el-form-item label="角色名称">
@@ -20,7 +20,14 @@
         <el-button v-hasPermi="'system:role:add'" type="primary" icon="Plus" @click="openCreate">新增</el-button>
       </div>
     </div>
-    <el-table v-loading="loading" :data="rows" border empty-text="还没有角色。可以新增一个，并勾选能使用的菜单。">
+    <div class="page-table">
+      <el-table
+        v-loading="loading"
+        :data="rows"
+        border
+        height="100%"
+        empty-text="还没有角色。可以新增一个，并勾选能使用的菜单。"
+      >
       <el-table-column prop="roleName" label="角色名称" min-width="140" />
       <el-table-column prop="roleKey" label="权限字符" min-width="120" />
       <el-table-column prop="roleSort" label="显示顺序" width="100" />
@@ -42,6 +49,7 @@
         </template>
       </el-table-column>
     </el-table>
+    </div>
     <div class="pager">
       <el-pagination
         v-model:current-page="query.pageNum"
@@ -54,7 +62,13 @@
       />
     </div>
 
-    <el-dialog v-model="formVisible" :title="form.roleId ? '修改角色' : '新增角色'" width="560px" destroy-on-close>
+    <el-dialog
+      v-model="formVisible"
+      :title="form.roleId ? '修改角色' : '新增角色'"
+      width="560px"
+      destroy-on-close
+      @opened="applyCheckedMenus"
+    >
       <el-form ref="formRef" :model="form" :rules="formRules" label-width="96px">
         <el-form-item label="角色名称" prop="roleName">
           <el-input v-model="form.roleName" maxlength="64" placeholder="给操作员看的名称" />
@@ -103,7 +117,7 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onMounted, reactive, ref } from "vue";
+import { onMounted, reactive, ref } from "vue";
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from "element-plus";
 import {
   addRole,
@@ -125,6 +139,7 @@ const query = reactive({ pageNum: 1, pageSize: 10, roleName: "", status: "" });
 const formVisible = ref(false);
 const formRef = ref<FormInstance>();
 const treeRef = ref();
+const pendingCheckedKeys = ref<number[]>([]);
 const form = reactive<SysRole>({});
 const formRules: FormRules = {
   roleName: [{ required: true, message: "请填写角色名称", trigger: "blur" }],
@@ -168,10 +183,34 @@ function resetForm() {
   form.menuIds = [];
 }
 
+function leafMenuIds(ids: number[] | undefined, nodes: SysMenu[]): number[] {
+  if (!ids?.length) {
+    return [];
+  }
+  const selected = new Set(ids.map(Number));
+  const leaves: number[] = [];
+  const walk = (list: SysMenu[]) => {
+    for (const node of list) {
+      const kids = node.children;
+      if (kids && kids.length > 0) {
+        walk(kids);
+      } else if (node.menuId != null && selected.has(Number(node.menuId))) {
+        leaves.push(node.menuId);
+      }
+    }
+  };
+  walk(nodes);
+  return leaves;
+}
+
+function applyCheckedMenus() {
+  treeRef.value?.setCheckedKeys(pendingCheckedKeys.value);
+}
+
 function openCreate() {
   resetForm();
+  pendingCheckedKeys.value = [];
   formVisible.value = true;
-  nextTick(() => treeRef.value?.setCheckedKeys([]));
 }
 
 async function openEdit(row: SysRole) {
@@ -181,9 +220,9 @@ async function openEdit(row: SysRole) {
   const res = await getRole(row.roleId);
   resetForm();
   Object.assign(form, res.data);
+  // 库里存了半选父节点，直接勾父节点会把未授权的子菜单一并勾上
+  pendingCheckedKeys.value = leafMenuIds(res.data?.menuIds, menuTree.value);
   formVisible.value = true;
-  await nextTick();
-  treeRef.value?.setCheckedKeys(res.data?.menuIds || []);
 }
 
 function collectMenuIds(): number[] {

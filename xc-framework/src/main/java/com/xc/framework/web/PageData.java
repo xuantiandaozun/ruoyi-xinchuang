@@ -20,6 +20,13 @@ public class PageData<T> {
         return data;
     }
 
+    public static <T> PageData<T> of(List<T> records, long total) {
+        PageData<T> data = new PageData<>();
+        data.total = total;
+        data.records = records == null ? Collections.emptyList() : records;
+        return data;
+    }
+
     public long getTotal() {
         return total;
     }

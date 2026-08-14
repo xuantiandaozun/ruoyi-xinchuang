@@ -47,7 +47,20 @@
 }
 
 .page-card > .el-card__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   padding: 20px;
+  overflow: auto;
+}
+
+.page-list > .el-card__body {
+  overflow: hidden;
+}
+
+.page-table .el-table {
+  height: 100%;
 }
 
 .el-table {

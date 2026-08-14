@@ -1,6 +1,6 @@
 <template>
-  <el-card class="page-card" shadow="never">
-    <el-tabs v-model="tab">
+  <el-card class="page-card page-list" shadow="never">
+    <el-tabs v-model="tab" class="page-tabs">
       <el-tab-pane label="操作记录" name="oper">
         <p class="hint">{{ retainHint }}</p>
         <div class="page-toolbar">
@@ -32,7 +32,14 @@
             </el-button>
           </div>
         </div>
-        <el-table v-loading="operLoading" :data="operRows" border empty-text="还没有操作记录。增删改用户、角色、菜单后会出现在这里。">
+        <div class="page-table">
+          <el-table
+            v-loading="operLoading"
+            :data="operRows"
+            border
+            height="100%"
+            empty-text="还没有操作记录。增删改用户、部门、角色、菜单后会出现在这里。"
+          >
           <el-table-column prop="title" label="模块" width="100" />
           <el-table-column label="动作" width="90">
             <template #default="{ row }">{{ businessLabel(row.businessType) }}</template>
@@ -56,6 +63,7 @@
             </template>
           </el-table-column>
         </el-table>
+        </div>
         <div class="pager">
           <el-pagination
             v-model:current-page="operQuery.pageNum"
@@ -99,7 +107,14 @@
             </el-button>
           </div>
         </div>
-        <el-table v-loading="loginLoading" :data="loginRows" border empty-text="还没有登录记录。登录成功或失败后会出现在这里。">
+        <div class="page-table">
+          <el-table
+            v-loading="loginLoading"
+            :data="loginRows"
+            border
+            height="100%"
+            empty-text="还没有登录记录。登录成功或失败后会出现在这里。"
+          >
           <el-table-column prop="userName" label="账号" min-width="120" />
           <el-table-column prop="ipaddr" label="来源" min-width="140" />
           <el-table-column label="结果" width="90">
@@ -117,6 +132,7 @@
             </template>
           </el-table-column>
         </el-table>
+        </div>
         <div class="pager">
           <el-pagination
             v-model:current-page="loginQuery.pageNum"

@@ -1,5 +1,5 @@
 <template>
-  <el-card class="page-card" shadow="never">
+  <el-card class="page-card page-list" shadow="never">
     <div class="page-toolbar">
       <el-form :inline="true" class="page-toolbar__filters" @submit.prevent>
         <el-form-item label="菜单名称">
@@ -14,10 +14,12 @@
         <el-button v-hasPermi="'system:menu:add'" type="primary" icon="Plus" @click="openCreate(0)">新增</el-button>
       </div>
     </div>
+    <div class="page-table">
     <el-table
       v-loading="loading"
       :data="rows"
       border
+      height="100%"
       row-key="menuId"
       :tree-props="{ children: 'children' }"
       default-expand-all
@@ -58,6 +60,7 @@
         </template>
       </el-table-column>
     </el-table>
+    </div>
 
     <el-dialog v-model="formVisible" :title="form.menuId ? '修改菜单' : '新增菜单'" width="560px" destroy-on-close>
       <el-form ref="formRef" :model="form" :rules="formRules" label-width="96px">
@@ -79,7 +82,11 @@
           </el-radio-group>
         </el-form-item>
         <el-form-item label="菜单名称" prop="menuName">
-          <el-input v-model="form.menuName" maxlength="64" placeholder="侧栏或按钮上显示的名称" />
+          <el-input
+            v-model="form.menuName"
+            maxlength="64"
+            :placeholder="form.menuType === 'F' ? '如用户新增' : '如用户管理，尽量四个字'"
+          />
         </el-form-item>
         <el-form-item v-if="isTopLevelForm" label="图标">
           <IconSelect v-model="form.icon" />

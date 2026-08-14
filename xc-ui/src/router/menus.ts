@@ -10,7 +10,8 @@ export interface MenuItem {
 /** 无后台 mock 时的侧栏。接通后由当前用户菜单覆盖。侧栏只给一级菜单配图标。 */
 const pathIcons: Record<string, string> = {
   "/workbench": "Odometer",
-  "/system": "Setting"
+  "/system": "Setting",
+  "/monitor": "Monitor"
 };
 
 export const sideMenus: MenuItem[] = [
@@ -24,11 +25,24 @@ export const sideMenus: MenuItem[] = [
     title: "系统管理",
     icon: "Setting",
     children: [
-      { path: "/system/user", title: "用户" },
-      { path: "/system/role", title: "角色" },
-      { path: "/system/menu", title: "菜单" },
-      { path: "/system/dict", title: "字典" },
-      { path: "/system/log", title: "日志" }
+      { path: "/system/user", title: "用户管理" },
+      { path: "/system/dept", title: "部门管理" },
+      { path: "/system/role", title: "角色管理" },
+      { path: "/system/menu", title: "菜单管理" },
+      { path: "/system/dict", title: "字典管理" },
+      { path: "/system/config", title: "参数设置" },
+      { path: "/system/log", title: "日志管理" }
+    ]
+  },
+  {
+    path: "/monitor",
+    title: "系统监控",
+    icon: "Monitor",
+    children: [
+      { path: "/monitor/online", title: "在线用户" },
+      { path: "/monitor/server", title: "服务监控" },
+      { path: "/monitor/cache", title: "缓存监控" },
+      { path: "/monitor/cacheList", title: "缓存列表" }
     ]
   }
 ];

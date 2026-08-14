@@ -194,6 +194,7 @@ function onLogout() {
 .layout-main {
   flex: 1;
   min-width: 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -225,7 +226,23 @@ function onLogout() {
 
 .layout-content {
   flex: 1;
-  overflow: auto;
+  min-height: 0;
+  overflow: hidden;
   padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-content > * {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.layout-content > .el-result {
+  flex: 0 0 auto;
+  height: auto;
+  margin: auto;
+  overflow: visible;
 }
 </style>

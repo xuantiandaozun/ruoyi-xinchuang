@@ -1,5 +1,6 @@
 package com.xc.admin.system.user.service;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -58,6 +59,9 @@ public class AuthService {
         loginUser.setUserName(user.getUserName());
         loginUser.setNickName(user.getNickName());
         loginUser.setToken(StpUtil.getTokenValue());
+        loginUser.setLoginIp(ClientInfo.ip());
+        loginUser.setLoginTime(new Date());
+        loginUser.setClient(ClientInfo.userAgent());
         StpUtil.getTokenSession().set(SecurityUtils.LOGIN_USER_KEY, loginUser);
         userService.recordLogin(user.getUserId(), ClientInfo.ip());
         logService.recordLogin(username, true, "登录成功");

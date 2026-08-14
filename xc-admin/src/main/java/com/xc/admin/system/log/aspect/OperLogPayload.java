@@ -22,7 +22,8 @@ import com.xc.admin.system.log.domain.LogProperties;
 public class OperLogPayload {
 
     private static final Set<String> SENSITIVE_KEYS = Set.of(
-            "password", "oldpassword", "newpassword", "confirmpassword", "pwd", "secret");
+            "password", "oldpassword", "newpassword", "confirmpassword", "pwd", "secret",
+            "token", "apikey", "accesskey", "appsecret", "appkey");
 
     private final ObjectMapper objectMapper;
     private final LogProperties logProperties;
@@ -99,6 +100,7 @@ public class OperLogPayload {
                     mask(object.get(name));
                 }
             }
+            maskConfigValue(object);
             return;
         }
         if (node.isArray()) {
@@ -115,6 +117,22 @@ public class OperLogPayload {
         }
         String key = name.toLowerCase(Locale.ROOT);
         return SENSITIVE_KEYS.contains(key) || key.endsWith("password");
+    }
+
+    private static void maskConfigValue(ObjectNode object) {
+        JsonNode keyNode = object.get("configKey");
+        if (keyNode == null || !keyNode.isTextual() || !object.has("configValue")) {
+            return;
+        }
+        String configKey = keyNode.asText("").toLowerCase(Locale.ROOT);
+        if (configKey.contains("password")
+                || configKey.contains("secret")
+                || configKey.contains("token")
+                || configKey.contains("apikey")
+                || configKey.contains("accesskey")
+                || configKey.contains("appkey")) {
+            object.put("configValue", "******");
+        }
     }
 
     private static boolean skip(Object arg) {

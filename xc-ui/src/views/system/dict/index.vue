@@ -1,5 +1,5 @@
 <template>
-  <el-card class="page-card" shadow="never">
+  <el-card class="page-card page-list" shadow="never">
     <div class="page-toolbar">
       <el-form :inline="true" class="page-toolbar__filters" @submit.prevent>
         <el-form-item label="字典名称">
@@ -17,7 +17,14 @@
         <el-button v-hasPermi="'system:dict:add'" type="primary" icon="Plus" @click="openCreateType">新增</el-button>
       </div>
     </div>
-    <el-table v-loading="loading" :data="rows" border empty-text="还没有字典。可新增一类取值，再维护具体选项。">
+    <div class="page-table">
+      <el-table
+        v-loading="loading"
+        :data="rows"
+        border
+        height="100%"
+        empty-text="还没有字典。可新增一类取值，再维护具体选项。"
+      >
       <el-table-column prop="dictName" label="字典名称" min-width="140" />
       <el-table-column prop="dictType" label="字典类型" min-width="160" />
       <el-table-column label="状态" width="90">
@@ -39,6 +46,7 @@
         </template>
       </el-table-column>
     </el-table>
+    </div>
     <div class="pager">
       <el-pagination
         v-model:current-page="query.pageNum"

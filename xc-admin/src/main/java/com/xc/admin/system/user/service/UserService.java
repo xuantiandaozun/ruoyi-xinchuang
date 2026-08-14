@@ -18,14 +18,15 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 
+import com.xc.admin.system.config.service.ConfigService;
+import com.xc.admin.system.dept.domain.SysDept;
+import com.xc.admin.system.dept.service.DeptService;
 import com.xc.admin.system.role.domain.SysRole;
 import com.xc.admin.system.role.mapper.SysRoleMapper;
 import com.xc.admin.system.user.domain.ChangeStatusBody;
 import com.xc.admin.system.user.domain.ResetPwdBody;
-import com.xc.admin.system.user.domain.SysDept;
 import com.xc.admin.system.user.domain.SysUser;
 import com.xc.admin.system.user.domain.UserQuery;
-import com.xc.admin.system.user.mapper.SysDeptMapper;
 import com.xc.admin.system.user.mapper.SysUserMapper;
 import com.xc.admin.system.user.mapper.SysUserRoleMapper;
 import com.xc.framework.security.SecurityUtils;
@@ -35,19 +36,23 @@ import com.xc.framework.web.ServiceException;
 @Service
 public class UserService {
 
+    public static final String INIT_PASSWORD_KEY = "sys.user.initPassword";
+
     private final SysUserMapper sysUserMapper;
-    private final SysDeptMapper sysDeptMapper;
+    private final DeptService deptService;
     private final SysUserRoleMapper sysUserRoleMapper;
     private final SysRoleMapper sysRoleMapper;
+    private final ConfigService configService;
     private final PasswordEncoder passwordEncoder;
 
-    public UserService(SysUserMapper sysUserMapper, SysDeptMapper sysDeptMapper,
+    public UserService(SysUserMapper sysUserMapper, DeptService deptService,
                        SysUserRoleMapper sysUserRoleMapper, SysRoleMapper sysRoleMapper,
-                       PasswordEncoder passwordEncoder) {
+                       ConfigService configService, PasswordEncoder passwordEncoder) {
         this.sysUserMapper = sysUserMapper;
-        this.sysDeptMapper = sysDeptMapper;
+        this.deptService = deptService;
         this.sysUserRoleMapper = sysUserRoleMapper;
         this.sysRoleMapper = sysRoleMapper;
+        this.configService = configService;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -57,6 +62,12 @@ public class UserService {
                 .like(StringUtils.hasText(query.getNickName()), SysUser::getNickName, query.getNickName())
                 .eq(StringUtils.hasText(query.getStatus()), SysUser::getStatus, query.getStatus())
                 .orderByAsc(SysUser::getUserId);
+        if (query.getDeptId() != null) {
+            List<Long> deptIds = deptService.idWithChildren(query.getDeptId());
+            if (!deptIds.isEmpty()) {
+                wrapper.in(SysUser::getDeptId, deptIds);
+            }
+        }
         Page<SysUser> page = sysUserMapper.selectPage(query.toPage(), wrapper);
         fillDeptAndRoles(page.getRecords());
         return PageData.of(page);
@@ -75,6 +86,7 @@ public class UserService {
     @Transactional(rollbackFor = Exception.class)
     public void add(SysUser user) {
         validate(user, true);
+        assertDeptAssignable(user.getDeptId());
         if (sysUserMapper.countByUserName(user.getUserName().trim(), null) > 0) {
             throw new ServiceException("账号已被使用");
         }
@@ -82,7 +94,7 @@ public class UserService {
         String operator = SecurityUtils.getUsername();
         user.setUserId(null);
         user.setUserName(user.getUserName().trim());
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
+        user.setPassword(passwordEncoder.encode(resolveNewPassword(user.getPassword())));
         if (!StringUtils.hasText(user.getStatus())) {
             user.setStatus("0");
         }
@@ -108,6 +120,7 @@ public class UserService {
             throw new ServiceException("用户不存在");
         }
         validate(user, false);
+        assertDeptAssignable(user.getDeptId());
         if (sysUserMapper.countByUserName(user.getUserName().trim(), user.getUserId()) > 0) {
             throw new ServiceException("账号已被使用");
         }
@@ -187,9 +200,7 @@ public class UserService {
     }
 
     public List<SysDept> deptOptions() {
-        return sysDeptMapper.selectList(new LambdaQueryWrapper<SysDept>()
-                .eq(SysDept::getStatus, "0")
-                .orderByAsc(SysDept::getDeptId));
+        return deptService.options();
     }
 
     public List<SysRole> roleOptions() {
@@ -217,9 +228,25 @@ public class UserService {
         if (user.getNickName().trim().isEmpty() || user.getNickName().length() > 64) {
             throw new ServiceException("名称不能为空，最多 64 字");
         }
-        if (creating && (!StringUtils.hasText(user.getPassword()) || user.getPassword().length() < 5)) {
+        if (creating && StringUtils.hasText(user.getPassword()) && user.getPassword().length() < 5) {
             throw new ServiceException("口令至少 5 位");
         }
+    }
+
+    public String initPassword() {
+        String value = configService.getValue(INIT_PASSWORD_KEY);
+        return value == null ? "" : value;
+    }
+
+    private String resolveNewPassword(String password) {
+        if (StringUtils.hasText(password)) {
+            return password;
+        }
+        String initial = initPassword();
+        if (!StringUtils.hasText(initial) || initial.length() < 5) {
+            throw new ServiceException("请填写口令，或在参数设置中配置至少 5 位的账号初始口令");
+        }
+        return initial;
     }
 
     private void replaceRoles(Long userId, List<Long> roleIds) {
@@ -238,7 +265,7 @@ public class UserService {
         if (users == null || users.isEmpty()) {
             return;
         }
-        List<SysDept> depts = sysDeptMapper.selectList(null);
+        List<SysDept> depts = deptService.listAll();
         Map<Long, String> deptNames = new HashMap<>();
         for (SysDept dept : depts) {
             deptNames.put(dept.getDeptId(), dept.getDeptName());
@@ -260,6 +287,16 @@ public class UserService {
                 }
             }
             user.setRoleNames(names.stream().collect(Collectors.joining("、")));
+        }
+    }
+
+    private void assertDeptAssignable(Long deptId) {
+        if (deptId == null) {
+            return;
+        }
+        SysDept dept = deptService.get(deptId);
+        if ("1".equals(dept.getStatus())) {
+            throw new ServiceException("不能选择已停用的部门");
         }
     }
 
