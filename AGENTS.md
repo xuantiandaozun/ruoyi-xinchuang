@@ -76,7 +76,7 @@
 
 在 `xc-ui`：`views/` 新页面 → `router/index.ts` → `router/menus.ts`。文案用操作员语言。侧栏只有一级菜单设图标，下级不要 `ICON`。侧栏二级菜单名称尽量四个汉字（用户管理、部门管理、角色管理、在线用户、服务监控），同一组不要 2 字和 4 字混排；路由 `meta.title` 与菜单名一致。一级目录同样优先四字（系统管理、系统监控）；工作台这种独立入口不必硬凑。按钮权限用「对象+动作」（用户新增），不要求四字。新路径必须写入 `menus.ts` 的 `knownPaths`（侧栏对照项），否则后台菜单不会显示。
 
-列表页：不要卡片 header 再写页面名；筛选和新增同一行；卡片用 `page-list` 撑满顶栏以下剩余高度，表体内部滚动、分页钉底。禁止 `calc(100vh - Npx)`、禁止整页第二条滚动条。照抄 `views/system/user/index.vue`。细节见 [xc-ui/AGENTS.md](xc-ui/AGENTS.md)、[docs/frontend.md](docs/frontend.md)。
+列表页：不要卡片 header 再写页面名；筛选和新增同一行；卡片用 `page-list` 撑满顶栏以下剩余高度，表体内部滚动、分页钉底。禁止 `calc(100vh - Npx)`、禁止整页第二条滚动条。照抄 `views/system/user/index.vue`。弹窗标题分割线与第一行表单项的间距写在 `theme.scss`（header 底边距 + body 上边距各 16px），不要每个弹窗自己补。细节见 [xc-ui/AGENTS.md](xc-ui/AGENTS.md)、[docs/frontend.md](docs/frontend.md)。
 
 ## 改代码前必读
 

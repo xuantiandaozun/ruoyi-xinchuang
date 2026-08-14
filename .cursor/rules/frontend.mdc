@@ -13,6 +13,7 @@ alwaysApply: false
 - 侧栏只有一级菜单设图标；下级菜单和按钮权限不设 ICON
 - 侧栏二级菜单名称尽量四个汉字，同一组不要 2 字和 4 字混排；路由标题与菜单名一致
 - 列表页不要 `el-card` header（不要再写页面名、不要把新增放卡片头）
+- 弹窗标题下可以有分割线，但须与第一行表单项留空：`theme.scss` 里 header `padding-bottom: 16px`、body `padding-top: 16px`，不要每个弹窗自己补
 - 业务页卡片撑满顶栏以下剩余高度：列表用 `page-card page-list` + `page-table` + `el-table height="100%"`，分页钉卡片底；不要 `min-height` 当撑满，不要 `calc(100vh - Npx)`，不要整页第二条滚动条
 - 动画只用 `--xc-motion-*`（布局 240ms / 显隐 180ms / 悬停 150ms）；不要弹跳、不要超 300ms 布局动画
 - 不在前端实现国密算法细节（P0）；密钥与算法在后端 SPI

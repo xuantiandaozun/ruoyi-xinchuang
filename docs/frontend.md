@@ -62,6 +62,15 @@
 
 高度靠现有 flex（`layout-content` → `page-card` → `page-table`），不要每个页面自己算视口。带 Tab 时加 `page-tabs`（见日志页）。
 
+## 弹窗
+
+新增 / 修改对话框标题下可以有分割线，用来把「这是哪次操作」和表单分开。列表页卡片不要用这种线。
+
+Element Plus 2.6 的内边距在对话框外壳上，正文没有上边距。只给 `.el-dialog__header` 加底边，分割线会贴住甚至叠到第一行输入框。间距统一写在 `xc-ui/src/assets/styles/theme.scss`，不要每个弹窗再写一遍：
+
+- `.el-dialog__header`：`padding-bottom: 16px`，再画底边
+- `.el-dialog__body`：`padding-top: 16px`
+
 ## 视觉
 
 主题是**墨蓝**（主色 `#1e5f8a`），侧栏深墨 `#0c1a2b`。不要用 Element 默认蓝，不要铜金/土黄方块当 logo，也不要把国旗、国徽、达梦、驱动类名做进界面。

@@ -41,6 +41,17 @@ src/components 跨页壳子（如 AppIcon、IconSelect）；不要为单个页�
 
 带 Tab 的列表（如日志）再加 `page-tabs`。细则见 [docs/frontend.md](../docs/frontend.md)。
 
+## 弹窗
+
+新增 / 修改等 `el-dialog` 标题下可以有分割线，但**不要贴到第一行表单项上**。Element Plus 2.6 把内边距写在对话框外壳上，正文默认没有上边距；只给 header 加 `border-bottom` 会和第一行重叠。
+
+间距写在 `theme.scss`，不要每个弹窗自己补 padding：
+
+- `.el-dialog__header`：`padding-bottom: 16px` + 底部分割线
+- `.el-dialog__body`：`padding-top: 16px`
+
+列表页卡片不要用这种标题分割线（见上方「不要 `#header`」）。
+
 ## 动画
 
 动画用 `theme.scss` 里的 `--xc-motion-*`：布局 240ms，显隐 180ms，悬停 150ms，缓动 `cubic-bezier(0.4, 0, 0.2, 1)`。不要弹跳、不要超过 300ms 的布局动画、不要 `backdrop-filter`。细则见 [docs/frontend.md](../docs/frontend.md)。

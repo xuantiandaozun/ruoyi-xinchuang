@@ -72,8 +72,12 @@
 
 .el-dialog__header {
   margin-right: 0;
+  padding-bottom: 16px;
   border-bottom: 1px solid var(--xc-line);
-  padding-bottom: 12px;
+}
+
+.el-dialog__body {
+  padding-top: 16px;
 }
 
 .el-pagination {
