@@ -1,8 +1,24 @@
 # XCRuoYi
 
-面向信创环境的管理后台。操作员使用的仍是用户、部门、角色、菜单、字典、参数、日志和系统监控；数据库按达梦 DM8 编写，部署面向麒麟，而不是只换一个 JDBC 驱动。
+面向信创环境的管理后台。操作员使用的仍是用户、部门、角色、菜单、字典、参数、日志和系统监控；数据库按达梦 DM8 编写，而不是只换一个 JDBC 驱动。
 
 基于 [RuoYi-Vue](https://gitee.com/y_project/RuoYi-Vue)（MIT）的改造思路，包名与模块独立。Powered by RuoYi。
+
+## 界面
+
+本机达梦上的管理端：登录、工作台、用户和角色。
+
+| 登录 | 工作台 |
+|:---:|:---:|
+| ![登录](docs/images/login.jpg) | ![工作台](docs/images/workbench.jpg) |
+
+| 用户 | 角色 |
+|:---:|:---:|
+| ![用户](docs/images/user.jpg) | ![角色](docs/images/role.jpg) |
+
+操作过程：
+
+![登录到用户、角色与日志](docs/images/demo.gif)
 
 ## 能做什么
 
@@ -27,7 +43,7 @@
 
 ## 当前状态
 
-后端三个模块（`xc-admin` / `xc-framework` / `xc-adapter-db`）与管理端界面已能在本机达梦上登录。用户/部门/角色/菜单/监控等业务接口和 Docker 一键启动仍在完善。现场实施前请先对照支持矩阵。
+本机达梦上已能登录，用户 / 部门 / 角色 / 菜单 / 字典 / 参数 / 日志 / 系统监控与权限、分页已点验。开源版不提供 Docker Compose 和麒麟冒烟；现场实施前请先对照支持矩阵。
 
 ## 环境要求
 
@@ -73,7 +89,7 @@ npm run dev
 | [支持矩阵](docs/support-matrix.md) | 已验证 / 进行中 / 不支持 |
 | [达梦约定](docs/dameng.md) | 实例、JDBC、主键、SCHEMA |
 | [SQL 方言](docs/sql-dialect.md) | 禁止的 MySQL 写法与替换 |
-| [部署](docs/deploy.md) | 开发机、Docker、麒麟、WAR |
+| [部署](docs/deploy.md) | 开发机 jar、WAR / TongWeb |
 | [踩坑清单](docs/pitfalls.md) | 驱动、大小写、分页、字体 |
 | [架构](docs/architecture.md) | 模块与适配层 |
 | [开源边界](docs/boundaries.md) | 开源范围与定制范围 |

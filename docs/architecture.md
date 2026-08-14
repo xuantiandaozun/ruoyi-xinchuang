@@ -24,7 +24,7 @@ XCRuoYi/
 ├── xc-ui                   Vue3 管理端（Vite + Element Plus）
 ├── sql/mysql               对照用
 ├── sql/dm8                 达梦主线脚本
-├── docker/
+├── docker/                 不提供 Compose；说明见目录 README
 └── docs/
 ```
 

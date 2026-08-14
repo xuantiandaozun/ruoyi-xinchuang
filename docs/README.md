@@ -34,7 +34,7 @@
 
 | 文档 | 说明 |
 |---|---|
-| [deploy.md](deploy.md) | Docker、麒麟、WAR/TongWeb |
+| [deploy.md](deploy.md) | 开发机 jar、WAR / TongWeb |
 
 ## Agent
 

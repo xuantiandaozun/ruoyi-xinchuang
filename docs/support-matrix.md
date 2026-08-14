@@ -2,7 +2,7 @@
 
 只写实际验证过的组合。「进行中」不得在 README 首页画成已支持。每次发版对照本表更新日期。
 
-最后更新：2026-08-13（本机 DM8 登录已验证；操作日志入参/出参改为 CLOB；麒麟 / Compose 未验）
+最后更新：2026-08-14（本机 DM8 登录、权限、列表分页、管理页已点验；演示 GIF 已出。麒麟 / Compose 不作为开源 P0）
 
 ## 开箱配置（P0 目标）
 
@@ -12,11 +12,11 @@
 | JDK 编译 | 11（`release=11`） | 基线已锁定 |
 | 开发 JDK 示例 | Eclipse Temurin 11.0.19（`D:\javajdk\jdk-11.0.19+7`） | 仅开发 |
 | MyBatis-Plus | 3.5.x + `mybatis-plus-boot-starter` | 基线已锁定 |
-| 分页 | `PaginationInnerInterceptor(DbType.DM)` | 基线已锁定 |
+| 分页 | `PaginationInnerInterceptor(DbType.DM)` | 本机达梦列表分页已点验 |
 | 前端 | Vue 3 + Element Plus + Node 18 | 基线已锁定 |
-| 鉴权 | Sa-Token 1.39.0 | 基线已锁定（代码完成，待本机点验） |
-| 达梦 | DM8 开发版 `20260709`（Windows x86_64，本机 `D:\dmdbms`） | 本机登录已验证 |
-| JDBC | 与库同系列；本机为 `DmJdbcDriver8.jar`（该安装包无 Driver18） | 本机登录已验证 |
+| 鉴权 | Sa-Token 1.39.0 | 本机已验证（未登录 `401`，登录后装入权限） |
+| 达梦 | DM8 开发版 `20260709`（Windows x86_64，本机 `D:\dmdbms`） | 本机登录与管理页已验证 |
+| JDBC | 与库同系列；本机为 `DmJdbcDriver8.jar`（该安装包无 Driver18） | 本机已验证 |
 | 操作系统（演示） | Docker 内 Linux x86_64 | 待验证 |
 | 操作系统（信创） | 麒麟 V10 SP3 x86_64 | 待验证 |
 
@@ -27,7 +27,7 @@
 | JDK | 毕昇 11 / Dragonwell 11 / 麒麟 JDK 11 | 待验证 |
 | 应用服务器 | 东方通 TongWeb 7（war / `javax`） | 工程预留 |
 | 反向代理 | Nginx；严项目换 TongHttpServer 等 | 文档预留 |
-| 缓存 | 默认 Redis 协议；无缓存时显式 `xc.token.store=memory`；键前缀默认 `xc:` | 代码已接 Sa-Token；本机遇旧会话撞车已修，待再点验登录 |
+| 缓存 | 默认 Redis 协议；无缓存时显式 `xc.token.store=memory`；键前缀默认 `xc:` | 本机 Redis 会话已验证（键前缀 `xc:`） |
 | 国密 | SM2/SM3/SM4 SPI | 未开始 |
 
 ## 后续线
@@ -58,11 +58,14 @@
 
 1. 干净 DM8 导入 `sql/dm8/` 的日志
 2. 登录 + 用户 CRUD + 角色授权 + 字典 + 日志
-3. 列表 SQL 确认物理分页
-4. （P0）麒麟或 x86 Linux Compose 一次冒烟
+3. 列表分页：达梦上 `pageSize` / 翻页条数正确，且不出现 MySQL `LIMIT` 报错
+4. README 演示 GIF 能打开
+
+麒麟真机、Docker Compose 不作为开源发版条件。
 
 表格：
 
 | 日期 | 组合 | 结果 | 记录人 |
 |---|---|---|---|
 | 2026-08-13 | Windows 10 + Temurin 11.0.19 + DM8 `20260709` + `DmJdbcDriver8` | 导入 `sql/dm8/` 后 `/login` `/logout` `/profile` 通过 | 本机 |
+| 2026-08-14 | 同上 + Redis 会话 + `xc-ui` | 未登录 `401`；`admin` 登录后用户/部门/角色/菜单/字典/参数/日志/监控接口成功；列表分页（含翻页）正确；管理端工作台与用户页可打开；`docs/images/demo.gif` 已嵌入 README | 本机 |
