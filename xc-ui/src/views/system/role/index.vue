@@ -123,12 +123,13 @@ import {
   addRole,
   changeRoleStatus,
   getRole,
+  listRoleMenuTree,
   listRoles,
   removeRole,
   updateRole,
   type SysRole
 } from "@/api/system/role";
-import { listMenus, type SysMenu } from "@/api/system/menu";
+import type { SysMenu } from "@/api/system/menu";
 
 const loading = ref(false);
 const saving = ref(false);
@@ -169,7 +170,7 @@ function resetQuery() {
 }
 
 async function loadMenus() {
-  const res = await listMenus();
+  const res = await listRoleMenuTree();
   menuTree.value = res.data || [];
 }
 

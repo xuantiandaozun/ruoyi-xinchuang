@@ -5,6 +5,7 @@
     <select id="countByRoleKey" resultType="int">
         SELECT COUNT(1) FROM SYS_ROLE
         WHERE ROLE_KEY = #{roleKey}
+          AND DEL_FLAG = '0'
         <if test="excludeId != null">
             AND ROLE_ID &lt;&gt; #{excludeId}
         </if>

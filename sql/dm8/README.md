@@ -15,9 +15,11 @@
 | `alter_menu_monitor.sql` | 已有库：增加系统监控菜单（在线用户、服务监控、缓存监控、缓存列表） |
 | `alter_config_prune.sql` | 已有库：去掉注册开关和演示参数 |
 | `alter_copy_password.sql` | 已有库：菜单/参数文案「口令」改为「密码」 |
+| `alter_uk_soft_delete.sql` | 已有库：登录名、角色权限字符只在未删除行中唯一 |
+| `alter_menu_prune_unused.sql` | 已有库：去掉定时任务菜单、未接通的任务/通知字典，并删除 `SYS_JOB` / `SYS_JOB_LOG` / `SYS_NOTICE` |
 | `drop.sql` | 删除本套业务表，便于清空后重新导入 |
 
-不要把 MySQL 脚本改几个类型后放进来。不上 Quartz，不提供 QRTZ 脚本。`SYS_JOB` 表可留在脚本里，开源版不接任务管理。
+不要把 MySQL 脚本改几个类型后放进来。不上 Quartz，不提供 QRTZ 脚本，也不建 `SYS_JOB`。
 
 ## 导入步骤
 
@@ -47,7 +49,6 @@ GRANT RESOURCE TO XC_ADMIN;
 | 表 | 列 | 含义 |
 |---|---|---|
 | `SYS_MENU` | `ROUTE_PATH` | 路由地址（不用 `PATH`） |
-| `SYS_JOB` | `JOB_GROUP_NAME` | 任务组（不用 `GROUP`） |
 | `SYS_USER` | `PHONE_NUMBER` | 手机号 |
 
 主键为 `IDENTITY(1,1)`。初始数据使用 `IDENTITY_INSERT` 写入稳定 ID。应用侧插入不要带主键列。

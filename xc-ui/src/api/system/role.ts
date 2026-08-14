@@ -1,5 +1,6 @@
 import request from "@/api/request";
 import type { AjaxResult, PageData, PageQuery } from "@/api/types";
+import type { SysMenu } from "@/api/system/menu";
 
 export interface SysRole {
   roleId?: number;
@@ -19,6 +20,10 @@ export interface RoleQuery extends PageQuery {
 
 export function listRoles(params: RoleQuery) {
   return request.get("/system/role/list", { params }) as Promise<AjaxResult<PageData<SysRole>>>;
+}
+
+export function listRoleMenuTree() {
+  return request.get("/system/role/menuTree") as Promise<AjaxResult<SysMenu[]>>;
 }
 
 export function getRole(roleId: number) {

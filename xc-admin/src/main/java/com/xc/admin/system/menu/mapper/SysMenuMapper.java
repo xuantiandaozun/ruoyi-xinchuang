@@ -17,4 +17,8 @@ public interface SysMenuMapper extends BaseMapper<SysMenu> {
     List<SysMenu> selectRouterMenusByUserId(@Param("userId") Long userId);
 
     List<SysMenu> selectAllRouterMenus();
+
+    List<SysMenu> selectMenusByUserId(@Param("userId") Long userId);
+
+    List<Long> selectMenuIdsByUserId(@Param("userId") Long userId);
 }

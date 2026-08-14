@@ -34,6 +34,7 @@
 | 操作日志入参被截断 | `OPER_PARAM` / `JSON_RESULT` 用了 `VARCHAR(2000)` | 改为 CLOB；已有库执行 `sql/dm8/alter_oper_log_clob.sql` |
 | 操作日志列表变慢或内存高 | 分页把 CLOB 全文查出来 | 列表排除 `OPER_PARAM`、`JSON_RESULT`，详情再取 |
 | 只读事务里修改数据 | `setReadOnly(true)` 与兼容模式 | 应用不要随意只读连接 |
+| 软删用户后无法再建同名账号 | `UK_SYS_USER_NAME` 只建在 `USER_NAME` 上；自定义 COUNT 又未带 `DEL_FLAG` | 唯一索引用 `CASE WHEN DEL_FLAG = '0' THEN USER_NAME END`；判断也只查未删除行。不要用 `(USER_NAME, DEL_FLAG)`，同一账号只能软删一次。已有库执行 `sql/dm8/alter_uk_soft_delete.sql` |
 
 ## 本机配置加载
 

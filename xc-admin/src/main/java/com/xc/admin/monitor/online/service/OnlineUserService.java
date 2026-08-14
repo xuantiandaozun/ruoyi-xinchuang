@@ -48,7 +48,8 @@ public class OnlineUserService {
         if (tokenValue.equals(StpUtil.getTokenValue())) {
             throw new ServiceException("不能强退当前登录");
         }
-        if (StpUtil.getLoginIdByToken(tokenValue) == null) {
+        Object loginId = StpUtil.getLoginIdByToken(tokenValue);
+        if (loginId == null || (!SecurityUtils.isCurrentAdmin() && SecurityUtils.isAdmin(parseUserId(loginId)))) {
             throw new ServiceException("该会话已不在线");
         }
         StpUtil.kickoutByTokenValue(tokenValue);
@@ -87,6 +88,10 @@ public class OnlineUserService {
         if (loginId == null) {
             return null;
         }
+        Long userId = parseUserId(loginId);
+        if (!SecurityUtils.isCurrentAdmin() && SecurityUtils.isAdmin(userId)) {
+            return null;
+        }
         SaSession session = StpUtil.getStpLogic().getTokenSessionByToken(tokenValue, false);
         LoginUser stored = null;
         if (session != null) {
@@ -112,6 +117,17 @@ public class OnlineUserService {
             row.setClient("—");
         }
         return row;
+    }
+
+    private static Long parseUserId(Object loginId) {
+        if (loginId == null) {
+            return null;
+        }
+        try {
+            return Long.parseLong(String.valueOf(loginId));
+        } catch (NumberFormatException ex) {
+            return null;
+        }
     }
 
     private static String remainingText(long seconds) {

@@ -36,4 +36,15 @@ public final class SecurityUtils {
     public static boolean isAdmin(Long userId) {
         return userId != null && userId == 1L;
     }
+
+    public static boolean isCurrentAdmin() {
+        LoginUser user = getLoginUser();
+        if (user == null) {
+            return false;
+        }
+        if (isAdmin(user.getUserId())) {
+            return true;
+        }
+        return user.getRoles() != null && user.getRoles().contains("admin");
+    }
 }

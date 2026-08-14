@@ -5,6 +5,7 @@
     <select id="countByUserName" resultType="int">
         SELECT COUNT(1) FROM SYS_USER
         WHERE USER_NAME = #{userName}
+          AND DEL_FLAG = '0'
         <if test="excludeId != null">
             AND USER_ID &lt;&gt; #{excludeId}
         </if>

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import cn.dev33.satoken.annotation.SaCheckPermission;
 
 import com.xc.admin.system.log.domain.OperLog;
+import com.xc.admin.system.menu.service.MenuService;
 import com.xc.admin.system.role.domain.RoleQuery;
 import com.xc.admin.system.role.domain.RoleStatusBody;
 import com.xc.admin.system.role.domain.SysRole;
@@ -23,9 +24,11 @@ import com.xc.framework.web.AjaxResult;
 public class RoleController {
 
     private final RoleService roleService;
+    private final MenuService menuService;
 
-    public RoleController(RoleService roleService) {
+    public RoleController(RoleService roleService, MenuService menuService) {
         this.roleService = roleService;
+        this.menuService = menuService;
     }
 
     @SaCheckPermission("system:role:list")
@@ -34,8 +37,14 @@ public class RoleController {
         return AjaxResult.ok("查询成功", roleService.page(query));
     }
 
+    @SaCheckPermission("system:role:list")
+    @GetMapping("/menuTree")
+    public AjaxResult menuTree() {
+        return AjaxResult.ok("查询成功", menuService.assignableTree());
+    }
+
     @SaCheckPermission("system:role:query")
-    @GetMapping("/{roleId}")
+    @GetMapping("/{roleId:\\d+}")
     public AjaxResult get(@PathVariable Long roleId) {
         return AjaxResult.ok("查询成功", roleService.get(roleId));
     }

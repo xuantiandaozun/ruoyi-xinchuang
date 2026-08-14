@@ -68,6 +68,7 @@ public class UserService {
                 wrapper.in(SysUser::getDeptId, deptIds);
             }
         }
+        excludeHiddenAdminUsers(wrapper);
         Page<SysUser> page = sysUserMapper.selectPage(query.toPage(), wrapper);
         fillDeptAndRoles(page.getRecords());
         return PageData.of(page);
@@ -75,7 +76,7 @@ public class UserService {
 
     public SysUser get(Long userId) {
         SysUser user = sysUserMapper.selectById(userId);
-        if (user == null) {
+        if (user == null || isHiddenAdminUser(userId)) {
             throw new ServiceException("用户不存在");
         }
         fillDeptAndRoles(Collections.singletonList(user));
@@ -87,6 +88,7 @@ public class UserService {
     public void add(SysUser user) {
         validate(user, true);
         assertDeptAssignable(user.getDeptId());
+        assertRolesAssignable(user.getRoleIds());
         if (sysUserMapper.countByUserName(user.getUserName().trim(), null) > 0) {
             throw new ServiceException("账号已被使用");
         }
@@ -116,11 +118,12 @@ public class UserService {
             throw new ServiceException("请选择要修改的用户");
         }
         SysUser existing = sysUserMapper.selectById(user.getUserId());
-        if (existing == null) {
+        if (existing == null || isHiddenAdminUser(user.getUserId())) {
             throw new ServiceException("用户不存在");
         }
         validate(user, false);
         assertDeptAssignable(user.getDeptId());
+        assertRolesAssignable(user.getRoleIds());
         if (sysUserMapper.countByUserName(user.getUserName().trim(), user.getUserId()) > 0) {
             throw new ServiceException("账号已被使用");
         }
@@ -151,7 +154,10 @@ public class UserService {
         Long currentId = SecurityUtils.getLoginUser() == null ? null : SecurityUtils.getLoginUser().getUserId();
         for (Long userId : userIds) {
             if (SecurityUtils.isAdmin(userId)) {
-                throw new ServiceException("不能删除系统管理员");
+                throw new ServiceException(SecurityUtils.isCurrentAdmin() ? "不能删除系统管理员" : "用户不存在");
+            }
+            if (isHiddenAdminUser(userId)) {
+                throw new ServiceException("用户不存在");
             }
             if (Objects.equals(currentId, userId)) {
                 throw new ServiceException("不能删除当前登录账号");
@@ -169,7 +175,7 @@ public class UserService {
             throw new ServiceException("新密码至少 5 位");
         }
         SysUser existing = sysUserMapper.selectById(body.getUserId());
-        if (existing == null) {
+        if (existing == null || isHiddenAdminUser(body.getUserId())) {
             throw new ServiceException("用户不存在");
         }
         sysUserMapper.update(null, new LambdaUpdateWrapper<SysUser>()
@@ -186,11 +192,11 @@ public class UserService {
         if (!"0".equals(body.getStatus()) && !"1".equals(body.getStatus())) {
             throw new ServiceException("状态不正确");
         }
+        if (sysUserMapper.selectById(body.getUserId()) == null || isHiddenAdminUser(body.getUserId())) {
+            throw new ServiceException("用户不存在");
+        }
         if (SecurityUtils.isAdmin(body.getUserId()) && "1".equals(body.getStatus())) {
             throw new ServiceException("不能停用系统管理员");
-        }
-        if (sysUserMapper.selectById(body.getUserId()) == null) {
-            throw new ServiceException("用户不存在");
         }
         sysUserMapper.update(null, new LambdaUpdateWrapper<SysUser>()
                 .eq(SysUser::getUserId, body.getUserId())
@@ -204,10 +210,14 @@ public class UserService {
     }
 
     public List<SysRole> roleOptions() {
-        return sysRoleMapper.selectList(new LambdaQueryWrapper<SysRole>()
+        LambdaQueryWrapper<SysRole> wrapper = new LambdaQueryWrapper<SysRole>()
                 .eq(SysRole::getStatus, "0")
                 .orderByAsc(SysRole::getRoleSort)
-                .orderByAsc(SysRole::getRoleId));
+                .orderByAsc(SysRole::getRoleId);
+        if (!SecurityUtils.isCurrentAdmin()) {
+            wrapper.ne(SysRole::getRoleId, 1L);
+        }
+        return sysRoleMapper.selectList(wrapper);
     }
 
     public void recordLogin(Long userId, String ip) {
@@ -298,6 +308,39 @@ public class UserService {
         if ("1".equals(dept.getStatus())) {
             throw new ServiceException("不能选择已停用的部门");
         }
+    }
+
+    private void assertRolesAssignable(List<Long> roleIds) {
+        if (roleIds == null || SecurityUtils.isCurrentAdmin()) {
+            return;
+        }
+        for (Long roleId : roleIds) {
+            if (roleId != null && roleId == 1L) {
+                throw new ServiceException("不能分配系统管理员角色");
+            }
+        }
+    }
+
+    private void excludeHiddenAdminUsers(LambdaQueryWrapper<SysUser> wrapper) {
+        if (SecurityUtils.isCurrentAdmin()) {
+            return;
+        }
+        wrapper.ne(SysUser::getUserId, 1L);
+        List<Long> adminUsers = sysUserRoleMapper.selectUserIdsByRoleId(1L);
+        if (adminUsers != null && !adminUsers.isEmpty()) {
+            wrapper.notIn(SysUser::getUserId, adminUsers);
+        }
+    }
+
+    private boolean isHiddenAdminUser(Long userId) {
+        if (SecurityUtils.isCurrentAdmin()) {
+            return false;
+        }
+        if (SecurityUtils.isAdmin(userId)) {
+            return true;
+        }
+        List<Long> roleIds = sysUserRoleMapper.selectRoleIdsByUserId(userId);
+        return roleIds != null && roleIds.contains(1L);
     }
 
     private static String blankToEmpty(String value) {

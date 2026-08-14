@@ -11,7 +11,7 @@
         </el-form-item>
       </el-form>
       <div class="page-toolbar__actions">
-        <el-button v-hasPermi="'system:menu:add'" type="primary" icon="Plus" @click="openCreate(0)">新增</el-button>
+        <el-button v-hasPermi="'system:menu:add'" type="primary" icon="Plus" @click="openCreate()">新增</el-button>
       </div>
     </div>
     <div class="page-table">
@@ -128,9 +128,11 @@
 import { computed, onMounted, reactive, ref, watch } from "vue";
 import { ElMessage, ElMessageBox, type FormInstance, type FormRules } from "element-plus";
 import { addMenu, listMenus, removeMenu, updateMenu, type SysMenu } from "@/api/system/menu";
+import { useUserStore } from "@/stores/user";
 import AppIcon from "@/components/AppIcon.vue";
 import IconSelect from "@/components/IconSelect.vue";
 
+const userStore = useUserStore();
 const loading = ref(false);
 const saving = ref(false);
 const rows = ref<SysMenu[]>([]);
@@ -143,9 +145,12 @@ const formRules: FormRules = {
   menuType: [{ required: true, message: "请选择菜单类型", trigger: "change" }]
 };
 
-const parentOptions = computed(() => [
-  { menuId: 0, menuName: "顶级", children: rows.value }
-]);
+const parentOptions = computed(() => {
+  if (userStore.isAdmin) {
+    return [{ menuId: 0, menuName: "顶级", children: rows.value }];
+  }
+  return rows.value;
+});
 
 const isTopLevelForm = computed(() => (form.parentId ?? 0) === 0 && form.menuType !== "F");
 
@@ -190,7 +195,7 @@ function resetQuery() {
   load();
 }
 
-function resetForm(parentId: number) {
+function resetForm(parentId?: number) {
   form.menuId = undefined;
   form.parentId = parentId;
   form.menuName = "";
@@ -205,7 +210,7 @@ function resetForm(parentId: number) {
 }
 
 function openCreate(parentId?: number) {
-  resetForm(parentId ?? 0);
+  resetForm(parentId ?? (userStore.isAdmin ? 0 : undefined));
   formVisible.value = true;
 }
 

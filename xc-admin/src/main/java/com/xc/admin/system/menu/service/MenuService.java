@@ -3,9 +3,11 @@ package com.xc.admin.system.menu.service;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,12 +43,12 @@ public class MenuService {
             throw new ServiceException("请先登录");
         }
         List<SysMenu> menus;
-        if (SecurityUtils.isAdmin(current.getUserId()) || hasAdminRole(current)) {
+        if (SecurityUtils.isCurrentAdmin()) {
             menus = sysMenuMapper.selectAllRouterMenus();
         } else {
             menus = sysMenuMapper.selectRouterMenusByUserId(current.getUserId());
         }
-        return buildTree(excludeUnavailable(menus));
+        return buildTree(menus);
     }
 
     public List<SysMenu> tree(String menuName, String status) {
@@ -56,12 +58,24 @@ public class MenuService {
                 .orderByAsc(SysMenu::getParentId)
                 .orderByAsc(SysMenu::getOrderNum)
                 .orderByAsc(SysMenu::getMenuId);
-        return buildTree(sysMenuMapper.selectList(wrapper));
+        List<SysMenu> menus = sysMenuMapper.selectList(wrapper);
+        return buildTree(retainAccessible(menus));
+    }
+
+    public List<SysMenu> assignableTree() {
+        if (SecurityUtils.isCurrentAdmin()) {
+            return buildTree(sysMenuMapper.selectList(new LambdaQueryWrapper<SysMenu>()
+                    .orderByAsc(SysMenu::getParentId)
+                    .orderByAsc(SysMenu::getOrderNum)
+                    .orderByAsc(SysMenu::getMenuId)));
+        }
+        Long userId = currentUserId();
+        return buildTree(sysMenuMapper.selectMenusByUserId(userId));
     }
 
     public SysMenu get(Long menuId) {
         SysMenu menu = sysMenuMapper.selectById(menuId);
-        if (menu == null) {
+        if (menu == null || !canAccessMenu(menuId)) {
             throw new ServiceException("菜单不存在");
         }
         return menu;
@@ -70,6 +84,7 @@ public class MenuService {
     @Transactional(rollbackFor = Exception.class)
     public void add(SysMenu menu) {
         validate(menu);
+        assertParentAllowed(menu.getParentId());
         Date now = new Date();
         String operator = SecurityUtils.getUsername();
         menu.setMenuId(null);
@@ -80,6 +95,9 @@ public class MenuService {
         menu.setUpdateTime(now);
         sysMenuMapper.insert(menu);
         roleService.grantNewMenuToAdmin(menu.getMenuId());
+        if (!SecurityUtils.isCurrentAdmin()) {
+            roleService.grantMenuToCurrentUserRoles(menu.getMenuId());
+        }
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -87,10 +105,11 @@ public class MenuService {
         if (menu.getMenuId() == null) {
             throw new ServiceException("请选择要修改的菜单");
         }
-        if (sysMenuMapper.selectById(menu.getMenuId()) == null) {
+        if (sysMenuMapper.selectById(menu.getMenuId()) == null || !canAccessMenu(menu.getMenuId())) {
             throw new ServiceException("菜单不存在");
         }
         validate(menu);
+        assertParentAllowed(menu.getParentId());
         if (menu.getParentId() != null && menu.getParentId().equals(menu.getMenuId())) {
             throw new ServiceException("上级不能选择自己");
         }
@@ -117,6 +136,9 @@ public class MenuService {
         if (menuId == null) {
             throw new ServiceException("请选择要删除的菜单");
         }
+        if (sysMenuMapper.selectById(menuId) == null || !canAccessMenu(menuId)) {
+            throw new ServiceException("菜单不存在");
+        }
         Long children = sysMenuMapper.selectCount(new LambdaQueryWrapper<SysMenu>().eq(SysMenu::getParentId, menuId));
         if (children != null && children > 0) {
             throw new ServiceException("请先删除下级菜单");
@@ -126,12 +148,15 @@ public class MenuService {
     }
 
     public static List<SysMenu> buildTree(List<SysMenu> menus) {
+        List<SysMenu> roots = new ArrayList<>();
+        if (menus == null || menus.isEmpty()) {
+            return roots;
+        }
         Map<Long, SysMenu> index = new LinkedHashMap<>();
         for (SysMenu menu : menus) {
             menu.setChildren(new ArrayList<>());
             index.put(menu.getMenuId(), menu);
         }
-        List<SysMenu> roots = new ArrayList<>();
         for (SysMenu menu : menus) {
             Long parentId = menu.getParentId() == null ? 0L : menu.getParentId();
             SysMenu parent = index.get(parentId);
@@ -204,26 +229,50 @@ public class MenuService {
         return menu.getParentId() == null || menu.getParentId() == 0L;
     }
 
-    private List<SysMenu> excludeUnavailable(List<SysMenu> menus) {
-        List<SysMenu> result = new ArrayList<>();
-        if (menus == null) {
-            return result;
+    private List<SysMenu> retainAccessible(List<SysMenu> menus) {
+        if (SecurityUtils.isCurrentAdmin() || menus == null || menus.isEmpty()) {
+            return menus;
         }
+        Set<Long> allowed = allowedMenuIds();
+        List<SysMenu> result = new ArrayList<>();
         for (SysMenu menu : menus) {
-            if (isJobMenu(menu)) {
-                continue;
+            if (menu.getMenuId() != null && allowed.contains(menu.getMenuId())) {
+                result.add(menu);
             }
-            result.add(menu);
         }
         return result;
     }
 
-    private boolean isJobMenu(SysMenu menu) {
-        return "system/job/index".equals(menu.getComponent())
-                || "monitor:job:list".equals(menu.getPerms());
+    private void assertParentAllowed(Long parentId) {
+        if (parentId == null || parentId == 0L) {
+            if (!SecurityUtils.isCurrentAdmin()) {
+                throw new ServiceException("请选择已授权的上级菜单");
+            }
+            return;
+        }
+        if (!canAccessMenu(parentId)) {
+            throw new ServiceException("请选择已授权的上级菜单");
+        }
     }
 
-    private boolean hasAdminRole(LoginUser current) {
-        return current.getRoles() != null && current.getRoles().contains("admin");
+    private boolean canAccessMenu(Long menuId) {
+        if (SecurityUtils.isCurrentAdmin()) {
+            return true;
+        }
+        return menuId != null && allowedMenuIds().contains(menuId);
+    }
+
+    private Set<Long> allowedMenuIds() {
+        Long userId = currentUserId();
+        List<Long> ids = sysMenuMapper.selectMenuIdsByUserId(userId);
+        return ids == null ? new HashSet<>() : new HashSet<>(ids);
+    }
+
+    private Long currentUserId() {
+        LoginUser current = SecurityUtils.getLoginUser();
+        if (current == null || current.getUserId() == null) {
+            throw new ServiceException("请先登录");
+        }
+        return current.getUserId();
     }
 }

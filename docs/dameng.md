@@ -53,8 +53,9 @@ CREATE TABLE SYS_USER (
 - 操作日志的请求参数、返回参数必须 CLOB，禁止 `VARCHAR(2000)`
 - 列表接口不要把 CLOB 列查出来；详情再取全文。JDBC 使用 `clobAsString=1`
 - 禁止反引号；关键字列名（`USER`、`LEVEL`、`COMMENT`、`FILE`、`PATH`、`ORDER`、`GROUP`）改名或加双引号
-- 本仓库脚本已改名：`SYS_MENU.ROUTE_PATH`（路由地址）、`SYS_JOB.JOB_GROUP_NAME`（任务组）
+- 本仓库脚本已改名：`SYS_MENU.ROUTE_PATH`（路由地址）
 - 脚本按 SCHEMA 执行；提供可重复导入或 drop+init
+- 带 `DEL_FLAG` 的业务键（登录名、角色权限字符）唯一索引用 `CASE WHEN DEL_FLAG = '0' THEN 列 ELSE NULL END`，只约束未删除行；不要写成 `(列, DEL_FLAG)`
 - **`main` 不用达梦专有能力做架构**（存储过程/包/触发器写业务、达梦作业、默认分区、全文检索、空间、对象类型、DBLINK、库级 TDE/审计）。这些以后单独开分支。主线只写达梦方言，业务规则留在 Java
 
 脚本放 `sql/dm8/`，对照 MySQL 放 `sql/mysql/`，禁止只改 MySQL 文件冒充达梦。
@@ -67,9 +68,9 @@ CREATE TABLE SYS_USER (
 
 ## 定时
 
-不上 Quartz，不提供 QRTZ 脚本。需要定时用 Spring `@Scheduled`。
+不上 Quartz，不提供 QRTZ 脚本，也不建 `SYS_JOB`。需要定时用 Spring `@Scheduled`。
 
-`SYS_JOB` 表可留在脚本里，开源版不接任务管理。操作日志清理用 `xc-admin` 里的 `@Scheduled`，按 `xc.log.retain-days` 删除过期行，不要读 `SYS_JOB`。不要做读 `information_schema` 的代码生成器。
+操作日志清理用 `xc-admin` 里的 `@Scheduled`，按 `xc.log.retain-days` 删除过期行。不要做读 `information_schema` 的代码生成器。
 
 ## 与业务代码的边界
 

@@ -45,4 +45,25 @@
           AND m.MENU_TYPE IN ('M', 'C')
         ORDER BY m.PARENT_ID, m.ORDER_NUM, m.MENU_ID
     </select>
+
+    <sql id="userMenuJoin">
+        FROM SYS_MENU m
+        INNER JOIN SYS_ROLE_MENU rm ON m.MENU_ID = rm.MENU_ID
+        INNER JOIN SYS_USER_ROLE ur ON rm.ROLE_ID = ur.ROLE_ID
+        INNER JOIN SYS_ROLE r ON ur.ROLE_ID = r.ROLE_ID
+        WHERE ur.USER_ID = #{userId}
+          AND r.DEL_FLAG = '0'
+          AND r.STATUS = '0'
+    </sql>
+
+    <select id="selectMenusByUserId" resultType="com.xc.admin.system.menu.domain.SysMenu">
+        SELECT DISTINCT <include refid="routerColumns"/>
+        <include refid="userMenuJoin"/>
+        ORDER BY m.PARENT_ID, m.ORDER_NUM, m.MENU_ID
+    </select>
+
+    <select id="selectMenuIdsByUserId" resultType="long">
+        SELECT DISTINCT m.MENU_ID
+        <include refid="userMenuJoin"/>
+    </select>
 </mapper>
